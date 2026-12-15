@@ -1,7 +1,7 @@
 {
-  "name": "MSA Jarvis · Campus Guide for Students & Parents",
-  "short_name": "MSA Jarvis",
-  "description": "Official bilingual (Arabic & English) MSA University online assistant for new students and parents: tuition fees, 11 faculties, admission papers, bus routes, scholarships, and interactive room finder.",
+  "name": "MSA Chat Bot · Campus Guide",
+  "short_name": "MSA Chat Bot",
+  "description": "Official bilingual (Arabic & English) MSA University online chat bot for new students and parents: tuition fees, 11 faculties, admission papers, bus routes, scholarships, and interactive room finder.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

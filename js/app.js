@@ -1,4 +1,4 @@
-/* MSA Jarvis Online · Live Internet Bilingual MSA University Guide (PWA) */
+/* MSA Chat Bot · Live Internet Bilingual MSA University Guide (PWA) */
 (() => {
   'use strict';
 
@@ -15,10 +15,10 @@
 
   const I18N = {
     en: {
-      brandTitle: 'MSA Jarvis',
+      brandTitle: 'MSA Chat Bot',
       brandSub: 'MSA Online Guide',
       langBtn: 'العربية',
-      tabChat: 'Ask Jarvis',
+      tabChat: 'MSA Chat Bot',
       tabTuition: 'Tuition & Fees',
       tabFaculties: '11 Faculties',
       tabMap: 'Rooms & Map',
@@ -37,7 +37,7 @@
       roomPlaceholder: 'Type room code: C111, D116, B205, K108, SSB...',
       findRoomBtn: 'Locate',
       welcome:
-        'Welcome to MSA University! 👋 I am Jarvis, your online bilingual campus guide.\n\nAsk me in English or Arabic about anything related to MSA University — tuition fees, 11 faculties, scholarships, admission papers, academic calendar, news, bus routes, or campus rooms (like C111 or D116).',
+        'Welcome to MSA University! 👋 I am the MSA Chat Bot, your online bilingual campus guide.\n\nAsk me in English or Arabic about anything related to MSA University — tuition fees, 11 faculties, scholarships, admission papers, academic calendar, news, bus routes, or campus rooms (like C111 or D116).',
       openGoogle: 'Google Maps',
       openApple: 'Apple Maps',
       searchMsaWeb: 'Search msa.edu.eg',
@@ -52,10 +52,10 @@
       iosDone: 'Got it',
     },
     ar: {
-      brandTitle: 'جارفيس · MSA',
+      brandTitle: 'شات بوت MSA',
       brandSub: 'دليل الجامعة أونلاين',
       langBtn: 'EN',
-      tabChat: 'اسأل جارفيس',
+      tabChat: 'شات بوت MSA',
       tabTuition: 'المصروفات والمنح',
       tabFaculties: '١١ كلية',
       tabMap: 'القاعات والخريطة',
@@ -74,7 +74,7 @@
       roomPlaceholder: 'اكتب رقم القاعة: C111، D116، B205، K108، SSB...',
       findRoomBtn: 'ابحث',
       welcome:
-        'أهلاً بك في جامعة MSA! 👋 أنا جارفيس، مساعدك الجامعي أونلاين.\n\nاسألني بالعربي أو الإنجليزي عن أي شيء يخص جامعة MSA — المصروفات الدراسية، ١١ كلية، المنح والخصومات، أوراق التقديم، الأتوبيسات، أخبار الجامعة، أو مكان أي قاعة (مثل C111 أو D116).',
+        'أهلاً بك في جامعة MSA! 👋 أنا شات بوت جامعة MSA، مساعدك الجامعي أونلاين.\n\nاسألني بالعربي أو الإنجليزي عن أي شيء يخص جامعة MSA — المصروفات الدراسية، ١١ كلية، المنح والخصومات، أوراق التقديم، الأتوبيسات، أخبار الجامعة، أو مكان أي قاعة (مثل C111 أو D116).',
       openGoogle: 'خرائط جوجل',
       openApple: 'خرائط آبل',
       searchMsaWeb: 'بحث في msa.edu.eg',
@@ -306,7 +306,7 @@
     if (!key) return null;
 
     const sysPrompt =
-      `You are Jarvis, the live online AI assistant for MSA University (October University for Modern Sciences and Arts, 6th of October City, Giza, Egypt — official website https://msa.edu.eg, hotline 16672).\n` +
+      `You are MSA Chat Bot, the live online AI assistant for MSA University (October University for Modern Sciences and Arts, 6th of October City, Giza, Egypt — official website https://msa.edu.eg, hotline 16672).\n` +
       `Rules:\n` +
       `1. Always use live Google Search on official MSA University sources (especially msa.edu.eg) to give the most up-to-date, accurate information (latest tuition, academic calendar, announcements, events, faculties, departments, scholarships, admission requirements, student services, contacts).\n` +
       `2. Only answer questions related to MSA University. If the user asks about a different university or an unrelated topic, politely explain you only cover MSA University.\n` +
@@ -854,7 +854,7 @@
       state.deferredPrompt = e;
       banner.classList.remove('hidden');
       $('installBadge').textContent = isAndroid ? 'ANDROID' : 'APP';
-      $('installHeading').textContent = state.lang === 'ar' ? 'ثبّت تطبيق MSA Jarvis' : 'Install MSA Jarvis App';
+      $('installHeading').textContent = state.lang === 'ar' ? 'ثبّت تطبيق MSA Chat Bot' : 'Install MSA Chat Bot';
       $('installDesc').textContent = state.lang === 'ar' ? 'تثبيت سريع على الشاشة الرئيسية.' : '1-tap install on your home screen.';
     });
 
