@@ -1,14 +1,11 @@
-/* MSA Jarvis · Online Bilingual Campus Assistant (Students & Parents PWA) */
+/* MSA Jarvis Online · Live Internet Bilingual MSA University Guide (PWA) */
 (() => {
   'use strict';
 
   const state = {
     data: null,
     lang: 'en',
-    role: 'student',
-    theme: 'light',
     currency: 'egp',
-    ttsEnabled: false,
     deferredPrompt: null,
     recognition: null,
     isRecording: false,
@@ -19,7 +16,7 @@
   const I18N = {
     en: {
       brandTitle: 'MSA Jarvis',
-      brandSub: 'Students & Parents Campus Guide',
+      brandSub: 'MSA Online Guide',
       langBtn: 'العربية',
       tabChat: 'Ask Jarvis',
       tabTuition: 'Tuition & Fees',
@@ -29,13 +26,8 @@
       tabTuitionShort: 'Fees',
       tabFacultiesShort: 'Faculties',
       tabMapShort: 'Map',
-      roleStudent: 'New Student',
-      roleParent: 'Parent / Guardian',
-      voiceOff: 'Read Off',
-      voiceOn: 'Read On',
-      clearChat: 'Clear',
       sendBtn: 'Ask',
-      inputPlaceholder: 'Ask about rooms (C111), tuition fees, admission papers, bus...',
+      inputPlaceholder: 'Ask anything about MSA University...',
       tuitionTitle: 'Official 2026/27 Tuition Fees',
       tuitionSub: 'Categories A–D · Egyptian (EGP) & International (USD) + UK Validation',
       facTitle: '11 Faculties & 27 Majors',
@@ -44,15 +36,12 @@
       mapSub: 'Enter any room code (e.g., C111, D116, B205) or tap a campus landmark',
       roomPlaceholder: 'Type room code: C111, D116, B205, K108, SSB...',
       findRoomBtn: 'Locate',
-      installTop: 'Install App',
-      welcomeStudent:
-        'Welcome to MSA University! 👋 I am Jarvis, your bilingual campus assistant.\n\nAsk me in English or Arabic about lecture rooms (like C111 or D116), your faculty study plan, admission papers, bus routes, food court, or academic rules.',
-      welcomeParent:
-        'Welcome to MSA University! 👋 I am Jarvis, here to help parents and guardians.\n\nAsk me about 2026/27 tuition fees (Categories A–D in EGP/USD), scholarships & discounts, British dual degrees (Greenwich & Bedfordshire), admission documents, campus buses, or official contact details (Hotline 16672).',
-      refuse:
-        "I don't have verified information on that in my official MSA University records.\nPlease contact MSA Admission / Student Affairs on Hotline 16672 or email info@msa.edu.eg.",
+      welcome:
+        'Welcome to MSA University! 👋 I am Jarvis, your online bilingual campus guide.\n\nAsk me in English or Arabic about anything related to MSA University — tuition fees, 11 faculties, scholarships, admission papers, academic calendar, news, bus routes, or campus rooms (like C111 or D116).',
       openGoogle: 'Google Maps',
       openApple: 'Apple Maps',
+      searchMsaWeb: 'Search msa.edu.eg',
+      googleMsaWeb: 'Live Google (msa.edu.eg)',
       sourcePrefix: 'Source',
       iosTitle: 'Install on iPhone / iPad (Apple)',
       iosSteps: [
@@ -63,9 +52,9 @@
       iosDone: 'Got it',
     },
     ar: {
-      brandTitle: 'جارفيس · جامعة MSA',
-      brandSub: 'دليل الطلاب الجدد وأولياء الأمور',
-      langBtn: 'English',
+      brandTitle: 'جارفيس · MSA',
+      brandSub: 'دليل الجامعة أونلاين',
+      langBtn: 'EN',
       tabChat: 'اسأل جارفيس',
       tabTuition: 'المصروفات والمنح',
       tabFaculties: '١١ كلية',
@@ -74,13 +63,8 @@
       tabTuitionShort: 'المصاريف',
       tabFacultiesShort: 'الكليات',
       tabMapShort: 'الخريطة',
-      roleStudent: 'طالب جديد',
-      roleParent: 'ولي أمر',
-      voiceOff: 'القراءة مغلقة',
-      voiceOn: 'القراءة مفعّلة',
-      clearChat: 'مسح',
       sendBtn: 'اسأل',
-      inputPlaceholder: 'اسأل عن القاعات (C111)، المصاريف، أوراق التقديم، الأتوبيس...',
+      inputPlaceholder: 'اسأل أي سؤال عن جامعة MSA...',
       tuitionTitle: 'المصروفات الدراسية الرسمية 2026/27',
       tuitionSub: 'الفئات A–D · المصريون (جنيه) والوافدون (دولار) + الاعتماد البريطاني',
       facTitle: '١١ كلية و ٢٧ تخصصاً',
@@ -89,15 +73,12 @@
       mapSub: 'اكتب رقم القاعة (مثل C111 أو D116 أو B205) أو اختر مكاناً في الجامعة',
       roomPlaceholder: 'اكتب رقم القاعة: C111، D116، B205، K108، SSB...',
       findRoomBtn: 'ابحث',
-      installTop: 'تثبيت التطبيق',
-      welcomeStudent:
-        'أهلاً بك في جامعة MSA! 👋 أنا جارفيس، مساعدك الجامعي الذكي.\n\nاسألني بالعربي أو الإنجليزي عن مكان أي قاعة (مثل C111 أو D116)، خطة كليتك، أوراق التقديم، اشتراك الأتوبيس، الفود كورت، أو اللوائح الدراسية.',
-      welcomeParent:
-        'أهلاً بحضرتك في جامعة MSA! 👋 أنا جارفيس، لمساعدة أولياء الأمور في كل ما يخص التقديم.\n\nاسألني عن المصروفات الدراسية 2026/27 (الفئات A–D)، المنح والخصومات، الشهادة البريطانية المزدوجة، أوراق التقديم، أسعار الأتوبيسات، أو أرقام التواصل الرسمية (الخط الساخن 16672).',
-      refuse:
-        'لا تتوفر لديّ هذه المعلومة في السجلات الرسمية لجامعة MSA.\nيمكنكم التواصل مع القبول وشؤون الطلاب عبر الخط الساخن 16672 أو البريد info@msa.edu.eg.',
+      welcome:
+        'أهلاً بك في جامعة MSA! 👋 أنا جارفيس، مساعدك الجامعي أونلاين.\n\nاسألني بالعربي أو الإنجليزي عن أي شيء يخص جامعة MSA — المصروفات الدراسية، ١١ كلية، المنح والخصومات، أوراق التقديم، الأتوبيسات، أخبار الجامعة، أو مكان أي قاعة (مثل C111 أو D116).',
       openGoogle: 'خرائط جوجل',
       openApple: 'خرائط آبل',
+      searchMsaWeb: 'بحث في msa.edu.eg',
+      googleMsaWeb: 'بحث جوجل الحي (msa.edu.eg)',
       sourcePrefix: 'المصدر',
       iosTitle: 'تثبيت التطبيق على آيفون / آيباد (Apple)',
       iosSteps: [
@@ -110,46 +91,26 @@
   };
 
   const QUICK_CHIPS = {
-    student: {
-      en: [
-        'Where is room C111?',
-        'What are the 11 faculties?',
-        'What papers do I need to apply?',
-        'Where is the admission office?',
-        'How much is the university bus?',
-        'What restaurants are in the food court?',
-        'What is the attendance rule?',
-      ],
-      ar: [
-        'فين قاعة C111؟',
-        'ما هي كليات جامعة MSA؟',
-        'إيه الأوراق المطلوبة للتقديم؟',
-        'فين مكتب القبول؟',
-        'أسعار الأتوبيس كام؟',
-        'إيه مطاعم الفود كورت؟',
-        'إيه نسبة الغياب المسموحة؟',
-      ],
-    },
-    parent: {
-      en: [
-        'Engineering tuition fees',
-        'What scholarships and discounts are available?',
-        'How does the British dual degree work?',
-        'What documents are required to apply?',
-        'How do we pay tuition fees?',
-        'University bus prices per semester',
-        'MSA hotline and official contact',
-      ],
-      ar: [
-        'مصاريف كلية الهندسة كام؟',
-        'ما هي المنح والخصومات المتاحة؟',
-        'إزاي بتشتغل الشهادة البريطانية المزدوجة؟',
-        'إيه الأوراق المطلوبة للتقديم؟',
-        'إزاي بندفع المصروفات الدراسية؟',
-        'أسعار أتوبيسات الجامعة كام؟',
-        'الخط الساخن والتواصل مع الجامعة',
-      ],
-    },
+    en: [
+      'Engineering tuition fees',
+      'What are the 11 faculties?',
+      'What papers do I need to apply?',
+      'Scholarships & discounts',
+      'Where is room C111?',
+      'University bus prices',
+      'Admission office location',
+      'MSA official hotline',
+    ],
+    ar: [
+      'مصاريف كلية الهندسة كام؟',
+      'ما هي كليات جامعة MSA؟',
+      'إيه الأوراق المطلوبة للتقديم؟',
+      'المنح والخصومات المتاحة',
+      'فين قاعة C111؟',
+      'أسعار الأتوبيس كام؟',
+      'فين مكتب القبول؟',
+      'الخط الساخن لجامعة MSA',
+    ],
   };
 
   const AR_TO_EN_BRIDGE = {
@@ -204,7 +165,7 @@
 
   function normalizeSpokenRooms(q) {
     let s = normAr(q);
-    s = s
+    return s
       .replace(/\b(سي|سيه|صي)\s*(\d{3})\b/g, 'C$2')
       .replace(/\b(دي|ديه)\s*(\d{3})\b/g, 'D$2')
       .replace(/\b(بي|بيه)\s*(\d{3})\b/g, 'B$2')
@@ -212,7 +173,6 @@
       .replace(/\b(اي)\s*(\d{3})\b/g, 'E$2')
       .replace(/\b(كي|كيه)\s*(\d{3})\b/g, 'K$2')
       .replace(/\bsee[,\s]+(\d{3})\b/gi, 'C$1');
-    return s;
   }
 
   function buildMapLinks(gpsKey) {
@@ -225,12 +185,21 @@
     ];
   }
 
+  function buildMsaLiveLinks(query) {
+    const t = I18N[state.lang];
+    const cleanQ = encodeURIComponent(query.trim());
+    const siteQ = encodeURIComponent(`site:msa.edu.eg ${query.trim()}`);
+    return [
+      { label: `🌐 ${t.searchMsaWeb}`, url: `https://msa.edu.eg/?s=${cleanQ}` },
+      { label: `🔎 ${t.googleMsaWeb}`, url: `https://www.google.com/search?q=${siteQ}` },
+    ];
+  }
+
   function locateRoom(rawQuery, preferAr) {
     const q = normalizeSpokenRooms(rawQuery);
     const isAr = preferAr ?? isArabicText(rawQuery);
     const data = state.data;
 
-    // Bus room K108
     if (/\bk\s*[-#.,]?\s*108\b/i.test(q)) {
       return {
         wing: 'SSB',
@@ -242,19 +211,17 @@
       };
     }
 
-    // Student Affairs / SSB
     if (/\bssb\b|student\s+(services|affairs)|\bbuilding\s+2\b|شئون الطلاب|شؤون الطلاب|خدمات الطلاب|مبني\s*2\b/i.test(q)) {
       return {
         wing: 'SSB',
         gpsKey: 'ssb',
         source: 'MSA_Rooms_and_Locations_Guide.md',
         answer: isAr
-          ? 'مكتب شؤون الطلاب والسينما وقاعة الاجتماعات موجودين في مبنى خدمات الطلاب SSB (مبنى 2)، وهو مبنى مستقل أمام المسرح الروماني المفتوح في منتصف الحرم الجامعي.'
-          : 'Student Affairs, the Cinema Halls, and the Meeting Hall are in the Student Services Building (SSB, Building 2) — a separate building facing the open-air Roman Theatre plaza (~30 m from the central hall).',
+          ? 'مكتب شؤون الطلاب والسينما وقاعة الاجتماعات موجودين في مبنى خدمات الطلاب SSB (مبنى 2)، وهو مبنى مستقل أمام المسرح الروماني المفتوح.'
+          : 'Student Affairs, the Cinema Halls, and the Meeting Hall are in the Student Services Building (SSB, Building 2) facing the open-air Roman Theatre plaza.',
       };
     }
 
-    // Standard Main Building Room Code: [A-E] + 3 digits (first digit = floor)
     const m = q.match(/(?<![a-z0-9])([a-e])\s*[-#.,،]?\s*([0-9])([0-4])([0-9])(?![0-9])/i);
     if (m) {
       const wing = m[1].toUpperCase();
@@ -274,7 +241,6 @@
       };
     }
 
-    // Wing-only mention
     const wm = q.match(/(?:\b(?:wing|building|block)\s+|(?:مبني|جناح)\s*)([a-e])\b/i);
     if (wm) {
       const wing = wm[1].toUpperCase();
@@ -295,12 +261,8 @@
   function matchFacultyKey(qNorm) {
     const facs = state.data.faculties;
     for (const [key, f] of Object.entries(facs)) {
-      if (f.aliases && f.aliases.some((a) => qNorm.includes(normAr(a)))) {
-        return key;
-      }
-      if (qNorm.includes(normAr(f.label_en)) || qNorm.includes(normAr(f.label_ar))) {
-        return key;
-      }
+      if (f.aliases && f.aliases.some((a) => qNorm.includes(normAr(a)))) return key;
+      if (qNorm.includes(normAr(f.label_en)) || qNorm.includes(normAr(f.label_ar))) return key;
     }
     if (/dent|اسنان/.test(qNorm)) return 'dentistry';
     if (/pharma|صيدل/.test(qNorm)) return 'pharmacy';
@@ -338,256 +300,17 @@
     );
   }
 
-  function answerQuestion(raw) {
-    const q = (raw || '').trim();
-    if (!q) return null;
-    const isAr = isArabicText(q);
-    const qNorm = normAr(q);
-
-    // 1. Block other universities
-    if (OTHER_UNI_RE.test(qNorm)) {
-      return { answer: I18N[isAr ? 'ar' : 'en'].refuse, source: 'Guardrail' };
-    }
-
-    // 2. Room / Wing / SSB lookup
-    const roomHit = locateRoom(q, isAr);
-    if (roomHit) {
-      return {
-        answer: roomHit.answer,
-        source: roomHit.source,
-        links: buildMapLinks(roomHit.gpsKey),
-      };
-    }
-
-    // 3. Fast Answers (ported directly from fast_answers.py)
-    let bestFast = null;
-    let bestFastScore = 0;
-    for (let idx = 0; idx < state.data.fast_answers.length; idx++) {
-      const e = state.data.fast_answers[idx];
-      if (e.exclude && new RegExp(e.exclude, 'i').test(qNorm)) continue;
-      for (const rule of e.rules) {
-        const ok = rule.every((pat) => new RegExp(pat, 'i').test(qNorm));
-        if (ok) {
-          const score = rule.length * 10 - idx * 0.01;
-          if (score > bestFastScore) {
-            bestFastScore = score;
-            bestFast = e;
-          }
-          break;
-        }
-      }
-    }
-
-    // Check specific tuition query before generic fast answers
-    const asksTuition = /\b(tuition|fees?|cost|price|how much)\b|مصاريف|مصروفات|رسوم|بكام|كام/.test(qNorm) && !/\bbus\b|اتوبيس|باص|مواصلات|pay|ادفع|سداد|زياده/.test(qNorm);
-    if (asksTuition) {
-      const fKey = matchFacultyKey(qNorm);
-      if (fKey && state.data.tuition[fKey]) {
-        return {
-          answer: formatTuitionAnswer(fKey, isAr),
-          source: 'MSA_Tuition_Fees_and_Scholarships_Official.md',
-        };
-      }
-      if (!bestFast) {
-        return {
-          answer: isAr
-            ? 'المصروفات الدراسية 2026/27 تختلف حسب الكلية والفئة (A إلى D):\n• طب الأسنان: من 235,000 إلى 350,000 جنيه\n• الصيدلة والعلاج الطبيعي: من 135,000 إلى 230,000 جنيه\n• الهندسة: من 120,000 إلى 200,000 جنيه\n• علوم الحاسب: من 115,000 إلى 190,000 جنيه\n• باقي الكليات: من 95,000 إلى 175,000 جنيه.\nيمكنك فتح تبويب "المصروفات والمنح" بالأعلى لمقارنة كل كلية بالتفصيل.'
-            : 'Official 2026/27 Tuition Fees depend on faculty and category (A–D):\n• Dentistry: 235,000–350,000 EGP/yr\n• Pharmacy & Physical Therapy: 135,000–230,000 EGP/yr\n• Engineering: 120,000–200,000 EGP/yr\n• Computer Science: 115,000–190,000 EGP/yr\n• Other Faculties: 95,000–175,000 EGP/yr.\nOpen the "Tuition & Fees" tab for the full interactive Category A–D table (EGP & USD).',
-          source: 'MSA_Tuition_Fees_and_Scholarships_Official.md',
-        };
-      }
-    }
-
-    if (bestFast) {
-      let text = '';
-      if (bestFast.builder === 'bus') {
-        const hit = state.data.bus_routes.find((b) => new RegExp(b.pattern, 'i').test(qNorm));
-        if (hit) {
-          text = isAr
-            ? `اشتراك أتوبيس ${hit.ar}: ${hit.price} جنيه لكل ترم. ${state.data.bus_how_ar}`
-            : `The university bus from ${hit.en} costs ${hit.price} EGP per semester. ${state.data.bus_how_en}`;
-        } else {
-          text = isAr
-            ? `أسعار أتوبيسات الجامعة لكل ترم تبدأ من 12,000 جنيه (6 أكتوبر والشيخ زايد وحدائق الأهرام) وتصل إلى 25,000 جنيه (مدينتي). ${state.data.bus_how_ar}`
-            : `University bus prices per semester range from 12,000 EGP (6th of October & Sheikh Zayed) up to 25,000 EGP (Madinaty). ${state.data.bus_how_en}`;
-        }
-      } else if (bestFast.builder === 'min_scores') {
-        const hit = state.data.min_scores.find((s) => new RegExp(s.pattern, 'i').test(qNorm));
-        if (hit) {
-          text = isAr
-            ? `الحد الأدنى للقبول في ${hit.ar}: ${hit.eg}% للثانوية العامة المصرية والأزهرية، و${hit.foreign}% للشهادات العربية والأجنبية.`
-            : `Minimum admission score for ${hit.en}: ${hit.eg}% for Egyptian Thanaweya Amma/Azhar, and ${hit.foreign}% for Arab/foreign certificates.`;
-        } else {
-          text = isAr
-            ? 'الحد الأدنى للقبول (ثانوية مصرية / أزهر): طب الأسنان 77%، العلاج الطبيعي 75%، الصيدلة 71%، الهندسة 68%، علوم الحاسب 60%، وباقي الكليات 55%.'
-            : 'Minimum admission scores (Egyptian Thanaweya Amma): Dentistry 77%, Physical Therapy 75%, Pharmacy 71%, Engineering 68%, Computer Science 60%, and 55% for all other faculties.';
-        }
-      } else {
-        text = isAr ? bestFast.ar : bestFast.en;
-      }
-      return {
-        answer: text,
-        source: bestFast.source,
-        links: bestFast.map ? buildMapLinks(bestFast.map) : [],
-      };
-    }
-
-    // 4. All 11 Faculties list
-    if (/\b(faculties|colleges|majors|programs?)\b|كليات|الكليات|تخصصات/.test(qNorm)) {
-      const fKey = matchFacultyKey(qNorm);
-      if (fKey && state.data.faculties[fKey]) {
-        const f = state.data.faculties[fKey];
-        const majors = (f.majors || []).map((m) => `• ${isAr ? m.name_ar : m.name_en}`).join('\n');
-        return {
-          answer: isAr
-            ? `كلية ${f.label_ar} (${f.duration_ar})\n${f.partner_ar}\nالتخصصات:\n${majors}`
-            : `Faculty of ${f.label_en} (${f.duration_en})\n${f.partner_en}\nMajors:\n${majors}`,
-          source: 'MSA_Overview_and_Faculties_EN.md',
-        };
-      }
-      const list = Object.values(state.data.faculties)
-        .map((f, i) => `${i + 1}. ${isAr ? f.label_ar : f.label_en}`)
-        .join('\n');
-      return {
-        answer: isAr
-          ? `تضم جامعة MSA إحدى عشرة كلية رسمية:\n${list}\n\nافتح تبويب "١١ كلية" لمشاهدة كل التخصصات وخطط الدراسة بالكامل.`
-          : `MSA University has 11 official faculties:\n${list}\n\nOpen the "11 Faculties" tab to explore all 27 majors and full study plans.`,
-        source: 'MSA_Overview_and_Faculties_EN.md',
-      };
-    }
-
-    // 5. Client-side bilingual RAG lexical search across 96 Q&A pairs + 151 chunks
-    let expanded = qNorm;
-    for (const [arTok, enTok] of Object.entries(AR_TO_EN_BRIDGE)) {
-      if (qNorm.includes(arTok)) expanded += ' ' + enTok;
-    }
-    const stop = new Set(['the', 'is', 'are', 'in', 'at', 'of', 'to', 'a', 'an', 'for', 'and', 'or', 'on', 'do', 'does', 'what', 'where', 'how', 'can', 'i', 'msa', 'university', 'ما', 'هي', 'هو', 'في', 'عن', 'من', 'على', 'الي', 'ايه', 'هل', 'جامعه', 'الجامعه']);
-    const qTokens = [...new Set((expanded.match(/[\u0621-\u065F]+|[a-z0-9]{2,}/g) || []).filter((t) => !stop.has(t)))];
-
-    if (qTokens.length === 0) {
-      return { answer: I18N[isAr ? 'ar' : 'en'].refuse, source: 'Guardrail' };
-    }
-
-    // Sensitive claims check (e.g. dorms/housing)
-    if (/\b(dorm|dorms|housing|accommodation|hostel)\b|سكن طلابي|سكن جامعي|مدينه جامعيه/.test(qNorm)) {
-      return {
-        answer: isAr
-          ? 'جامعة MSA لا توفر سكناً طلابياً داخلياً داخل الحرم الجامعي في سجلاتنا الحالية. يمكنك التواصل مع شؤون الطلاب (16672) للاستفسار عن السكن الخارجي القريب في 6 أكتوبر.'
-          : 'MSA University does not list on-campus student housing in our official records. Please contact Student Affairs (Hotline 16672) for guidance on nearby 6th of October housing.',
-        source: 'Guardrail',
-      };
-    }
-
-    let bestItem = null;
-    let bestScore = 0;
-
-    for (const qa of state.data.qa_pairs) {
-      const hay = normAr(qa.q + ' ' + qa.a);
-      let hits = 0;
-      for (const tok of qTokens) {
-        if (hay.includes(tok)) hits++;
-      }
-      const ratio = hits / Math.max(1, qTokens.length);
-      const langBonus = (isAr && qa.lang === 'ar') || (!isAr && qa.lang === 'en') ? 0.15 : 0;
-      const score = ratio + langBonus + (hits >= 2 ? 0.15 : 0);
-      if (hits >= 2 && score > bestScore) {
-        bestScore = score;
-        bestItem = { answer: qa.a, source: qa.src };
-      }
-    }
-
-    if (bestScore >= 0.65 && bestItem) {
-      return bestItem;
-    }
-
-    for (const ch of state.data.chunks) {
-      const hay = normAr(ch.h + ' ' + ch.t);
-      let hits = 0;
-      for (const tok of qTokens) {
-        if (hay.includes(tok)) hits++;
-      }
-      const ratio = hits / Math.max(1, qTokens.length);
-      const score = ratio + (hits >= 2 ? 0.1 : 0);
-      if (hits >= 2 && score > bestScore) {
-        bestScore = score;
-        const snippet = ch.t.length > 420 ? ch.t.slice(0, 420).trim() + '…' : ch.t;
-        bestItem = { answer: snippet, source: ch.src };
-      }
-    }
-
-    if (bestScore >= 0.65 && bestItem) {
-      return bestItem;
-    }
-
-    return { answer: I18N[isAr ? 'ar' : 'en'].refuse, source: 'Guardrail' };
-  }
-
-  function retrieveTopPassages(raw, topK = 5) {
-    const isAr = isArabicText(raw);
-    const qNorm = normAr(raw);
-    let expanded = qNorm;
-    for (const [arTok, enTok] of Object.entries(AR_TO_EN_BRIDGE)) {
-      if (qNorm.includes(arTok)) expanded += ' ' + enTok;
-    }
-    const stop = new Set(['the', 'is', 'are', 'in', 'at', 'of', 'to', 'a', 'an', 'for', 'and', 'or', 'on', 'do', 'does', 'what', 'where', 'how', 'can', 'i', 'msa', 'university', 'ما', 'هي', 'هو', 'في', 'عن', 'من', 'على', 'الي', 'ايه', 'هل', 'جامعه', 'الجامعه']);
-    const qTokens = [...new Set((expanded.match(/[\u0621-\u065F]+|[a-z0-9]{2,}/g) || []).filter((t) => !stop.has(t)))];
-    if (!qTokens.length) return [];
-
-    const scored = [];
-    for (const qa of state.data.qa_pairs) {
-      const hay = normAr(qa.q + ' ' + qa.a);
-      let hits = 0;
-      for (const tok of qTokens) if (hay.includes(tok)) hits++;
-      if (hits > 0) {
-        const langBonus = (isAr && qa.lang === 'ar') || (!isAr && qa.lang === 'en') ? 0.15 : 0;
-        scored.push({ score: hits / qTokens.length + langBonus, text: `Q: ${qa.q}\nA: ${qa.a}`, src: qa.src });
-      }
-    }
-    for (const ch of state.data.chunks) {
-      const hay = normAr(ch.h + ' ' + ch.t);
-      let hits = 0;
-      for (const tok of qTokens) if (hay.includes(tok)) hits++;
-      if (hits > 0) {
-        scored.push({ score: hits / qTokens.length, text: `[${ch.h}] ${ch.t}`, src: ch.src });
-      }
-    }
-    // Also attach matching faculty tuition/study-plan summary if a faculty is mentioned
-    const fKey = matchFacultyKey(qNorm);
-    if (fKey && state.data.tuition[fKey]) {
-      const t = state.data.tuition[fKey];
-      scored.push({
-        score: 1.4,
-        text: `Official 2026/27 Tuition (${t.label_en}): Egyptian EGP A=${t.egyptian_egp.A.total}, B=${t.egyptian_egp.B.total}, C=${t.egyptian_egp.C.total}, D=${t.egyptian_egp.D.total}; Intl USD A=${t.international_usd.A.total}..D=${t.international_usd.D.total}; UK fee=${t.uk_fee || 'N/A'}.`,
-        src: 'MSA_Tuition_Fees_and_Scholarships_Official.md',
-      });
-    }
-    scored.sort((a, b) => b.score - a.score);
-    return scored.slice(0, topK);
-  }
-
-  async function queryCloudLlmWithRag(question, isAr) {
+  /* Live Internet Search via Gemini 2.5 Flash/Pro Google Search Grounding (scoped to MSA University) */
+  async function queryLiveInternetAi(question, isAr) {
     const key = (state.aiApiKey || '').trim();
-    if (!key || state.aiModel === 'instant') return null;
+    if (!key) return null;
 
-    const passages = retrieveTopPassages(question, 5);
-    if (!passages.length || passages[0].score < 0.35) {
-      return {
-        answer: I18N[isAr ? 'ar' : 'en'].refuse,
-        source: `${state.aiModel} · Guardrail`,
-      };
-    }
-
-    const contextBlock = passages.map((p, i) => `(${i + 1}) [${p.src}] ${p.text}`).join('\n\n');
-    const roleNote = state.role === 'parent'
-      ? 'The user is a parent/guardian asking about MSA University.'
-      : 'The user is a new MSA University student.';
     const sysPrompt =
-      `You are Jarvis, the official bilingual campus assistant for MSA University (October University for Modern Sciences and Arts, 6th of October City, Egypt). ${roleNote}\n` +
-      `Rules:\n1. Answer ONLY using the verified MSA University context below. Never invent facts, fees, dates, or policies.\n` +
-      `2. If the context does not contain the answer, politely say it is not in your official MSA records and refer them to Hotline 16672 or info@msa.edu.eg.\n` +
-      `3. Reply in ${isAr ? 'natural, warm Egyptian/Modern Arabic' : 'clear, concise English'}.\n` +
-      `4. Keep answers structured, concise, and easy to read on a phone screen.\n\n` +
-      `VERIFIED MSA CONTEXT:\n${contextBlock}`;
+      `You are Jarvis, the live online AI assistant for MSA University (October University for Modern Sciences and Arts, 6th of October City, Giza, Egypt — official website https://msa.edu.eg, hotline 16672).\n` +
+      `Rules:\n` +
+      `1. Always use live Google Search on official MSA University sources (especially msa.edu.eg) to give the most up-to-date, accurate information (latest tuition, academic calendar, announcements, events, faculties, departments, scholarships, admission requirements, student services, contacts).\n` +
+      `2. Only answer questions related to MSA University. If the user asks about a different university or an unrelated topic, politely explain you only cover MSA University.\n` +
+      `3. Reply in ${isAr ? 'natural, clear Arabic (Egyptian/Modern)' : 'clear, concise English'} formatted cleanly for mobile screens.`;
 
     try {
       if (state.aiModel.startsWith('gemini')) {
@@ -597,27 +320,38 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: sysPrompt }] },
-            contents: [{ role: 'user', parts: [{ text: question }] }],
-            generationConfig: { temperature: 0.15, maxOutputTokens: 520 },
+            contents: [{ role: 'user', parts: [{ text: `MSA University (msa.edu.eg) question: ${question}` }] }],
+            tools: [{ google_search: {} }],
+            generationConfig: { temperature: 0.2, maxOutputTokens: 650 },
           }),
         });
         if (!resp.ok) throw new Error(`Gemini HTTP ${resp.status}`);
         const data = await resp.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+        const cand = data?.candidates?.[0];
+        const text = cand?.content?.parts?.map((p) => p.text || '').join('\n').trim();
         if (text) {
-          return { answer: text, source: `${state.aiModel} · Cloud RAG (${passages[0].src})` };
+          const chunks = cand?.groundingMetadata?.groundingChunks || [];
+          const links = [];
+          const seen = new Set();
+          for (const c of chunks) {
+            const uri = c?.web?.uri;
+            const title = c?.web?.title || 'msa.edu.eg';
+            if (uri && !seen.has(uri) && links.length < 3) {
+              seen.add(uri);
+              links.push({ label: `🌐 ${title.slice(0, 32)}`, url: uri });
+            }
+          }
+          if (!links.length) links.push(...buildMsaLiveLinks(question));
+          return { answer: text, source: `${state.aiModel} · Live Google Search`, links };
         }
       } else if (state.aiModel.startsWith('gpt-')) {
         const resp = await fetch('https://api.openai.com/v1/chat/completions', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${key}`,
-          },
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
           body: JSON.stringify({
             model: state.aiModel,
-            temperature: 0.15,
-            max_tokens: 520,
+            temperature: 0.2,
+            max_tokens: 600,
             messages: [
               { role: 'system', content: sysPrompt },
               { role: 'user', content: question },
@@ -628,34 +362,179 @@
         const data = await resp.json();
         const text = data?.choices?.[0]?.message?.content?.trim();
         if (text) {
-          return { answer: text, source: `${state.aiModel} · Cloud RAG (${passages[0].src})` };
+          return { answer: text, source: `${state.aiModel} · Cloud AI`, links: buildMsaLiveLinks(question) };
         }
       }
     } catch (err) {
-      console.warn('Cloud LLM fallback to Instant MSA Engine:', err);
+      console.warn('Live Cloud AI error, falling back:', err);
     }
     return null;
   }
 
-  function pickBestVoice(isAr) {
-    if (!('speechSynthesis' in window)) return null;
-    const voices = window.speechSynthesis.getVoices() || [];
-    const targetPrefix = isAr ? 'ar' : 'en';
-    const matching = voices.filter((v) => (v.lang || '').toLowerCase().startsWith(targetPrefix));
-    // Prefer high-quality neural / enhanced / Google / Apple Siri voices
-    const preferred = matching.find((v) => /neural|natural|enhanced|google|siri|maged|tarik|salma|shakir/i.test(v.name));
-    return preferred || matching[0] || null;
+  /* Zero-Key Live Internet Lookup (Wikipedia EN/AR Live REST API for MSA University) */
+  async function queryLiveWikiMsa(isAr) {
+    const endpoint = isAr
+      ? 'https://ar.wikipedia.org/api/rest_v1/page/summary/%D8%AC%D8%A7%D9%85%D8%B9%D8%A9_%D8%A3%D9%83%D8%AA%D9%88%D8%A8%D8%B1_%D9%84%D9%84%D8%B9%D9%84%D9%88%D9%85_%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9_%D9%88%D8%A7%D9%84%D8%A2%D8%AF%D8%A7%D8%A8'
+      : 'https://en.wikipedia.org/api/rest_v1/page/summary/October_University_for_Modern_Sciences_and_Arts';
+    try {
+      const r = await fetch(endpoint);
+      if (!r.ok) return null;
+      const d = await r.json();
+      if (d?.extract) {
+        return {
+          answer: d.extract,
+          source: isAr ? 'ويكيبيديا المباشرة + msa.edu.eg' : 'Live Wikipedia + msa.edu.eg',
+          links: [
+            { label: '🌐 msa.edu.eg', url: 'https://msa.edu.eg' },
+            ...(d.content_urls?.desktop?.page ? [{ label: '📖 Wikipedia', url: d.content_urls.desktop.page }] : []),
+          ],
+        };
+      }
+    } catch (_) {}
+    return null;
   }
 
-  function speakText(text, isAr) {
-    if (!state.ttsEnabled || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text.replace(/[•|]/g, ', ').slice(0, 480));
-    u.lang = isAr ? 'ar-EG' : 'en-US';
-    const best = pickBestVoice(isAr);
-    if (best) u.voice = best;
-    u.rate = 1.02;
-    window.speechSynthesis.speak(u);
+  function answerFromBuiltIn(raw) {
+    const q = (raw || '').trim();
+    if (!q) return null;
+    const isAr = isArabicText(q);
+    const qNorm = normAr(q);
+
+    if (OTHER_UNI_RE.test(qNorm)) {
+      return {
+        answer: isAr
+          ? 'أنا مساعد مخصص لجامعة MSA فقط (جامعة أكتوبر للعلوم الحديثة والآداب).'
+          : 'I am dedicated exclusively to MSA University (October University for Modern Sciences and Arts).',
+        source: 'MSA Scope Guard',
+      };
+    }
+
+    const roomHit = locateRoom(q, isAr);
+    if (roomHit) {
+      return { answer: roomHit.answer, source: roomHit.source, links: buildMapLinks(roomHit.gpsKey) };
+    }
+
+    let bestFast = null;
+    let bestFastScore = 0;
+    for (let idx = 0; idx < state.data.fast_answers.length; idx++) {
+      const e = state.data.fast_answers[idx];
+      if (e.exclude && new RegExp(e.exclude, 'i').test(qNorm)) continue;
+      for (const rule of e.rules) {
+        if (rule.every((pat) => new RegExp(pat, 'i').test(qNorm))) {
+          const score = rule.length * 10 - idx * 0.01;
+          if (score > bestFastScore) {
+            bestFastScore = score;
+            bestFast = e;
+          }
+          break;
+        }
+      }
+    }
+
+    const asksTuition = /\b(tuition|fees?|cost|price|how much)\b|مصاريف|مصروفات|رسوم|بكام|كام/.test(qNorm) && !/\bbus\b|اتوبيس|باص|مواصلات|pay|ادفع|سداد|زياده/.test(qNorm);
+    if (asksTuition) {
+      const fKey = matchFacultyKey(qNorm);
+      if (fKey && state.data.tuition[fKey]) {
+        return {
+          answer: formatTuitionAnswer(fKey, isAr),
+          source: 'MSA Official 2026/27',
+          links: [{ label: '🌐 msa.edu.eg Tuition', url: 'https://msa.edu.eg/msauniversity/admissions/tuition-fees/' }],
+        };
+      }
+    }
+
+    if (bestFast) {
+      let text = '';
+      if (bestFast.builder === 'bus') {
+        const hit = state.data.bus_routes.find((b) => new RegExp(b.pattern, 'i').test(qNorm));
+        text = hit
+          ? isAr
+            ? `اشتراك أتوبيس ${hit.ar}: ${hit.price} جنيه لكل ترم. ${state.data.bus_how_ar}`
+            : `The university bus from ${hit.en} costs ${hit.price} EGP per semester. ${state.data.bus_how_en}`
+          : isAr
+            ? `أسعار أتوبيسات الجامعة لكل ترم من 12,000 جنيه (6 أكتوبر وزايد) حتى 25,000 جنيه (مدينتي). ${state.data.bus_how_ar}`
+            : `University bus prices per semester range from 12,000 EGP (6th of October & Zayed) up to 25,000 EGP (Madinaty). ${state.data.bus_how_en}`;
+      } else if (bestFast.builder === 'min_scores') {
+        const hit = state.data.min_scores.find((s) => new RegExp(s.pattern, 'i').test(qNorm));
+        text = hit
+          ? isAr
+            ? `الحد الأدنى للقبول في ${hit.ar}: ${hit.eg}% للثانوية المصرية والأزهرية، و${hit.foreign}% للشهادات العربية والأجنبية.`
+            : `Minimum admission score for ${hit.en}: ${hit.eg}% for Egyptian Thanaweya Amma/Azhar, and ${hit.foreign}% for Arab/foreign certificates.`
+          : isAr
+            ? 'الحد الأدنى للقبول (ثانوية مصرية): طب الأسنان 77%، العلاج الطبيعي 75%، الصيدلة 71%، الهندسة 68%، علوم الحاسب 60%، وباقي الكليات 55%.'
+            : 'Minimum scores (Egyptian Thanaweya Amma): Dentistry 77%, Physical Therapy 75%, Pharmacy 71%, Engineering 68%, Computer Science 60%, others 55%.';
+      } else {
+        text = isAr ? bestFast.ar : bestFast.en;
+      }
+      return {
+        answer: text,
+        source: bestFast.source,
+        links: bestFast.map ? buildMapLinks(bestFast.map) : buildMsaLiveLinks(q),
+      };
+    }
+
+    if (/\b(faculties|colleges|majors|programs?)\b|كليات|الكليات|تخصصات/.test(qNorm)) {
+      const fKey = matchFacultyKey(qNorm);
+      if (fKey && state.data.faculties[fKey]) {
+        const f = state.data.faculties[fKey];
+        const majors = (f.majors || []).map((m) => `• ${isAr ? m.name_ar : m.name_en}`).join('\n');
+        return {
+          answer: isAr
+            ? `كلية ${f.label_ar} (${f.duration_ar})\n${f.partner_ar}\nالتخصصات:\n${majors}`
+            : `Faculty of ${f.label_en} (${f.duration_en})\n${f.partner_en}\nMajors:\n${majors}`,
+          source: 'MSA Official Guide',
+          links: buildMsaLiveLinks(f.label_en),
+        };
+      }
+      const list = Object.values(state.data.faculties)
+        .map((f, i) => `${i + 1}. ${isAr ? f.label_ar : f.label_en}`)
+        .join('\n');
+      return {
+        answer: isAr
+          ? `تضم جامعة MSA إحدى عشرة كلية رسمية:\n${list}`
+          : `MSA University has 11 official faculties:\n${list}`,
+        source: 'MSA Official Guide',
+        links: [{ label: '🌐 msa.edu.eg Faculties', url: 'https://msa.edu.eg' }],
+      };
+    }
+
+    // Lexical fallback across MSA records
+    let expanded = qNorm;
+    for (const [arTok, enTok] of Object.entries(AR_TO_EN_BRIDGE)) {
+      if (qNorm.includes(arTok)) expanded += ' ' + enTok;
+    }
+    const stop = new Set(['the', 'is', 'are', 'in', 'at', 'of', 'to', 'a', 'an', 'for', 'and', 'or', 'on', 'do', 'does', 'what', 'where', 'how', 'can', 'i', 'msa', 'university', 'ما', 'هي', 'هو', 'في', 'عن', 'من', 'على', 'الي', 'ايه', 'هل', 'جامعه', 'الجامعه']);
+    const qTokens = [...new Set((expanded.match(/[\u0621-\u065F]+|[a-z0-9]{2,}/g) || []).filter((t) => !stop.has(t)))];
+    if (!qTokens.length) return null;
+
+    let bestItem = null;
+    let bestScore = 0;
+    for (const qa of state.data.qa_pairs) {
+      const hay = normAr(qa.q + ' ' + qa.a);
+      let hits = 0;
+      for (const tok of qTokens) if (hay.includes(tok)) hits++;
+      const score = hits / qTokens.length + ((isAr && qa.lang === 'ar') || (!isAr && qa.lang === 'en') ? 0.15 : 0) + (hits >= 2 ? 0.15 : 0);
+      if (hits >= 2 && score > bestScore) {
+        bestScore = score;
+        bestItem = { answer: qa.a, source: qa.src, links: buildMsaLiveLinks(q) };
+      }
+    }
+    if (bestScore >= 0.65 && bestItem) return bestItem;
+
+    for (const ch of state.data.chunks) {
+      const hay = normAr(ch.h + ' ' + ch.t);
+      let hits = 0;
+      for (const tok of qTokens) if (hay.includes(tok)) hits++;
+      const score = hits / qTokens.length + (hits >= 2 ? 0.1 : 0);
+      if (hits >= 2 && score > bestScore) {
+        bestScore = score;
+        const snippet = ch.t.length > 400 ? ch.t.slice(0, 400).trim() + '…' : ch.t;
+        bestItem = { answer: snippet, source: ch.src, links: buildMsaLiveLinks(q) };
+      }
+    }
+    if (bestScore >= 0.65 && bestItem) return bestItem;
+
+    return null;
   }
 
   function appendMessage(role, text, meta = {}) {
@@ -697,79 +576,64 @@
     const isAr = isArabicText(trimmed);
     appendMessage('user', trimmed);
 
-    // 1. Check fast deterministic verified answers (rooms, exact fees, official rules)
-    const fastRes = answerQuestion(trimmed);
-    const useCloud = Boolean(state.aiApiKey && state.aiModel !== 'instant');
+    // 1. Direct campus room lookup is always instant (with GPS links)
+    const roomHit = locateRoom(trimmed, isAr);
+    if (roomHit) {
+      appendMessage('bot', roomHit.answer, { source: roomHit.source, links: buildMapLinks(roomHit.gpsKey) });
+      return;
+    }
 
-    // If user enabled a Cloud Flagship LLM and the question isn't a direct room/external-uni block,
-    // use Cloud RAG for complex or open-ended questions (keeping instant rooms & fast-path sub-10ms!)
-    const isRoomOrGuard = fastRes && (fastRes.links?.length || fastRes.source === 'Guardrail' || fastRes.source === 'MSA_Rooms_and_Locations_Guide.md');
-    const isSimpleFast = fastRes && fastRes.source !== 'Guardrail' && trimmed.split(/\s+/).length <= 8;
-
-    if (useCloud && !isRoomOrGuard && !isSimpleFast) {
+    // 2. Live Internet AI Search (Gemini 2.5 Flash/Pro with Live Google Search on msa.edu.eg)
+    if (state.aiApiKey) {
       const thinkingEl = appendMessage(
         'bot',
-        isAr ? `جارٍ التفكير عبر ${state.aiModel}...` : `Thinking with ${state.aiModel}...`,
+        isAr ? `جارٍ البحث المباشر على الإنترنت عن جامعة MSA عبر ${state.aiModel}...` : `Searching live internet for MSA University via ${state.aiModel}...`,
         { thinking: true }
       );
-      const cloudRes = await queryCloudLlmWithRag(trimmed, isAr);
+      const liveRes = await queryLiveInternetAi(trimmed, isAr);
       thinkingEl.remove();
-      if (cloudRes) {
-        appendMessage('bot', cloudRes.answer, { source: cloudRes.source });
-        speakText(cloudRes.answer, isArabicText(cloudRes.answer));
+      if (liveRes) {
+        appendMessage('bot', liveRes.answer, { source: liveRes.source, links: liveRes.links });
         return;
       }
     }
 
-    if (fastRes) {
-      appendMessage('bot', fastRes.answer, { source: fastRes.source, links: fastRes.links });
-      speakText(fastRes.answer, isArabicText(fastRes.answer));
+    // 3. Built-in verified MSA answer + live msa.edu.eg links
+    const builtIn = answerFromBuiltIn(trimmed);
+    if (builtIn) {
+      appendMessage('bot', builtIn.answer, { source: builtIn.source, links: builtIn.links });
+      return;
     }
-  }
 
-  function updateModelBadge() {
-    const el = $('activeModelLabel');
-    if (!el) return;
-    if (state.aiApiKey && state.aiModel !== 'instant') {
-      el.textContent = state.aiModel === 'gemini-2.5-flash'
-        ? 'Gemini 2.5 Flash'
-        : state.aiModel === 'gemini-2.5-pro'
-          ? 'Gemini 2.5 Pro'
-          : 'GPT-4o mini';
-    } else {
-      el.textContent = state.lang === 'ar' ? 'محرك MSA الذكي' : 'MSA Smart AI';
+    // 4. Zero-Key Live Internet Fallback (Live Wikipedia MSA + direct official msa.edu.eg live search)
+    const thinkingEl = appendMessage(
+      'bot',
+      isAr ? 'جارٍ البحث المباشر في مصادر جامعة MSA على الإنترنت...' : 'Checking live MSA University online sources...',
+      { thinking: true }
+    );
+    const wikiRes = /founder|founded|history|president|nawal|el degwi|about msa|تاريخ|تاسيس|نوال الدجوي|رئيس/.test(normAr(trimmed))
+      ? await queryLiveWikiMsa(isAr)
+      : null;
+    thinkingEl.remove();
+
+    if (wikiRes) {
+      appendMessage('bot', wikiRes.answer, { source: wikiRes.source, links: [...wikiRes.links, ...buildMsaLiveLinks(trimmed)] });
+      return;
     }
-  }
 
-  function setupAiSettingsModal() {
-    const modal = $('aiModal');
-    const sel = $('aiModelSelect');
-    const keyInput = $('aiApiKey');
-    sel.value = state.aiModel;
-    keyInput.value = state.aiApiKey;
-
-    $('btnAiSettings').addEventListener('click', () => {
-      sel.value = state.aiModel;
-      keyInput.value = state.aiApiKey;
-      modal.classList.remove('hidden');
+    const fallbackMsg = isAr
+      ? 'اضغط على الروابط المباشرة بالأسفل للبحث الحي على موقع جامعة MSA الرسمي (msa.edu.eg)، أو فعّل مفتاح Gemini API المجاني من زر "⚡ Live AI" بالأعلى للحصول على إجابات ذكاء اصطناعي فورية مباشرة من الإنترنت.'
+      : 'Tap below to search live official MSA University pages (msa.edu.eg) directly, or add a free Gemini API key in "⚡ Live AI" above for instant AI answers grounded in live Google Search on msa.edu.eg.';
+    appendMessage('bot', fallbackMsg, {
+      source: 'Live Web · msa.edu.eg',
+      links: buildMsaLiveLinks(trimmed),
     });
-    $('btnCloseAi').addEventListener('click', () => modal.classList.add('hidden'));
-    $('btnSaveAi').addEventListener('click', () => {
-      state.aiModel = sel.value;
-      state.aiApiKey = keyInput.value.trim();
-      localStorage.setItem('msa_ai_model', state.aiModel);
-      localStorage.setItem('msa_ai_key', state.aiApiKey);
-      updateModelBadge();
-      modal.classList.add('hidden');
-    });
-    updateModelBadge();
   }
 
   function renderQuickChips() {
     const wrap = $('quickChips');
     wrap.innerHTML = '';
-    const chips = QUICK_CHIPS[state.role][state.lang];
-    chips.forEach((label) => {
+    QUICK_CHIPS[state.lang].forEach((label) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'chip';
@@ -845,12 +709,8 @@
     Object.entries(state.data.faculties).forEach(([key, f]) => {
       const scoreHit = state.data.min_scores.find((s) => new RegExp(s.pattern, 'i').test(normAr(f.label_en)));
       const scoreTxt = scoreHit
-        ? isAr
-          ? `الحد الأدنى: ${scoreHit.eg}%`
-          : `Min: ${scoreHit.eg}%`
-        : isAr
-          ? 'الحد الأدنى: 55%'
-          : 'Min: 55%';
+        ? isAr ? `الحد الأدنى: ${scoreHit.eg}%` : `Min: ${scoreHit.eg}%`
+        : isAr ? 'الحد الأدنى: 55%' : 'Min: 55%';
 
       const majorsHtml = (f.majors || [])
         .map((m) => {
@@ -929,6 +789,22 @@
     if (target) target.classList.add('highlight');
   }
 
+  function updateModelBadge() {
+    const el = $('activeModelLabel');
+    if (!el) return;
+    if (state.aiApiKey) {
+      el.textContent = state.aiModel.startsWith('gemini') ? 'Gemini Live' : 'GPT Live';
+    } else {
+      el.textContent = state.lang === 'ar' ? 'الويب الحي' : 'Live AI';
+    }
+  }
+
+  function syncSystemThemeMeta() {
+    const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const meta = $('themeColorMeta');
+    if (meta) meta.setAttribute('content', dark ? '#021B2E' : '#042B49');
+  }
+
   function applyLanguage() {
     const t = I18N[state.lang];
     document.documentElement.lang = state.lang;
@@ -938,11 +814,9 @@
     $('btnLang').textContent = t.langBtn;
     $('chatInput').placeholder = t.inputPlaceholder;
     $('roomInput').placeholder = t.roomPlaceholder;
-    $('installTopLabel').textContent = t.installTop;
     $('iosModalTitle').textContent = t.iosTitle;
     $('iosStepsList').innerHTML = t.iosSteps.map((s) => `<li>${s}</li>`).join('');
     $('btnIosDone').textContent = t.iosDone;
-    $('btnTtsToggle').innerHTML = `${state.ttsEnabled ? '🔊' : '🔇'} <span>${state.ttsEnabled ? t.voiceOn : t.voiceOff}</span>`;
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const k = el.getAttribute('data-i18n');
@@ -960,8 +834,7 @@
 
   function resetWelcome() {
     $('chatMessages').innerHTML = '';
-    const t = I18N[state.lang];
-    appendMessage('bot', state.role === 'parent' ? t.welcomeParent : t.welcomeStudent);
+    appendMessage('bot', I18N[state.lang].welcome);
   }
 
   function setupInstallExperience() {
@@ -973,66 +846,81 @@
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
     const banner = $('installBanner');
-    const topBtn = $('btnInstallTop');
     const actionBtn = $('btnInstallAction');
-
     if (isStandalone) return;
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       state.deferredPrompt = e;
       banner.classList.remove('hidden');
-      topBtn.classList.remove('hidden');
       $('installBadge').textContent = isAndroid ? 'ANDROID' : 'APP';
-      $('installHeading').textContent = state.lang === 'ar' ? 'ثبّت تطبيق MSA Jarvis على جهازك' : 'Install MSA Jarvis App (1-Tap)';
-      $('installDesc').textContent = state.lang === 'ar' ? 'يعمل سريعاً وحتى بدون إنترنت على أندرويد واللاب توب.' : 'Fast home-screen app that works online & offline.';
+      $('installHeading').textContent = state.lang === 'ar' ? 'ثبّت تطبيق MSA Jarvis' : 'Install MSA Jarvis App';
+      $('installDesc').textContent = state.lang === 'ar' ? 'تثبيت سريع على الشاشة الرئيسية.' : '1-tap install on your home screen.';
     });
 
     if (isIOS) {
       banner.classList.remove('hidden');
-      topBtn.classList.remove('hidden');
       $('installBadge').textContent = 'APPLE iOS';
-      $('installHeading').textContent = state.lang === 'ar' ? 'إضافة التطبيق لشاشة الآيفون / الآيباد' : 'Install MSA Jarvis on iPhone / iPad';
-      $('installDesc').textContent = state.lang === 'ar' ? 'اضغط Share (↑) ثم Add to Home Screen.' : 'Tap Share (↑) → Add to Home Screen in Safari.';
+      $('installHeading').textContent = state.lang === 'ar' ? 'تثبيت على آيفون / آيباد' : 'Install on iPhone / iPad';
+      $('installDesc').textContent = state.lang === 'ar' ? 'اضغط Share (↑) ثم Add to Home Screen.' : 'Safari → Share (↑) → Add to Home Screen.';
       actionBtn.textContent = state.lang === 'ar' ? 'الخطوات' : 'How to Install';
     } else if (forcedPlatform === 'android' || isAndroid) {
       banner.classList.remove('hidden');
-      topBtn.classList.remove('hidden');
       $('installBadge').textContent = 'ANDROID';
-      $('installHeading').textContent = state.lang === 'ar' ? 'ثبّت تطبيق MSA Jarvis على أندرويد' : 'Install MSA Jarvis on Android';
-      $('installDesc').textContent = state.lang === 'ar' ? 'اضغط تثبيت أو من قائمة Chrome اختر Add to Home screen.' : 'Tap Install, or Chrome Menu (⋮) → Install App.';
+      $('installHeading').textContent = state.lang === 'ar' ? 'تثبيت على أندرويد' : 'Install on Android';
+      $('installDesc').textContent = state.lang === 'ar' ? 'اضغط تثبيت أو من قائمة Chrome.' : 'Tap Install or Chrome Menu (⋮) → Install App.';
     }
 
-    async function triggerInstall() {
+    actionBtn.addEventListener('click', async () => {
       if (state.deferredPrompt) {
         state.deferredPrompt.prompt();
         await state.deferredPrompt.userChoice;
         state.deferredPrompt = null;
         banner.classList.add('hidden');
-        topBtn.classList.add('hidden');
       } else if (isIOS) {
         $('iosModal').classList.remove('hidden');
       } else {
         alert(
           state.lang === 'ar'
-            ? 'لتثبيت التطبيق: افتح قائمة المتصفح (⋮) واختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".'
-            : 'To install the app: open your browser menu (⋮) and choose "Install App" or "Add to Home Screen".'
+            ? 'افتح قائمة المتصفح (⋮) واختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".'
+            : 'Open your browser menu (⋮) and choose "Install App" or "Add to Home Screen".'
         );
       }
-    }
+    });
 
-    actionBtn.addEventListener('click', triggerInstall);
-    topBtn.addEventListener('click', triggerInstall);
     $('btnDismissInstall').addEventListener('click', () => banner.classList.add('hidden'));
     $('btnCloseIos').addEventListener('click', () => $('iosModal').classList.add('hidden'));
     $('btnIosDone').addEventListener('click', () => $('iosModal').classList.add('hidden'));
+  }
+
+  function setupAiSettingsModal() {
+    const modal = $('aiModal');
+    const sel = $('aiModelSelect');
+    const keyInput = $('aiApiKey');
+    sel.value = state.aiModel;
+    keyInput.value = state.aiApiKey;
+
+    $('btnAiSettings').addEventListener('click', () => {
+      sel.value = state.aiModel;
+      keyInput.value = state.aiApiKey;
+      modal.classList.remove('hidden');
+    });
+    $('btnCloseAi').addEventListener('click', () => modal.classList.add('hidden'));
+    $('btnSaveAi').addEventListener('click', () => {
+      state.aiModel = sel.value;
+      state.aiApiKey = keyInput.value.trim();
+      localStorage.setItem('msa_ai_model', state.aiModel);
+      localStorage.setItem('msa_ai_key', state.aiApiKey);
+      updateModelBadge();
+      modal.classList.add('hidden');
+    });
+    updateModelBadge();
   }
 
   function setupVoiceMic() {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     const micBtn = $('btnMic');
     if (!SpeechRec) {
-      micBtn.title = 'Voice input not supported in this browser';
       micBtn.style.opacity = '0.45';
       return;
     }
@@ -1044,16 +932,14 @@
       const rec = new SpeechRec();
       rec.lang = state.lang === 'ar' ? 'ar-EG' : 'en-US';
       rec.interimResults = false;
-      rec.maxAlternatives = 1;
       state.recognition = rec;
       state.isRecording = true;
       micBtn.classList.add('recording');
 
       rec.onresult = (ev) => {
         const transcript = ev.results[0][0].transcript;
-        $('chatInput').value = transcript;
-        handleUserQuestion(transcript);
         $('chatInput').value = '';
+        handleUserQuestion(transcript);
       };
       rec.onerror = () => {};
       rec.onend = () => {
@@ -1065,6 +951,11 @@
   }
 
   async function init() {
+    syncSystemThemeMeta();
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncSystemThemeMeta);
+    }
+
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
@@ -1072,7 +963,6 @@
     const res = await fetch('./data/msa_knowledge.json');
     state.data = await res.json();
 
-    // Tab switching
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const target = btn.getAttribute('data-tab');
@@ -1081,50 +971,20 @@
       });
     });
 
-    // Role switch (Student vs Parent)
-    document.querySelectorAll('.role-pill').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.role = btn.getAttribute('data-role');
-        document.querySelectorAll('.role-pill').forEach((b) => b.classList.toggle('active', b.getAttribute('data-role') === state.role));
-        renderQuickChips();
-        resetWelcome();
-      });
-    });
-
-    // Language switch
     $('btnLang').addEventListener('click', () => {
       state.lang = state.lang === 'en' ? 'ar' : 'en';
       applyLanguage();
       resetWelcome();
     });
 
-    // Theme switch
-    $('btnTheme').addEventListener('click', () => {
-      state.theme = state.theme === 'light' ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', state.theme);
-      $('btnTheme').textContent = state.theme === 'light' ? '🌙' : '☀️';
-    });
-
-    // TTS Toggle
-    $('btnTtsToggle').addEventListener('click', () => {
-      state.ttsEnabled = !state.ttsEnabled;
-      if (!state.ttsEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-      $('btnTtsToggle').classList.toggle('on', state.ttsEnabled);
-      applyLanguage();
-    });
-
-    // Clear Chat
-    $('btnClearChat').addEventListener('click', resetWelcome);
-
-    // Chat submit
     $('chatForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const input = $('chatInput');
-      handleUserQuestion(input.value);
+      const val = input.value;
       input.value = '';
+      handleUserQuestion(val);
     });
 
-    // Tuition controls
     $('facultySelect').addEventListener('change', renderTuitionCard);
     document.querySelectorAll('.cur-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1134,7 +994,6 @@
       });
     });
 
-    // Room finder
     $('roomForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const val = $('roomInput').value.trim();
@@ -1153,7 +1012,6 @@
       }
     });
 
-    // Interactive SVG wing clicks
     document.querySelectorAll('.svg-wing').forEach((el) => {
       el.addEventListener('click', () => {
         const w = el.getAttribute('data-wing');
@@ -1188,6 +1046,6 @@
 
   init().catch((err) => {
     console.error(err);
-    $('chatMessages').innerHTML = '<div class="msg bot">Failed to load MSA knowledge base. Please reload.</div>';
+    $('chatMessages').innerHTML = '<div class="msg bot">Failed to load MSA app. Please reload.</div>';
   });
 })();

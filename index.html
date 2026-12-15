@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="light">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>MSA Jarvis · Campus Guide for New Students & Parents</title>
-  <meta name="description" content="Ask Jarvis anything about MSA University — 2026/27 tuition fees, 11 faculties, scholarships, admission papers, bus fees, rooms & campus map in English and Arabic." />
-  <meta name="theme-color" content="#042B49" />
+  <title>MSA Jarvis · Online Campus Guide</title>
+  <meta name="description" content="Ask Jarvis anything about MSA University — live online MSA University search, 2026/27 tuition fees, 11 faculties, scholarships, admission papers, bus fees, rooms & campus map in English and Arabic." />
+  <meta name="theme-color" content="#042B49" id="themeColorMeta" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MSA Jarvis" />
@@ -19,41 +19,37 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Header -->
+    <!-- Clean Non-Overlapping Top Header -->
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand">
           <img src="./icons/icon-192.png" alt="MSA Jarvis" class="brand-icon" />
           <div class="brand-text">
             <h1 id="brandTitle">MSA Jarvis</h1>
-            <p id="brandSub">Students &amp; Parents Campus Guide</p>
+            <p id="brandSub">MSA Online Guide</p>
           </div>
         </div>
         <div class="topbar-actions">
-          <button id="btnAiSettings" class="pill-btn model-pill" type="button" title="Online AI Model Selection">
-            ⚡ <span id="activeModelLabel">Online AI</span>
-          </button>
-          <button id="btnInstallTop" class="pill-btn accent-btn hidden" type="button">
-            <span id="installTopLabel">Install App</span>
+          <button id="btnAiSettings" class="pill-btn model-pill" type="button" title="Live Internet AI Model">
+            ⚡ <span id="activeModelLabel">Live AI</span>
           </button>
           <button id="btnLang" class="pill-btn" type="button" aria-label="Switch Language">العربية</button>
-          <button id="btnTheme" class="icon-btn" type="button" aria-label="Toggle Theme" title="Light / Dark">🌙</button>
         </div>
       </div>
     </header>
 
-    <!-- Smart Install Banner (Apple iOS / Android / Desktop) -->
+    <!-- Smart Install Banner (Apple iOS / Android) -->
     <section id="installBanner" class="install-banner hidden" role="region" aria-label="Install App">
       <div class="install-banner-inner">
         <div class="install-info">
           <span id="installBadge" class="install-badge">APP</span>
           <div>
             <strong id="installHeading">Install MSA Jarvis on your phone</strong>
-            <p id="installDesc">Works offline on iPhone, Android, tablet &amp; laptop.</p>
+            <p id="installDesc">Works on iPhone, Android, tablet &amp; laptop.</p>
           </div>
         </div>
         <div class="install-actions">
-          <button id="btnInstallAction" class="btn-primary-sm" type="button">Install Now</button>
+          <button id="btnInstallAction" class="btn-primary-sm" type="button">Install</button>
           <button id="btnDismissInstall" class="btn-ghost-sm" type="button" aria-label="Dismiss">✕</button>
         </div>
       </div>
@@ -77,35 +73,20 @@
 
     <!-- Main Content -->
     <main class="main-area">
-      <!-- TAB 1: ASK JARVIS (CHAT & VOICE) -->
-      <section id="tab-chat" class="tab-panel active">
-        <div class="audience-bar">
-          <div class="audience-pills" role="tablist" aria-label="Role">
-            <button id="roleStudent" class="role-pill active" type="button" data-role="student">
-              🎓 <span data-i18n="roleStudent">New Student</span>
-            </button>
-            <button id="roleParent" class="role-pill" type="button" data-role="parent">
-              👨‍👩‍👧 <span data-i18n="roleParent">Parent / Guardian</span>
-            </button>
-          </div>
-          <div class="voice-controls">
-            <button id="btnTtsToggle" class="mini-toggle" type="button" title="Toggle Read Aloud">🔇 <span data-i18n="voiceOff">Read Off</span></button>
-            <button id="btnClearChat" class="mini-toggle" type="button" data-i18n="clearChat">Clear</button>
-          </div>
-        </div>
-
+      <!-- TAB 1: ASK JARVIS (LIVE MSA INTERNET + VERIFIED GUIDE) -->
+      <section id="tab-chat" class="tab-panel active chat-panel">
         <div id="quickChips" class="quick-chips" aria-label="Quick Questions"></div>
 
         <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
 
         <form id="chatForm" class="chat-composer" autocomplete="off">
           <button id="btnMic" class="mic-btn" type="button" title="Speak Question" aria-label="Voice Input">🎤</button>
-          <input id="chatInput" type="text" placeholder="Ask about rooms (C111), tuition fees, admission papers, bus..." />
+          <input id="chatInput" type="text" placeholder="Ask anything about MSA University..." />
           <button class="send-btn" type="submit" data-i18n="sendBtn">Ask</button>
         </form>
       </section>
 
-      <!-- TAB 2: TUITION & SCHOLARSHIPS (PARENTS & STUDENTS) -->
+      <!-- TAB 2: TUITION & SCHOLARSHIPS -->
       <section id="tab-tuition" class="tab-panel">
         <div class="panel-header">
           <div>
@@ -149,7 +130,6 @@
         </form>
         <div id="roomResult" class="info-card hidden"></div>
 
-        <!-- Interactive Simplified MSA Main Building Schematic -->
         <div class="info-card map-card">
           <div class="map-legend">
             <span class="leg"><i style="background:#5BC0DE"></i> C</span>
@@ -160,7 +140,6 @@
           </div>
           <svg id="campusSvg" viewBox="0 0 640 270" class="campus-svg" role="img" aria-label="MSA University Main Building Wings Map">
             <rect x="0" y="0" width="640" height="270" rx="16" fill="#062238" />
-            <!-- Science Side -->
             <text x="155" y="30" fill="#8ACB7C" font-size="12" font-weight="700" text-anchor="middle">SCIENCE &amp; TECH SIDE</text>
             <g id="wing-C" class="svg-wing" data-wing="C">
               <rect x="34" y="48" width="108" height="72" rx="12" fill="#5BC0DE" fill-opacity="0.24" stroke="#5BC0DE" stroke-width="2.5"/>
@@ -178,19 +157,16 @@
               <text x="154" y="190" fill="#CFE4F5" font-size="11" text-anchor="middle">Entrance IV · Pharm / Bio</text>
             </g>
 
-            <!-- Central Hall / Roman Theatre -->
             <circle cx="320" cy="130" r="36" fill="#0D3B60" stroke="#FFB606" stroke-width="2.5"/>
             <text x="320" y="126" fill="#FFB606" font-size="11" font-weight="700" text-anchor="middle">Central</text>
             <text x="320" y="142" fill="#FFFFFF" font-size="11" font-weight="700" text-anchor="middle">Plaza</text>
 
-            <!-- SSB Building 2 -->
             <g id="wing-SSB" class="svg-wing" data-wing="SSB">
               <rect x="256" y="200" width="128" height="50" rx="10" fill="#FFB606" fill-opacity="0.18" stroke="#FFB606" stroke-width="2"/>
               <text x="320" y="222" fill="#FFB606" font-size="13" font-weight="800" text-anchor="middle">SSB (Building 2)</text>
               <text x="320" y="239" fill="#E5EFF7" font-size="10.5" text-anchor="middle">Student Affairs · Cinema</text>
             </g>
 
-            <!-- Arts Side -->
             <text x="492" y="30" fill="#FFB606" font-size="12" font-weight="700" text-anchor="middle">ARTS &amp; HUMANITIES SIDE</text>
             <g id="wing-A" class="svg-wing" data-wing="A">
               <rect x="380" y="48" width="110" height="72" rx="12" fill="#E8912D" fill-opacity="0.24" stroke="#E8912D" stroke-width="2.5"/>
@@ -231,44 +207,42 @@
     </nav>
   </div>
 
-  <!-- Online Best-Performance AI Model Settings Modal -->
+  <!-- Live Internet AI Model Settings Modal -->
   <div id="aiModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
     <div class="modal-card ai-modal-card">
       <div class="modal-head">
-        <h3 id="aiModalTitle">⚡ Online AI Model Selection (Best Performance)</h3>
+        <h3 id="aiModalTitle">⚡ Live Internet MSA AI Engine</h3>
         <button id="btnCloseAi" class="icon-btn" type="button" aria-label="Close">✕</button>
       </div>
-      <p class="muted" id="aiModalDesc" style="margin-bottom:12px">
-        Unlike the offline Edge Kiosk (limited to 4-bit 1.5B models), this online app combines our verified MSA 2026/27 RAG knowledge base with flagship Cloud AI models for native Egyptian Arabic &amp; English reasoning.
+      <p class="muted" style="margin-bottom:12px">
+        Searches the <strong>live internet for MSA University (msa.edu.eg)</strong> using Google Search Grounding + flagship Cloud AI models—not limited to offline local files.
       </p>
 
-      <label class="field-label" for="aiModelSelect" id="lblModelSelect">Active AI Engine</label>
+      <label class="field-label" for="aiModelSelect">Active Cloud AI Model</label>
       <select id="aiModelSelect" class="select-input" style="margin-bottom:10px">
-        <option value="gemini-2.5-flash">Google Gemini 2.5 Flash (Recommended · Ultra-Fast Bilingual Cloud RAG)</option>
-        <option value="gemini-2.5-pro">Google Gemini 2.5 Pro (Deepest Reasoning · Study Plans &amp; Transfers)</option>
-        <option value="gpt-4o-mini">OpenAI GPT-4o mini (Fast Cloud Fallback)</option>
-        <option value="instant">MSA Instant Engine (Zero-Key · Built-in 247-Vector Verified KB)</option>
+        <option value="gemini-2.5-flash">Google Gemini 2.5 Flash + Live Google Search (Recommended)</option>
+        <option value="gemini-2.5-pro">Google Gemini 2.5 Pro + Live Google Search (Deepest)</option>
+        <option value="gpt-4o-mini">OpenAI GPT-4o mini (Cloud)</option>
       </select>
 
       <div id="apiKeyGroup">
-        <label class="field-label" for="aiApiKey" id="lblApiKey">Cloud API Key (stored locally on your device only)</label>
-        <input id="aiApiKey" type="password" class="text-input" placeholder="Paste Gemini or OpenAI API key (optional — works without key too)" />
+        <label class="field-label" for="aiApiKey">Gemini / OpenAI API Key (stored locally on your device)</label>
+        <input id="aiApiKey" type="password" class="text-input" placeholder="Paste Gemini API key for live Google Search on msa.edu.eg" />
         <p class="muted" style="font-size:0.74rem;margin:6px 0 10px">
-          No key? The app automatically falls back to our verified MSA Instant Engine (247 official MSA records) so every student &amp; parent gets accurate answers immediately.
+          With a free Google AI Studio key, Jarvis searches live <strong>msa.edu.eg</strong> pages, news, calendar &amp; policies in real time with clickable citations. Without a key, it uses Live Wikipedia + Official MSA Web Search + Verified MSA Records.
         </p>
       </div>
 
       <div class="stack-compare">
-        <strong>Online vs. Edge Upgrade Stack:</strong>
+        <strong>Online Live-Web Architecture:</strong>
         <ul>
-          <li><strong>LLM:</strong> Qwen 2.5 1.5B Q4_K_M (Edge) → <strong>Gemini 2.5 Flash / Pro (Cloud)</strong></li>
-          <li><strong>STT:</strong> Whisper Small Q5_1 (Edge) → <strong>Cloud Neural ASR (ar-EG &amp; en-US)</strong></li>
-          <li><strong>TTS:</strong> Piper INT8 / 16 kHz Cache → <strong>Device Neural Voices (Apple / Google)</strong></li>
-          <li><strong>RAG:</strong> Same verified 2026/27 MSA Official Knowledge Base (0% hallucination)</li>
+          <li><strong>Live Web Search:</strong> Gemini 2.5 Flash with <code>google_search</code> grounding scoped to MSA University (<code>msa.edu.eg</code>)</li>
+          <li><strong>Live Zero-Key Fallback:</strong> Live Wikipedia REST API + Official <code>msa.edu.eg</code> Search + Verified 2026/27 MSA Records</li>
+          <li><strong>Voice Input:</strong> Cloud Neural ASR (<code>ar-EG</code> &amp; <code>en-US</code>)</li>
         </ul>
       </div>
 
-      <button id="btnSaveAi" class="send-btn full-w" type="button">Save &amp; Apply Model</button>
+      <button id="btnSaveAi" class="send-btn full-w" type="button">Save &amp; Enable Live Web AI</button>
     </div>
   </div>
 
