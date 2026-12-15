@@ -139,268 +139,267 @@
 
           <div class="bp-viewport" id="bpViewport">
             <div class="bp-stage" id="bpStage">
-              <svg id="campusSvg" viewBox="0 0 1120 720" class="bp-svg" role="img" aria-label="MSA University Architectural Campus Blueprint from Gate 2">
+              <svg id="campusSvg" viewBox="0 0 1200 680" class="bp-svg" role="img" aria-label="MSA University GPS Top-View Simplified Blueprint">
                 <defs>
                   <pattern id="bpMinor" width="20" height="20" patternUnits="userSpaceOnUse">
-                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#0C3152" stroke-width="0.8"/>
+                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#0B2E4E" stroke-width="0.75"/>
                   </pattern>
                   <pattern id="bpMajor" width="100" height="100" patternUnits="userSpaceOnUse">
                     <rect width="100" height="100" fill="url(#bpMinor)"/>
-                    <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#154772" stroke-width="1.2"/>
+                    <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#154670" stroke-width="1.15"/>
                   </pattern>
                   <marker id="entryArrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                     <path d="M 0 10 L 5 0 L 10 10 z" fill="#8ACB7C"/>
                   </marker>
                 </defs>
 
-                <!-- Blueprint Drafting Sheet Background -->
-                <rect x="0" y="0" width="1120" height="720" fill="#04192C"/>
-                <rect x="14" y="14" width="1092" height="692" fill="url(#bpMajor)" stroke="#2A6A9B" stroke-width="2"/>
-                <rect x="20" y="20" width="1080" height="680" fill="none" stroke="#1B4D76" stroke-width="1"/>
+                <!-- Blueprint Sheet Background -->
+                <rect x="0" y="0" width="1200" height="680" fill="#04192C"/>
+                <rect x="12" y="12" width="1176" height="656" fill="url(#bpMajor)" stroke="#2A6A9B" stroke-width="2"/>
+                <rect x="18" y="18" width="1164" height="644" fill="none" stroke="#1A4B73" stroke-width="1"/>
 
-                <!-- Blueprint Header & Title Block (Top Left & Top Right) -->
-                <text x="36" y="44" fill="#8ACB7C" font-size="13" font-weight="800" letter-spacing="1.8">MSA UNIVERSITY · ARCHITECTURAL CAMPUS BLUEPRINT</text>
-                <text x="36" y="61" fill="#8FB5D4" font-size="10.5" font-weight="600">6TH OF OCTOBER CAMPUS (50 ACRES) · ORIENTATION: ENTERING FROM GATE 2 (CENTER)</text>
-
-                <!-- Compass Rose (Top Right) -->
-                <g transform="translate(1054, 48)">
-                  <circle cx="0" cy="0" r="20" fill="#06223A" stroke="#4D8EC2" stroke-width="1.4"/>
-                  <polygon points="0,-15 4,-3 0,-6 -4,-3" fill="#8ACB7C"/>
-                  <polygon points="0,15 4,3 0,6 -4,3" fill="#4D8EC2"/>
-                  <text x="0" y="-22" fill="#8ACB7C" font-size="9" font-weight="800" text-anchor="middle">CAMPUS</text>
+                <!-- Blueprint Title Block (Top Right — over open northern space) -->
+                <g transform="translate(650, 36)">
+                  <rect x="0" y="0" width="514" height="74" rx="8" fill="#052138" stroke="#2D6F9F" stroke-width="1.5"/>
+                  <text x="18" y="26" fill="#8ACB7C" font-size="13.5" font-weight="800" letter-spacing="1.4">MSA UNIVERSITY · GPS TOP-VIEW BLUEPRINT</text>
+                  <text x="18" y="46" fill="#B6D3EA" font-size="10.5" font-weight="600">6TH OF OCTOBER (29.9567°N, 30.9579°E) · SIMPLIFIED SATELLITE PLAN</text>
+                  <text x="18" y="62" fill="#FFB606" font-size="10" font-weight="700">ORIENTED FROM GATE 2 (MAIN CENTER ENTRANCE ALONG AL WAHAT RD)</text>
                 </g>
 
-                <!-- Subtle Campus Green Courtyards & Pedestrian Spine -->
-                <rect x="44" y="76" width="1032" height="534" rx="14" fill="none" stroke="#1E5886" stroke-width="1.2" stroke-dasharray="6 4"/>
-                <!-- Main Central Walkway from Gate 2 up through Roman Theatre, SSB, Food Court -->
-                <path d="M 560 618 L 560 198" stroke="#FFB606" stroke-width="3" stroke-dasharray="7 6" opacity="0.55" marker-end="url(#entryArrow)"/>
-                <!-- East-West Main Campus Avenue -->
-                <path d="M 110 385 L 1010 385" stroke="#3B7EB0" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.45"/>
-                <!-- Upper Campus Avenue -->
-                <path d="M 110 218 L 1010 218" stroke="#3B7EB0" stroke-width="2" stroke-dasharray="6 5" opacity="0.4"/>
+                <!-- Campus Real Boundary Polygon (Traced from GPS Satellite View) -->
+                <path d="M 32 586 L 32 92 L 420 92 L 628 368 L 1168 368 L 1168 586 Z"
+                      fill="#062239" fill-opacity="0.72" stroke="#4F96C9" stroke-width="2.2" stroke-linejoin="round"/>
+
+                <!-- Curved Inner Campus Loop Road (Matches Satellite Loop Around Main Building) -->
+                <path d="M 196 586 L 196 290 Q 202 150 388 122 Q 456 122 612 368 L 612 586"
+                      fill="none" stroke="#1E527B" stroke-width="14" stroke-linecap="round"/>
+                <path d="M 196 586 L 196 290 Q 202 150 388 122 Q 456 122 612 368 L 612 586"
+                      fill="none" stroke="#4D8EC2" stroke-width="1.4" stroke-dasharray="6 6"/>
+
+                <!-- Eastern Campus Internal Road -->
+                <line x1="612" y1="392" x2="1156" y2="392" stroke="#1E527B" stroke-width="10"/>
+                <line x1="612" y1="392" x2="1156" y2="392" stroke="#4D8EC2" stroke-width="1.2" stroke-dasharray="6 6"/>
 
                 <!-- ========================================================= -->
-                <!-- ZONE 1 (UPPER CAMPUS): SPORTS COMPLEX & FOOD COURT        -->
+                <!-- GREEN MAIN LAWN & CIRCULAR FOUNTAIN (STRAIGHT FROM GATE 2) -->
                 <!-- ========================================================= -->
-                <g id="wing-SPORTS" class="bp-node" data-wing="SPORTS">
-                  <!-- Sports Grounds Enclosure -->
-                  <rect x="48" y="86" width="490" height="114" rx="10" fill="#0B3B2B" fill-opacity="0.55" stroke="#68D391" stroke-width="2"/>
-                  <text x="64" y="105" fill="#8ACB7C" font-size="11" font-weight="800" letter-spacing="1">OUTDOOR SPORTS COMPLEX</text>
+                <polygon points="222,578 398,386 588,578" fill="#0D3D2B" fill-opacity="0.7" stroke="#4CAF50" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <circle cx="404" cy="512" r="16" fill="#0B3B5E" stroke="#5BC0DE" stroke-width="2"/>
+                <text x="404" y="544" fill="#8ACB7C" font-size="10" font-weight="800" text-anchor="middle" letter-spacing="0.8">MAIN LAWN</text>
 
-                  <!-- Football Field Drawing -->
-                  <rect x="64" y="114" width="166" height="74" rx="4" fill="#124E37" stroke="#8ACB7C" stroke-width="1.5"/>
-                  <line x1="147" y1="114" x2="147" y2="188" stroke="#8ACB7C" stroke-width="1.2"/>
-                  <circle cx="147" cy="151" r="14" fill="none" stroke="#8ACB7C" stroke-width="1.2"/>
-                  <rect x="64" y="133" width="22" height="36" fill="none" stroke="#8ACB7C" stroke-width="1.1"/>
-                  <rect x="208" y="133" width="22" height="36" fill="none" stroke="#8ACB7C" stroke-width="1.1"/>
-                  <text x="147" y="155" fill="#FFFFFF" font-size="11" font-weight="800" text-anchor="middle">FOOTBALL</text>
+                <!-- Straight Entry Promenade Arrow from Gate 2 up to Roman Theatre & SSB -->
+                <line x1="404" y1="590" x2="404" y2="412" stroke="#8ACB7C" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#entryArrow)"/>
 
-                  <!-- Padel Courts (3 mini courts) -->
-                  <g>
-                    <rect x="244" y="114" width="38" height="58" rx="3" fill="#0E445A" stroke="#5BC0DE" stroke-width="1.3"/>
-                    <line x1="244" y1="143" x2="282" y2="143" stroke="#5BC0DE" stroke-width="1"/>
-                    <rect x="288" y="114" width="38" height="58" rx="3" fill="#0E445A" stroke="#5BC0DE" stroke-width="1.3"/>
-                    <line x1="288" y1="143" x2="326" y2="143" stroke="#5BC0DE" stroke-width="1"/>
-                    <rect x="332" y="114" width="38" height="58" rx="3" fill="#0E445A" stroke="#5BC0DE" stroke-width="1.3"/>
-                    <line x1="332" y1="143" x2="370" y2="143" stroke="#5BC0DE" stroke-width="1"/>
-                    <text x="307" y="186" fill="#CBEAF7" font-size="10.5" font-weight="800" text-anchor="middle">PADEL COURTS</text>
-                  </g>
+                <!-- ========================================================= -->
+                <!-- ICONIC 45° V-SHAPED MAIN BUILDING (REAL SATELLITE GEOMETRY) -->
+                <!-- ========================================================= -->
+                <!-- Diagonal Main Spine Corridors -->
+                <line x1="255" y1="472" x2="386" y2="346" stroke="#2D6E9E" stroke-width="16" stroke-linecap="round"/>
+                <line x1="553" y1="472" x2="422" y2="346" stroke="#2D6E9E" stroke-width="16" stroke-linecap="round"/>
 
-                  <!-- Basketball & Volleyball Courts -->
-                  <g>
-                    <rect x="384" y="114" width="66" height="58" rx="3" fill="#462F1B" stroke="#F6AD55" stroke-width="1.3"/>
-                    <line x1="417" y1="114" x2="417" y2="172" stroke="#F6AD55" stroke-width="1"/>
-                    <circle cx="417" cy="143" r="8" fill="none" stroke="#F6AD55" stroke-width="1"/>
-                    <text x="417" y="186" fill="#FDE1BA" font-size="9.5" font-weight="800" text-anchor="middle">BASKETBALL</text>
-
-                    <rect x="460" y="114" width="64" height="58" rx="3" fill="#263B59" stroke="#90CDF4" stroke-width="1.3"/>
-                    <line x1="492" y1="114" x2="492" y2="172" stroke="#90CDF4" stroke-width="1.2" stroke-dasharray="3 2"/>
-                    <text x="492" y="186" fill="#D4ECFD" font-size="9.5" font-weight="800" text-anchor="middle">VOLLEYBALL</text>
+                <!-- LEFT 45° WING: SCIENCE & TECHNOLOGY SIDE (E, D, C — parallel real satellite bars) -->
+                <!-- Wing E (Outer-Lower Left — Green) -->
+                <g id="wing-E" class="bp-node" data-wing="E">
+                  <g transform="translate(248, 456) rotate(45)">
+                    <rect x="-56" y="-19" width="112" height="38" rx="7" fill="#134B2D" stroke="#4CAF50" stroke-width="2.5"/>
+                    <text x="0" y="-1" fill="#FFFFFF" font-size="13.5" font-weight="800" text-anchor="middle">WING E</text>
+                    <text x="0" y="12" fill="#C9F5CE" font-size="8.5" font-weight="700" text-anchor="middle">Dentistry · Ent. IV</text>
                   </g>
                 </g>
 
-                <!-- Food Court & Cafes (Upper Center-Right) -->
+                <!-- Wing D (Mid-Left — Red) -->
+                <g id="wing-D" class="bp-node" data-wing="D">
+                  <g transform="translate(292, 408) rotate(45)">
+                    <rect x="-56" y="-19" width="112" height="38" rx="7" fill="#4D1C22" stroke="#D64541" stroke-width="2.5"/>
+                    <text x="0" y="-1" fill="#FFFFFF" font-size="13.5" font-weight="800" text-anchor="middle">WING D</text>
+                    <text x="0" y="12" fill="#FAD2D1" font-size="8.5" font-weight="700" text-anchor="middle">Labs · Ent. III</text>
+                  </g>
+                </g>
+
+                <!-- Wing C (Upper-Left — Light Blue) -->
+                <g id="wing-C" class="bp-node" data-wing="C">
+                  <g transform="translate(336, 360) rotate(45)">
+                    <rect x="-56" y="-19" width="112" height="38" rx="7" fill="#0F3E56" stroke="#5BC0DE" stroke-width="2.5"/>
+                    <text x="0" y="-1" fill="#FFFFFF" font-size="13.5" font-weight="800" text-anchor="middle">WING C</text>
+                    <text x="0" y="12" fill="#C9EEFA" font-size="8.5" font-weight="700" text-anchor="middle">Eng · CS · Ent. III</text>
+                  </g>
+                </g>
+
+                <!-- RIGHT 45° WING: ARTS & HUMANITIES SIDE (B, A, ADMISSION) -->
+                <!-- Wing B (Upper-Right — Dark Blue) -->
+                <g id="wing-B" class="bp-node" data-wing="B">
+                  <g transform="translate(476, 362) rotate(-45)">
+                    <rect x="-58" y="-20" width="116" height="40" rx="7" fill="#13315C" stroke="#4C84E8" stroke-width="2.5"/>
+                    <text x="0" y="-1" fill="#FFFFFF" font-size="13.5" font-weight="800" text-anchor="middle">WING B</text>
+                    <text x="0" y="13" fill="#D2E4FF" font-size="8.5" font-weight="700" text-anchor="middle">Mgmt · Media · II</text>
+                  </g>
+                </g>
+
+                <!-- Wing A (Outer-Right — Orange) -->
+                <g id="wing-A" class="bp-node" data-wing="A">
+                  <g transform="translate(524, 412) rotate(-45)">
+                    <rect x="-56" y="-20" width="112" height="40" rx="7" fill="#4F2E0E" stroke="#E8912D" stroke-width="2.5"/>
+                    <text x="0" y="-1" fill="#FFFFFF" font-size="13.5" font-weight="800" text-anchor="middle">WING A</text>
+                    <text x="0" y="13" fill="#FDE1BD" font-size="8.5" font-weight="700" text-anchor="middle">Languages · Ent. I</text>
+                  </g>
+                </g>
+
+                <!-- Admission Office (Lower-Right Arts Tip — MSA Green) -->
+                <g id="wing-ADM" class="bp-node" data-wing="ADM">
+                  <rect x="498" y="466" width="102" height="54" rx="8" fill="#14442C" stroke="#8ACB7C" stroke-width="2.2"/>
+                  <text x="549" y="489" fill="#8ACB7C" font-size="11.5" font-weight="800" text-anchor="middle">ADMISSION</text>
+                  <text x="549" y="505" fill="#DCF6D9" font-size="9" font-weight="700" text-anchor="middle">Submit Papers</text>
+                </g>
+
+                <!-- CENTER APEX: OPEN-AIR ROMAN THEATRE & SEMICIRCULAR SSB (BLDG 2) -->
+                <g id="wing-ROMAN" class="bp-node" data-wing="ROMAN">
+                  <circle cx="404" cy="356" r="34" fill="#0B3557" stroke="#FFB606" stroke-width="2.4"/>
+                  <circle cx="404" cy="356" r="25" fill="none" stroke="#FFB606" stroke-width="1.1" stroke-dasharray="4 2" opacity="0.7"/>
+                  <text x="404" y="352" fill="#FFFFFF" font-size="10.5" font-weight="800" text-anchor="middle">ROMAN</text>
+                  <text x="404" y="366" fill="#FFB606" font-size="9.5" font-weight="800" text-anchor="middle">THEATRE</text>
+                </g>
+
+                <g id="wing-SSB" class="bp-node" data-wing="SSB">
+                  <path d="M 350 264 L 458 264 L 458 302 Q 404 324 350 302 Z" fill="#3E300D" stroke="#FFB606" stroke-width="2.5"/>
+                  <text x="404" y="284" fill="#FFB606" font-size="12.5" font-weight="800" text-anchor="middle">SSB (BLDG 2)</text>
+                  <text x="404" y="300" fill="#FFF2CC" font-size="8.8" font-weight="700" text-anchor="middle">Student Affairs · Cinema</text>
+                </g>
+
+                <!-- ========================================================= -->
+                <!-- UPPER LOOP (BEHIND SSB & SCIENCE): PADEL, FOOD, WORKSHOPS -->
+                <!-- ========================================================= -->
+                <!-- Padel Courts & Food Court (Exact Satellite Spot Above Science/SSB!) -->
                 <g id="wing-FOOD" class="bp-node" data-wing="FOOD">
-                  <rect x="576" y="86" width="286" height="114" rx="10" fill="#3B2B14" fill-opacity="0.6" stroke="#F6AD55" stroke-width="2"/>
-                  <!-- Architectural dining pavilion roof ribs -->
-                  <line x1="590" y1="110" x2="848" y2="110" stroke="#F6AD55" stroke-width="0.9" opacity="0.4"/>
-                  <text x="719" y="104" fill="#F6AD55" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="1">FOOD COURT &amp; CAFES</text>
-                  <text x="719" y="135" fill="#FFFFFF" font-size="16" font-weight="800" text-anchor="middle">MSA Food Court</text>
-                  <text x="719" y="158" fill="#FDE6C4" font-size="10.5" text-anchor="middle">Qadra · Krispy Kreme · Cinnabon · TBS</text>
-                  <text x="719" y="176" fill="#FDE6C4" font-size="10.5" text-anchor="middle">Cilantro · Costa · Papa John's · Abu Auf</text>
+                  <rect x="282" y="156" width="126" height="84" rx="8" fill="#3D2B12" fill-opacity="0.88" stroke="#F6AD55" stroke-width="2.2"/>
+                  <text x="345" y="182" fill="#F6AD55" font-size="11.5" font-weight="800" text-anchor="middle">🍽️ FOOD COURT</text>
+                  <text x="345" y="200" fill="#FFFFFF" font-size="9.5" text-anchor="middle">Qadra · Costa · TBS</text>
+                  <text x="345" y="216" fill="#FDE3BE" font-size="9.2" text-anchor="middle">Cinnabon · Papa John's</text>
+                  <text x="345" y="231" fill="#FDE3BE" font-size="8.8" text-anchor="middle">Krispy Kreme · Abu Auf</text>
                 </g>
 
-                <!-- Library & Gym (Building 7 — Upper Far Right) -->
-                <g id="wing-LIB" class="bp-node" data-wing="LIB">
-                  <rect x="878" y="86" width="194" height="114" rx="10" fill="#0D3B49" fill-opacity="0.7" stroke="#4FD1C5" stroke-width="2"/>
-                  <text x="975" y="112" fill="#4FD1C5" font-size="10.5" font-weight="800" text-anchor="middle">BUILDING 7</text>
-                  <text x="975" y="140" fill="#FFFFFF" font-size="16" font-weight="800" text-anchor="middle">Library &amp; Gym</text>
-                  <text x="975" y="164" fill="#CBEFF2" font-size="10.5" text-anchor="middle">Main University Library</text>
-                  <text x="975" y="182" fill="#CBEFF2" font-size="10.5" text-anchor="middle">MSA Indoor Gymnasium</text>
-                </g>
-
-                <!-- ========================================================= -->
-                <!-- ZONE 2 (MID CAMPUS): BUILDINGS G, H, WS(6), K, L, M, N    -->
-                <!-- ========================================================= -->
-                <g id="wing-G" class="bp-node" data-wing="G">
-                  <!-- Building G with Opera House curved auditorium wing -->
-                  <path d="M 48 242 L 204 242 L 204 342 L 48 342 Z" fill="#2A1E47" fill-opacity="0.72" stroke="#A678E2" stroke-width="2"/>
-                  <path d="M 64 260 Q 126 248 188 260" fill="none" stroke="#A678E2" stroke-width="1.2" opacity="0.6"/>
-                  <text x="126" y="280" fill="#FFFFFF" font-size="17" font-weight="800" text-anchor="middle">BLDG G</text>
-                  <text x="126" y="302" fill="#E3D2FA" font-size="11" font-weight="700" text-anchor="middle">MSA Opera House</text>
-                  <text x="126" y="320" fill="#CBB4EC" font-size="10" text-anchor="middle">1,150 Seats · Labs · Arts</text>
-                </g>
-
-                <g id="wing-H" class="bp-node" data-wing="H">
-                  <rect x="218" y="242" width="144" height="100" rx="6" fill="#0C3C42" fill-opacity="0.72" stroke="#38B2AC" stroke-width="2"/>
-                  <text x="290" y="280" fill="#FFFFFF" font-size="17" font-weight="800" text-anchor="middle">BLDG H</text>
-                  <text x="290" y="302" fill="#C4F1EE" font-size="10.5" font-weight="700" text-anchor="middle">Research Center</text>
-                  <text x="290" y="320" fill="#9DE3DF" font-size="10" text-anchor="middle">Dental Clinics · Labs</text>
-                </g>
-
+                <!-- Workshops Building 6 (Along Upper-Right Diagonal Behind SSB/Arts) -->
                 <g id="wing-WS" class="bp-node" data-wing="WS">
-                  <rect x="376" y="242" width="150" height="100" rx="6" fill="#442710" fill-opacity="0.72" stroke="#ED8936" stroke-width="2"/>
-                  <!-- Workshop sawtooth roof detail -->
-                  <polyline points="384,254 404,248 404,254 424,248 424,254 444,248 444,254 464,248 464,254" fill="none" stroke="#ED8936" stroke-width="1.1" opacity="0.65"/>
-                  <text x="451" y="282" fill="#FFFFFF" font-size="15.5" font-weight="800" text-anchor="middle">WORKSHOPS</text>
-                  <text x="451" y="302" fill="#FDE2C4" font-size="10.5" font-weight="700" text-anchor="middle">Building 6</text>
-                  <text x="451" y="320" fill="#F4C79B" font-size="10" text-anchor="middle">Eng &amp; Design Studios</text>
+                  <g transform="translate(492, 232) rotate(48)">
+                    <rect x="-74" y="-24" width="148" height="48" rx="7" fill="#462810" stroke="#ED8936" stroke-width="2.2"/>
+                    <text x="0" y="-2" fill="#FFFFFF" font-size="12.5" font-weight="800" text-anchor="middle">WORKSHOPS (6)</text>
+                    <text x="0" y="14" fill="#FDE1C2" font-size="8.8" font-weight="700" text-anchor="middle">Eng &amp; Design Studios</text>
+                  </g>
                 </g>
 
-                <!-- Center Walkway Gap (x = 526..594) -->
+                <!-- Library & Gym (Building 7 — Upper Left Inside Curve, Matching Satellite) -->
+                <g id="wing-LIB" class="bp-node" data-wing="LIB">
+                  <g transform="translate(242, 168) rotate(-42)">
+                    <rect x="-56" y="-22" width="112" height="44" rx="6" fill="#0D3D4A" stroke="#4FD1C5" stroke-width="2.2"/>
+                    <text x="0" y="-2" fill="#FFFFFF" font-size="11.5" font-weight="800" text-anchor="middle">LIBRARY &amp; GYM</text>
+                    <text x="0" y="13" fill="#C4F1F4" font-size="8.8" font-weight="700" text-anchor="middle">Building 7</text>
+                  </g>
+                </g>
+
+                <!-- ========================================================= -->
+                <!-- WEST FLANK (LEFT OF INNER ROAD): SPORTS, BLDG G, BLDG H   -->
+                <!-- ========================================================= -->
+                <!-- Building H — Research & Dental Clinics (Top-Left Corner) -->
+                <g id="wing-H" class="bp-node" data-wing="H">
+                  <rect x="44" y="106" width="128" height="72" rx="7" fill="#0C3D42" stroke="#38B2AC" stroke-width="2.2"/>
+                  <text x="108" y="136" fill="#FFFFFF" font-size="14.5" font-weight="800" text-anchor="middle">BLDG H</text>
+                  <text x="108" y="155" fill="#C2F0EE" font-size="9.5" font-weight="700" text-anchor="middle">Research · Clinics</text>
+                </g>
+
+                <!-- Outdoor Sports Complex (Exact Real Satellite Position: Left Side!) -->
+                <g id="wing-SPORTS" class="bp-node" data-wing="SPORTS">
+                  <rect x="44" y="192" width="136" height="178" rx="8" fill="#0B3B2A" fill-opacity="0.78" stroke="#68D391" stroke-width="2.2"/>
+                  <!-- Angled Football Pitch -->
+                  <g transform="translate(114, 244) rotate(-38)">
+                    <rect x="-42" y="-22" width="84" height="44" rx="3" fill="#13543B" stroke="#8ACB7C" stroke-width="1.4"/>
+                    <line x1="0" y1="-22" x2="0" y2="22" stroke="#8ACB7C" stroke-width="1"/>
+                    <circle cx="0" cy="0" r="8" fill="none" stroke="#8ACB7C" stroke-width="1"/>
+                    <text x="0" y="3" fill="#FFFFFF" font-size="8.5" font-weight="800" text-anchor="middle">FOOTBALL</text>
+                  </g>
+                  <!-- Basketball & Volleyball -->
+                  <rect x="54" y="294" width="54" height="34" rx="3" fill="#462F1B" stroke="#F6AD55" stroke-width="1.2"/>
+                  <text x="81" y="315" fill="#FDE1BA" font-size="7.8" font-weight="800" text-anchor="middle">BASKET</text>
+                  <rect x="116" y="294" width="54" height="34" rx="3" fill="#1F3654" stroke="#90CDF4" stroke-width="1.2"/>
+                  <text x="143" y="315" fill="#D4ECFD" font-size="7.8" font-weight="800" text-anchor="middle">VOLLEY</text>
+                  <!-- Padel Courts -->
+                  <rect x="54" y="335" width="116" height="26" rx="4" fill="#0E445A" stroke="#5BC0DE" stroke-width="1.3"/>
+                  <text x="112" y="352" fill="#FFFFFF" font-size="9.5" font-weight="800" text-anchor="middle">PADEL COURTS</text>
+                </g>
+
+                <!-- Building G — MSA Opera House (Exact Real Satellite Spot Lower-Left with Dome!) -->
+                <g id="wing-G" class="bp-node" data-wing="G">
+                  <rect x="44" y="384" width="136" height="186" rx="8" fill="#2A1E47" fill-opacity="0.86" stroke="#A678E2" stroke-width="2.4"/>
+                  <!-- Iconic Opera House Dome -->
+                  <circle cx="112" cy="442" r="28" fill="#3B2B63" stroke="#CBB4EC" stroke-width="1.6"/>
+                  <circle cx="112" cy="442" r="14" fill="none" stroke="#A678E2" stroke-width="1.1" stroke-dasharray="3 2"/>
+                  <text x="112" y="446" fill="#FFFFFF" font-size="11.5" font-weight="800" text-anchor="middle">OPERA</text>
+                  <text x="112" y="498" fill="#FFFFFF" font-size="16" font-weight="800" text-anchor="middle">BLDG G</text>
+                  <text x="112" y="518" fill="#E3D2FA" font-size="10" font-weight="700" text-anchor="middle">1,150-Seat Opera</text>
+                  <text x="112" y="535" fill="#CBB4EC" font-size="9.5" text-anchor="middle">Labs · Arts · Halls</text>
+                </g>
+
+                <!-- ========================================================= -->
+                <!-- EASTERN CAMPUS EXTENSION (RIGHT OF GATE 1 ALONG WAHAT RD) -->
+                <!-- ========================================================= -->
+                <text x="898" y="358" fill="#8FB5D4" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="1.2">EASTERN CAMPUS EXTENSION · ACADEMIC BUILDINGS K, L, M &amp; N</text>
 
                 <g id="wing-K" class="bp-node" data-wing="K">
-                  <rect x="594" y="242" width="114" height="100" rx="6" fill="#412B0E" fill-opacity="0.72" stroke="#F6AD55" stroke-width="2"/>
-                  <text x="651" y="280" fill="#FFFFFF" font-size="17" font-weight="800" text-anchor="middle">BLDG K</text>
-                  <text x="651" y="301" fill="#FDE2BC" font-size="10.5" font-weight="700" text-anchor="middle">Bus Room K108</text>
-                  <text x="651" y="319" fill="#EFC896" font-size="9.8" text-anchor="middle">CS · Pharm Labs</text>
+                  <rect x="646" y="416" width="118" height="150" rx="8" fill="#412B0E" fill-opacity="0.86" stroke="#F6AD55" stroke-width="2.2"/>
+                  <text x="705" y="472" fill="#FFFFFF" font-size="18" font-weight="800" text-anchor="middle">BLDG K</text>
+                  <text x="705" y="496" fill="#FDE2BC" font-size="10.5" font-weight="700" text-anchor="middle">Bus Room K108</text>
+                  <text x="705" y="514" fill="#EFC896" font-size="9.8" text-anchor="middle">CS · Pharmacy</text>
                 </g>
 
                 <g id="wing-L" class="bp-node" data-wing="L">
-                  <rect x="720" y="242" width="108" height="100" rx="6" fill="#10324E" fill-opacity="0.75" stroke="#63B3ED" stroke-width="2"/>
-                  <text x="774" y="280" fill="#FFFFFF" font-size="17" font-weight="800" text-anchor="middle">BLDG L</text>
-                  <text x="774" y="302" fill="#CBE7FB" font-size="10.5" font-weight="700" text-anchor="middle">Lecture Halls</text>
-                  <text x="774" y="320" fill="#A0D2F7" font-size="10" text-anchor="middle">&amp; Academic Labs</text>
+                  <rect x="780" y="416" width="118" height="150" rx="8" fill="#10324E" fill-opacity="0.88" stroke="#63B3ED" stroke-width="2.2"/>
+                  <text x="839" y="472" fill="#FFFFFF" font-size="18" font-weight="800" text-anchor="middle">BLDG L</text>
+                  <text x="839" y="496" fill="#CBE7FB" font-size="10.5" font-weight="700" text-anchor="middle">Lecture Halls</text>
+                  <text x="839" y="514" fill="#A0D2F7" font-size="9.8" text-anchor="middle">&amp; Academic Labs</text>
                 </g>
 
                 <g id="wing-M" class="bp-node" data-wing="M">
-                  <rect x="840" y="242" width="112" height="100" rx="6" fill="#461B22" fill-opacity="0.72" stroke="#FC8181" stroke-width="2"/>
-                  <text x="896" y="280" fill="#FFFFFF" font-size="17" font-weight="800" text-anchor="middle">BLDG M</text>
-                  <text x="896" y="302" fill="#FED7D7" font-size="10.5" font-weight="700" text-anchor="middle">Physical Therapy</text>
-                  <text x="896" y="320" fill="#F9B4B4" font-size="10" text-anchor="middle">Clinics · M108</text>
+                  <rect x="914" y="416" width="114" height="150" rx="8" fill="#461B22" fill-opacity="0.86" stroke="#FC8181" stroke-width="2.2"/>
+                  <text x="971" y="472" fill="#FFFFFF" font-size="18" font-weight="800" text-anchor="middle">BLDG M</text>
+                  <text x="971" y="496" fill="#FED7D7" font-size="10.5" font-weight="700" text-anchor="middle">Phys. Therapy</text>
+                  <text x="971" y="514" fill="#F9B4B4" font-size="9.8" text-anchor="middle">Clinics · M108</text>
                 </g>
 
                 <g id="wing-N" class="bp-node" data-wing="N">
-                  <rect x="964" y="242" width="108" height="100" rx="6" fill="#133D2B" fill-opacity="0.72" stroke="#9AE6B4" stroke-width="2"/>
-                  <text x="1018" y="280" fill="#FFFFFF" font-size="17" font-weight="800" text-anchor="middle">BLDG N</text>
-                  <text x="1018" y="302" fill="#D4F8DF" font-size="10.5" font-weight="700" text-anchor="middle">Academic Wing</text>
-                  <text x="1018" y="320" fill="#A9EBC0" font-size="10" text-anchor="middle">Classrooms</text>
+                  <rect x="1044" y="416" width="112" height="150" rx="8" fill="#133D2B" fill-opacity="0.86" stroke="#9AE6B4" stroke-width="2.2"/>
+                  <text x="1100" y="472" fill="#FFFFFF" font-size="18" font-weight="800" text-anchor="middle">BLDG N</text>
+                  <text x="1100" y="496" fill="#D4F8DF" font-size="10.5" font-weight="700" text-anchor="middle">Academic Wing</text>
+                  <text x="1100" y="514" fill="#A9EBC0" font-size="9.8" text-anchor="middle">East Sports</text>
                 </g>
 
                 <!-- ========================================================= -->
-                <!-- ZONE 3 (FRONT CORE): MAIN BUILDING WINGS + ROMAN + SSB    -->
+                <!-- BOTTOM ROAD (AL WAHAT RD) & REAL GPS GATES (GATE 2 CENTER) -->
                 <!-- ========================================================= -->
-                <!-- Left Half Label -->
-                <text x="242" y="408" fill="#8ACB7C" font-size="11.5" font-weight="800" text-anchor="middle" letter-spacing="1">⬅ LEFT · SCIENCE &amp; TECHNOLOGY SIDE (MAIN BUILDING)</text>
-                <!-- Right Half Label -->
-                <text x="878" y="408" fill="#FFB606" font-size="11.5" font-weight="800" text-anchor="middle" letter-spacing="1">ARTS &amp; HUMANITIES SIDE (MAIN BUILDING) · RIGHT ➡</text>
+                <rect x="24" y="624" width="1152" height="32" rx="6" fill="#03111E" stroke="#2D628C" stroke-width="1.3"/>
+                <line x1="42" y1="640" x2="1158" y2="640" stroke="#4F89B8" stroke-width="1.3" stroke-dasharray="14 10" opacity="0.5"/>
+                <text x="600" y="644" fill="#9EC1DD" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="2">AL WAHAT ROAD  ·  26TH OF JULY MEHWAR</text>
 
-                <!-- Architectural Connecting Corridors Joining Wings to Central Rotunda -->
-                <rect x="190" y="486" width="740" height="14" fill="#0B3455" stroke="#2D6E9E" stroke-width="1.2"/>
-
-                <!-- WING E (Outer Left — Green) -->
-                <g id="wing-E" class="bp-node" data-wing="E">
-                  <rect x="48" y="422" width="144" height="162" rx="10" fill="#103D27" fill-opacity="0.8" stroke="#4CAF50" stroke-width="2.5"/>
-                  <text x="120" y="468" fill="#FFFFFF" font-size="20" font-weight="800" text-anchor="middle">WING E</text>
-                  <rect x="74" y="482" width="92" height="22" rx="11" fill="#062014" stroke="#4CAF50" stroke-width="1"/>
-                  <text x="120" y="497" fill="#8ACB7C" font-size="10.5" font-weight="800" text-anchor="middle">Entrance IV</text>
-                  <text x="120" y="528" fill="#D5F5D8" font-size="11" text-anchor="middle">Pharmacy · Biotech</text>
-                  <text x="120" y="546" fill="#D5F5D8" font-size="11" text-anchor="middle">Dentistry</text>
-                </g>
-
-                <!-- WING C (Upper Inner Left — Light Blue) -->
-                <g id="wing-C" class="bp-node" data-wing="C">
-                  <rect x="206" y="422" width="194" height="74" rx="10" fill="#0E384D" fill-opacity="0.85" stroke="#5BC0DE" stroke-width="2.5"/>
-                  <text x="303" y="452" fill="#FFFFFF" font-size="19" font-weight="800" text-anchor="middle">WING C</text>
-                  <text x="303" y="474" fill="#CBEFFA" font-size="11" text-anchor="middle">Engineering · CS · Entrance III</text>
-                </g>
-
-                <!-- WING D (Lower Inner Left — Red) -->
-                <g id="wing-D" class="bp-node" data-wing="D">
-                  <rect x="206" y="510" width="194" height="74" rx="10" fill="#461A20" fill-opacity="0.85" stroke="#D64541" stroke-width="2.5"/>
-                  <text x="303" y="540" fill="#FFFFFF" font-size="19" font-weight="800" text-anchor="middle">WING D</text>
-                  <text x="303" y="562" fill="#FAD2D1" font-size="11" text-anchor="middle">Labs &amp; Lecture Halls · Ent. III</text>
-                </g>
-
-                <!-- CENTER: Semicircular SSB (Building 2) + Stepped Open-Air Roman Theatre -->
-                <g id="wing-SSB" class="bp-node" data-wing="SSB">
-                  <path d="M 468 416 L 652 416 L 652 468 Q 560 494 468 468 Z" fill="#3C300E" fill-opacity="0.85" stroke="#FFB606" stroke-width="2.5"/>
-                  <text x="560" y="440" fill="#FFB606" font-size="14.5" font-weight="800" text-anchor="middle">SSB (BUILDING 2)</text>
-                  <text x="560" y="459" fill="#FFF2CC" font-size="10.5" text-anchor="middle">Student Affairs · Cinema</text>
-                </g>
-
-                <g id="wing-ROMAN" class="bp-node" data-wing="ROMAN">
-                  <circle cx="560" cy="542" r="52" fill="#0B3557" stroke="#FFB606" stroke-width="2.5"/>
-                  <circle cx="560" cy="542" r="41" fill="none" stroke="#FFB606" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>
-                  <circle cx="560" cy="542" r="29" fill="none" stroke="#8ACB7C" stroke-width="1" opacity="0.6"/>
-                  <text x="560" y="538" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">ROMAN</text>
-                  <text x="560" y="555" fill="#FFB606" font-size="12" font-weight="800" text-anchor="middle">THEATRE</text>
-                </g>
-
-                <!-- WING B (Upper Inner Right — Dark Blue) -->
-                <g id="wing-B" class="bp-node" data-wing="B">
-                  <rect x="720" y="422" width="194" height="74" rx="10" fill="#122C54" fill-opacity="0.85" stroke="#4C84E8" stroke-width="2.5"/>
-                  <text x="817" y="452" fill="#FFFFFF" font-size="19" font-weight="800" text-anchor="middle">WING B</text>
-                  <text x="817" y="474" fill="#D1E3FF" font-size="11" text-anchor="middle">Management · Media · Ent. II</text>
-                </g>
-
-                <!-- ADMISSION OFFICE (Lower Inner Right — MSA Green) -->
-                <g id="wing-ADM" class="bp-node" data-wing="ADM">
-                  <rect x="720" y="510" width="194" height="74" rx="10" fill="#133D29" fill-opacity="0.88" stroke="#8ACB7C" stroke-width="2.5"/>
-                  <text x="817" y="540" fill="#8ACB7C" font-size="15.5" font-weight="800" text-anchor="middle">ADMISSION OFFICE</text>
-                  <text x="817" y="561" fill="#DCF5D8" font-size="10.5" text-anchor="middle">Submit Original Papers Here</text>
-                </g>
-
-                <!-- WING A (Outer Right — Orange) -->
-                <g id="wing-A" class="bp-node" data-wing="A">
-                  <rect x="928" y="422" width="144" height="162" rx="10" fill="#472B0F" fill-opacity="0.82" stroke="#E8912D" stroke-width="2.5"/>
-                  <text x="1000" y="468" fill="#FFFFFF" font-size="20" font-weight="800" text-anchor="middle">WING A</text>
-                  <rect x="954" y="482" width="92" height="22" rx="11" fill="#261404" stroke="#E8912D" stroke-width="1"/>
-                  <text x="1000" y="497" fill="#FBD39D" font-size="10.5" font-weight="800" text-anchor="middle">Entrance I</text>
-                  <text x="1000" y="528" fill="#FCE2BE" font-size="11" text-anchor="middle">Languages · Arts</text>
-                  <text x="1000" y="546" fill="#FCE2BE" font-size="11" text-anchor="middle">&amp; Administration</text>
-                </g>
-
-                <!-- ========================================================= -->
-                <!-- PERIMETER ROAD & GATES (GATE 2 DEAD-CENTER AT BOTTOM!)    -->
-                <!-- ========================================================= -->
-                <rect x="28" y="654" width="1064" height="36" rx="6" fill="#03111E" stroke="#2D628C" stroke-width="1.3"/>
-                <line x1="48" y1="672" x2="1072" y2="672" stroke="#4F89B8" stroke-width="1.4" stroke-dasharray="14 10" opacity="0.5"/>
-                <text x="560" y="676" fill="#9EC1DD" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="1.8">26TH OF JULY MEHWAR  /  WAHAT ROAD</text>
-
-                <!-- GATE 4 (Far Left) -->
-                <g id="wing-GATE4" class="bp-node" data-wing="GATE4">
-                  <rect x="64" y="610" width="114" height="36" rx="18" fill="#0A334D" stroke="#5BC0DE" stroke-width="2"/>
-                  <text x="121" y="633" fill="#FFFFFF" font-size="12.5" font-weight="800" text-anchor="middle">🚪 GATE 4</text>
-                </g>
-
-                <!-- GATE 3 (Mid Left) -->
+                <!-- GATE 3 (Left Road Entrance next to Bldg G & Science) -->
                 <g id="wing-GATE3" class="bp-node" data-wing="GATE3">
-                  <rect x="242" y="610" width="114" height="36" rx="18" fill="#0A334D" stroke="#5BC0DE" stroke-width="2"/>
-                  <text x="299" y="633" fill="#FFFFFF" font-size="12.5" font-weight="800" text-anchor="middle">🚪 GATE 3</text>
+                  <rect x="140" y="582" width="112" height="34" rx="17" fill="#0A334D" stroke="#5BC0DE" stroke-width="2"/>
+                  <text x="196" y="604" fill="#FFFFFF" font-size="12" font-weight="800" text-anchor="middle">🚪 GATE 3</text>
                 </g>
 
-                <!-- GATE 2 — MAIN CENTER ENTRANCE (Highlighted) -->
+                <!-- GATE 2 — MAIN CENTER ENTRANCE (Straight Into Main Lawn & Roman Theatre!) -->
                 <g id="wing-GATE2" class="bp-node" data-wing="GATE2">
-                  <rect x="444" y="604" width="232" height="44" rx="22" fill="#236629" stroke="#8ACB7C" stroke-width="3"/>
-                  <text x="560" y="625" fill="#FFFFFF" font-size="13.5" font-weight="800" text-anchor="middle">▲ GATE 2 · MAIN ENTRY</text>
-                  <text x="560" y="641" fill="#D5F7D1" font-size="10" font-weight="700" text-anchor="middle">START HERE (CENTER)</text>
+                  <rect x="294" y="578" width="220" height="40" rx="20" fill="#236629" stroke="#8ACB7C" stroke-width="2.8"/>
+                  <text x="404" y="597" fill="#FFFFFF" font-size="12.5" font-weight="800" text-anchor="middle">▲ GATE 2 · MAIN ENTRY</text>
+                  <text x="404" y="611" fill="#D5F7D1" font-size="9.2" font-weight="700" text-anchor="middle">START HERE (CENTER)</text>
                 </g>
 
-                <!-- GATE 1 (Right) -->
+                <!-- GATE 1 (Arts & Eastern Campus Entrance) -->
                 <g id="wing-GATE1" class="bp-node" data-wing="GATE1">
-                  <rect x="892" y="610" width="114" height="36" rx="18" fill="#3E2B0D" stroke="#FFB606" stroke-width="2"/>
-                  <text x="949" y="633" fill="#FFFFFF" font-size="12.5" font-weight="800" text-anchor="middle">🚪 GATE 1</text>
+                  <rect x="556" y="582" width="112" height="34" rx="17" fill="#3E2B0D" stroke="#FFB606" stroke-width="2"/>
+                  <text x="612" y="604" fill="#FFFFFF" font-size="12" font-weight="800" text-anchor="middle">🚪 GATE 1</text>
+                </g>
+
+                <!-- GATE 4 (Eastern Campus Entrance) -->
+                <g id="wing-GATE4" class="bp-node" data-wing="GATE4">
+                  <rect x="914" y="582" width="112" height="34" rx="17" fill="#0A334D" stroke="#5BC0DE" stroke-width="2"/>
+                  <text x="970" y="604" fill="#FFFFFF" font-size="12" font-weight="800" text-anchor="middle">🚪 GATE 4</text>
                 </g>
               </svg>
             </div>
