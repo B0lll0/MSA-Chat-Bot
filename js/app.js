@@ -316,29 +316,39 @@
       ar: 'المسرح الروماني (الساحة المركزية المفتوحة) — المدرج المفتوح الدائري في قلب الجامعة حيث تلتقي جهة العلوم بجهة الآداب، أمام مبنى خدمات الطلاب SSB مباشرة.',
     },
     G: {
-      gpsKey: 'campus',
-      en: 'Building G — Houses lecture halls, auditoriums, computer labs, Arts & Design exhibition spaces, staff offices, and the 1,150-seat MSA Opera House.',
-      ar: 'مبنى G — يضم قاعات المحاضرات والمدرجات ومعامل الكمبيوتر ومعارض الفنون والتصميم ودار الأوبرا بجامعة MSA بسعة 1150 مقعداً.',
+      gpsKey: 'dentistry',
+      en: "Building G (Southwest, south of the Sports Courts) — Houses the Faculty of Arts & Design, MSA Opera House (1,150 seats), lecture halls, auditoriums, Beano's Café, and Cascara.",
+      ar: 'مبنى G (جنوب غرب الحرم، جنوب الملاعب مباشرة) — يضم كلية الفنون والتصميم، دار الأوبرا بجامعة MSA (1150 مقعداً)، قاعات المحاضرات، وكافيهات Beano\'s و Cascara.',
     },
     H: {
       gpsKey: 'dentistry',
-      en: 'Building H (Research Center) — Houses Dental Outpatient Clinics, operation theaters, radiology rooms, sterilization units, and computer labs.',
-      ar: 'مبنى H (مركز الأبحاث) — يضم العيادات الخارجية لطب الأسنان وغرف العمليات والأشعة والتعقيم ومعامل الكمبيوتر.',
+      en: 'Building H (Southwest front along Al Wahat Rd, south of Bldg G) — Houses the Faculty of Biotechnology and Nawal El Degwi Hospital (مستشفى نوال الدجوي).',
+      ar: 'مبنى H (الجهة الجنوبية الغربية على طريق الواحات، جنوب مبنى G) — يضم كلية التكنولوجيا الحيوية ومستشفى نوال الدجوي.',
+    },
+    MOSQUE: {
+      gpsKey: 'science',
+      en: 'El Degwi Mosque (مسجد الدجوي) & Continuance Learning Center — Located at the northwest corner of campus, just west of MSA Workshops.',
+      ar: 'مسجد الدجوي ومركز التعليم المستمر — يقع في الركن الشمالي الغربي للحرم الجامعي، غرب ورش جامعة MSA مباشرة.',
+    },
+    PADEL: {
+      gpsKey: 'ssb',
+      en: 'MSA Padel Courts — Two outdoor blue padel courts located inside the upper campus loop, directly north of the Engineering / Science wings and next to the Food Court.',
+      ar: 'ملاعب البادل (Padel Courts) — ملعبا بادل باللون الأزرق داخل الطريق الدائري العلوي، شمال أجنحة الهندسة والعلوم وبجوار الفود كورت مباشرة.',
     },
     K: {
       gpsKey: 'campus',
-      en: 'Building K — Houses Pharmacy & Computer Science lecture halls and labs, plus Room K108 (Official University Bus Room), K110, and K312.',
-      ar: 'مبنى K — يضم قاعات ومعامل الصيدلة وعلوم الحاسب، بالإضافة إلى مكتب أتوبيسات الجامعة في غرفة K108 وقاعتي K110 و K312.',
+      en: 'Building K (Eastern Campus) — Houses Pharmacy & Computer Science lecture halls and labs, plus Room K108 (Official University Bus Room), K110, and K312.',
+      ar: 'مبنى K (التوسع الشرقي) — يضم قاعات ومعامل الصيدلة وعلوم الحاسب، بالإضافة إلى مكتب أتوبيسات الجامعة في غرفة K108 وقاعتي K110 و K312.',
     },
     L: {
       gpsKey: 'campus',
-      en: 'Building L — Academic lecture halls and student laboratories inside the MSA University 50-acre campus.',
-      ar: 'مبنى L — يضم قاعات محاضرات ومعامل أكاديمية داخل حرم جامعة MSA.',
+      en: 'Building L (Eastern Campus) — Houses the Main University Library (quiet study floors 2–4), MSA Gym (basement), and the Sports & Social Activities Department.',
+      ar: 'مبنى L (التوسع الشرقي) — يضم المكتبة الرئيسية (الطوابق 2 إلى 4)، جيم جامعة MSA (الدور الأرضي/البدروم)، وإدارة الأنشطة الرياضية والاجتماعية.',
     },
     M: {
-      gpsKey: 'campus',
-      en: 'Building M — Houses clinical training rooms and workshops primarily used by the Faculty of Physical Therapy (including Room M108).',
-      ar: 'مبنى M — يضم قاعات التدريب الإكلينيكي والورش الخاصة بكلية العلاج الطبيعي (مثل غرفة M108).',
+      gpsKey: 'science',
+      en: 'Faculty of Physical Therapy (Building M, Far-West Edge) — Located across the western perimeter road beside the Sports Courts and Building G (includes clinical rooms such as M108).',
+      ar: 'كلية العلاج الطبيعي (مبنى M، الطرف الغربي) — تقع على الجانب الغربي من الطريق الداخلي بجوار الملاعب ومبنى G (وتضم قاعات مثل M108).',
     },
     N: {
       gpsKey: 'campus',
@@ -389,11 +399,17 @@
     if (/\b(workshop|workshops|building\s*6)\b|ورش|الورش|مبني\s*6\b/.test(q)) {
       return { wing: 'WS', gpsKey: 'science', source: 'MSA_Campus_Buildings_and_Architecture_EN.md', answer: isAr ? CAMPUS_SPOTS.WS.ar : CAMPUS_SPOTS.WS.en };
     }
-    if (/\b(library|gym|gymnasium|building\s*7)\b|مكتبه|المكتبه|جيم|مبني\s*7\b/.test(q)) {
-      return { wing: 'LIB', gpsKey: 'campus', source: 'MSA_Rooms_and_Locations_Guide.md', answer: isAr ? CAMPUS_SPOTS.LIB.ar : CAMPUS_SPOTS.LIB.en };
+    if (/\bmosque\b|مسجد|الدجوي/.test(q)) {
+      return { wing: 'MOSQUE', gpsKey: 'science', source: 'Google Maps Verified', answer: isAr ? CAMPUS_SPOTS.MOSQUE.ar : CAMPUS_SPOTS.MOSQUE.en };
     }
-    if (/\b(padel|football|basketball|volleyball|sports?\s*(court|field|ground)s?)\b|بادل|كره قدم|سله|طائره|ملاعب/.test(q)) {
-      return { wing: 'SPORTS', gpsKey: 'campus', source: 'MSA_Campus_Buildings_and_Architecture_EN.md', answer: isAr ? CAMPUS_SPOTS.SPORTS.ar : CAMPUS_SPOTS.SPORTS.en };
+    if (/\bpadel\b|بادل/.test(q)) {
+      return { wing: 'PADEL', gpsKey: 'ssb', source: 'Google Maps Verified', answer: isAr ? CAMPUS_SPOTS.PADEL.ar : CAMPUS_SPOTS.PADEL.en };
+    }
+    if (/\b(library|gym|gymnasium|building\s*7)\b|مكتبه|المكتبه|جيم|مبني\s*7\b/.test(q)) {
+      return { wing: 'L', gpsKey: 'campus', source: 'MSA Official Guide', answer: isAr ? CAMPUS_SPOTS.L.ar : CAMPUS_SPOTS.L.en };
+    }
+    if (/\b(football|basketball|volleyball|sports?\s*(court|field|ground)s?)\b|كره قدم|سله|طائره|ملاعب/.test(q)) {
+      return { wing: 'SPORTS', gpsKey: 'science', source: 'Google Maps Verified', answer: isAr ? CAMPUS_SPOTS.SPORTS.ar : CAMPUS_SPOTS.SPORTS.en };
     }
     if (/\b(food\s*court|cafeteria)\b|فود\s*كورت|كافيتريا/.test(q) && /\b(where|map|location|locate)\b|فين|مكان/.test(q)) {
       return { wing: 'FOOD', gpsKey: 'campus', source: 'MSA_Food_Court_and_Dining.md', answer: isAr ? CAMPUS_SPOTS.FOOD.ar : CAMPUS_SPOTS.FOOD.en };
