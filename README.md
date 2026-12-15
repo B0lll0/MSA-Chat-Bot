@@ -1,6 +1,6 @@
-# MSA Jarvis Online — Campus Web App (PWA) for New Students & Parents
+# MSA Chat Bot — Online Campus Web App (PWA) for New Students & Parents
 
-**Live App URL:** `https://b0lll0.github.io/msa-campus-app/`
+**Live App URL:** `https://msa-chat-bot.vercel.app/`
 
 An installable, mobile-first bilingual (Arabic & English) **Progressive Web App (PWA)** for **MSA University (October University for Modern Sciences and Arts)** new students and parents—running on **iPhone / iPad (Apple iOS)**, **Android**, **tablets**, and **laptops**.
 
