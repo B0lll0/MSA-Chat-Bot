@@ -622,8 +622,8 @@
     }
 
     const fallbackMsg = isAr
-      ? 'اضغط على الروابط المباشرة بالأسفل للبحث الحي على موقع جامعة MSA الرسمي (msa.edu.eg)، أو فعّل مفتاح Gemini API المجاني من زر "⚡ Live AI" بالأعلى للحصول على إجابات ذكاء اصطناعي فورية مباشرة من الإنترنت.'
-      : 'Tap below to search live official MSA University pages (msa.edu.eg) directly, or add a free Gemini API key in "⚡ Live AI" above for instant AI answers grounded in live Google Search on msa.edu.eg.';
+      ? 'يمكنك البحث مباشرة في الصفحات الرسمية لجامعة MSA على الإنترنت من خلال الروابط بالأسفل، أو التواصل مع الخط الساخن 16672.'
+      : 'Tap below to search official MSA University pages directly online, or contact the MSA Hotline at 16672.';
     appendMessage('bot', fallbackMsg, {
       source: 'Live Web · msa.edu.eg',
       links: buildMsaLiveLinks(trimmed),
@@ -894,13 +894,15 @@
   }
 
   function setupAiSettingsModal() {
+    const btn = $('btnAiSettings');
+    if (!btn) return;
     const modal = $('aiModal');
     const sel = $('aiModelSelect');
     const keyInput = $('aiApiKey');
     sel.value = state.aiModel;
     keyInput.value = state.aiApiKey;
 
-    $('btnAiSettings').addEventListener('click', () => {
+    btn.addEventListener('click', () => {
       sel.value = state.aiModel;
       keyInput.value = state.aiApiKey;
       modal.classList.remove('hidden');
