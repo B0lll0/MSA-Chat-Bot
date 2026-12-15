@@ -36,6 +36,7 @@
       mapSub: 'Enter any room code (e.g., C111, D116, B205) or tap a campus landmark',
       roomPlaceholder: 'Type room code: C111, D116, B205, K108, SSB...',
       findRoomBtn: 'Locate',
+      bpHint: '📐 Tap any building, gate, or court · Scroll or use + / − to zoom',
       zoneScience: '⬅ LEFT · SCIENCE & TECH SIDE',
       zoneArts: 'RIGHT · ARTS & HUMANITIES ➡',
       mapViewNote: '🧭 Map View: Walking straight in from Gate 2 (Center)',
@@ -119,6 +120,7 @@
       mapSub: 'اكتب رقم القاعة (مثل C111 أو D116 أو B205) أو اختر مكاناً في الجامعة',
       roomPlaceholder: 'اكتب رقم القاعة: C111، D116، B205، K108، SSB...',
       findRoomBtn: 'ابحث',
+      bpHint: '📐 اضغط على أي مبنى أو بوابة أو ملعب · حرّك أو استخدم + / − للتكبير',
       zoneScience: '⬅ يسار · جهة العلوم والتكنولوجيا',
       zoneArts: 'يمين · جهة الآداب والعلوم الإنسانية ➡',
       mapViewNote: '🧭 اتجاه الخريطة: الدخول مباشرة من بوابة 2 (في المنتصف)',
@@ -1005,7 +1007,7 @@
   }
 
   function highlightWing(wingId) {
-    document.querySelectorAll('.wing-tile').forEach((el) => el.classList.remove('highlight'));
+    document.querySelectorAll('.bp-node').forEach((el) => el.classList.remove('highlight'));
     const target = document.getElementById(`wing-${wingId}`);
     if (target) target.classList.add('highlight');
   }
@@ -1235,7 +1237,21 @@
       }
     });
 
-    document.querySelectorAll('.wing-tile').forEach((el) => {
+    // Blueprint Zoom Controls (+ / - / Reset)
+    let bpZoom = 100;
+    const bpStage = $('bpStage');
+    const bpResetBtn = $('bpZoomReset');
+    function applyBpZoom() {
+      if (!bpStage) return;
+      bpStage.style.width = `${bpZoom}%`;
+      bpStage.style.minWidth = `${Math.round((680 * bpZoom) / 100)}px`;
+      if (bpResetBtn) bpResetBtn.textContent = `${bpZoom}%`;
+    }
+    if ($('bpZoomIn')) $('bpZoomIn').addEventListener('click', () => { bpZoom = Math.min(220, bpZoom + 25); applyBpZoom(); });
+    if ($('bpZoomOut')) $('bpZoomOut').addEventListener('click', () => { bpZoom = Math.max(100, bpZoom - 25); applyBpZoom(); });
+    if (bpResetBtn) bpResetBtn.addEventListener('click', () => { bpZoom = 100; applyBpZoom(); });
+
+    document.querySelectorAll('.bp-node').forEach((el) => {
       el.addEventListener('click', () => {
         const w = el.getAttribute('data-wing');
         highlightWing(w);
