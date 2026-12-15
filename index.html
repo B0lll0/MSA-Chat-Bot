@@ -128,59 +128,61 @@
         <div id="roomResult" class="info-card hidden"></div>
 
         <div class="info-card map-card">
-          <div class="map-legend">
-            <span class="leg"><i style="background:#5BC0DE"></i> C</span>
-            <span class="leg"><i style="background:#D64541"></i> D</span>
-            <span class="leg"><i style="background:#4CAF50"></i> E</span>
-            <span class="leg"><i style="background:#E8912D"></i> A</span>
-            <span class="leg"><i style="background:#2F5DA8"></i> B</span>
+          <div class="campus-blueprint" id="campusBlueprint" role="region" aria-label="MSA University Main Building Wings Map">
+            <!-- Science & Technology Side -->
+            <div class="zone-col">
+              <div class="zone-title zone-sci" data-i18n="zoneScience">SCIENCE &amp; TECH SIDE</div>
+              <div class="wing-grid-2">
+                <button type="button" id="wing-C" class="wing-tile" data-wing="C" style="--wc:#5BC0DE">
+                  <span class="wing-code">Wing C</span>
+                  <span class="wing-ent" data-i18n="wCEnt">Entrance III</span>
+                  <span class="wing-sub" data-i18n="wCSub">Engineering · CS</span>
+                </button>
+                <button type="button" id="wing-D" class="wing-tile" data-wing="D" style="--wc:#D64541">
+                  <span class="wing-code">Wing D</span>
+                  <span class="wing-ent" data-i18n="wDEnt">Entrance III</span>
+                  <span class="wing-sub" data-i18n="wDSub">Labs &amp; Halls</span>
+                </button>
+              </div>
+              <button type="button" id="wing-E" class="wing-tile wing-wide" data-wing="E" style="--wc:#4CAF50">
+                <span class="wing-code">Wing E</span>
+                <span class="wing-ent" data-i18n="wEEnt">Entrance IV</span>
+                <span class="wing-sub" data-i18n="wESub">Pharmacy · Biotech · Dentistry</span>
+              </button>
+            </div>
+
+            <!-- Center Spine: Central Plaza + SSB -->
+            <div class="zone-center">
+              <div class="plaza-badge">
+                <span data-i18n="plazaTitle">Central<br/>Plaza</span>
+              </div>
+              <button type="button" id="wing-SSB" class="wing-tile wing-ssb" data-wing="SSB" style="--wc:#FFB606">
+                <span class="wing-code">SSB (Bldg 2)</span>
+                <span class="wing-sub" data-i18n="wSsbSub">Student Affairs · Cinema</span>
+              </button>
+            </div>
+
+            <!-- Arts & Humanities Side -->
+            <div class="zone-col">
+              <div class="zone-title zone-arts" data-i18n="zoneArts">ARTS &amp; HUMANITIES SIDE</div>
+              <div class="wing-grid-2">
+                <button type="button" id="wing-A" class="wing-tile" data-wing="A" style="--wc:#E8912D">
+                  <span class="wing-code">Wing A</span>
+                  <span class="wing-ent" data-i18n="wAEnt">Entrance I</span>
+                  <span class="wing-sub" data-i18n="wASub">Languages · Arts</span>
+                </button>
+                <button type="button" id="wing-B" class="wing-tile" data-wing="B" style="--wc:#4C84E8">
+                  <span class="wing-code">Wing B</span>
+                  <span class="wing-ent" data-i18n="wBEnt">Entrance II</span>
+                  <span class="wing-sub" data-i18n="wBSub">Mgmt · Media</span>
+                </button>
+              </div>
+              <button type="button" id="wing-ADM" class="wing-tile wing-wide" data-wing="ADM" style="--wc:#8ACB7C">
+                <span class="wing-code" data-i18n="wAdmTitle">Admission Office</span>
+                <span class="wing-sub" data-i18n="wAdmSub">Submit Original Papers Here</span>
+              </button>
+            </div>
           </div>
-          <svg id="campusSvg" viewBox="0 0 640 270" class="campus-svg" role="img" aria-label="MSA University Main Building Wings Map">
-            <rect x="0" y="0" width="640" height="270" rx="16" fill="#062238" />
-            <text x="155" y="30" fill="#8ACB7C" font-size="12" font-weight="700" text-anchor="middle">SCIENCE &amp; TECH SIDE</text>
-            <g id="wing-C" class="svg-wing" data-wing="C">
-              <rect x="34" y="48" width="108" height="72" rx="12" fill="#5BC0DE" fill-opacity="0.24" stroke="#5BC0DE" stroke-width="2.5"/>
-              <text x="88" y="80" fill="#FFFFFF" font-size="22" font-weight="800" text-anchor="middle">Wing C</text>
-              <text x="88" y="102" fill="#CFE4F5" font-size="11" text-anchor="middle">Entrance III · Eng / CS</text>
-            </g>
-            <g id="wing-D" class="svg-wing" data-wing="D">
-              <rect x="156" y="48" width="108" height="72" rx="12" fill="#D64541" fill-opacity="0.24" stroke="#D64541" stroke-width="2.5"/>
-              <text x="210" y="80" fill="#FFFFFF" font-size="22" font-weight="800" text-anchor="middle">Wing D</text>
-              <text x="210" y="102" fill="#CFE4F5" font-size="11" text-anchor="middle">Entrance III · Labs</text>
-            </g>
-            <g id="wing-E" class="svg-wing" data-wing="E">
-              <rect x="92" y="138" width="124" height="68" rx="12" fill="#4CAF50" fill-opacity="0.24" stroke="#4CAF50" stroke-width="2.5"/>
-              <text x="154" y="168" fill="#FFFFFF" font-size="22" font-weight="800" text-anchor="middle">Wing E</text>
-              <text x="154" y="190" fill="#CFE4F5" font-size="11" text-anchor="middle">Entrance IV · Pharm / Bio</text>
-            </g>
-
-            <circle cx="320" cy="130" r="36" fill="#0D3B60" stroke="#FFB606" stroke-width="2.5"/>
-            <text x="320" y="126" fill="#FFB606" font-size="11" font-weight="700" text-anchor="middle">Central</text>
-            <text x="320" y="142" fill="#FFFFFF" font-size="11" font-weight="700" text-anchor="middle">Plaza</text>
-
-            <g id="wing-SSB" class="svg-wing" data-wing="SSB">
-              <rect x="256" y="200" width="128" height="50" rx="10" fill="#FFB606" fill-opacity="0.18" stroke="#FFB606" stroke-width="2"/>
-              <text x="320" y="222" fill="#FFB606" font-size="13" font-weight="800" text-anchor="middle">SSB (Building 2)</text>
-              <text x="320" y="239" fill="#E5EFF7" font-size="10.5" text-anchor="middle">Student Affairs · Cinema</text>
-            </g>
-
-            <text x="492" y="30" fill="#FFB606" font-size="12" font-weight="700" text-anchor="middle">ARTS &amp; HUMANITIES SIDE</text>
-            <g id="wing-A" class="svg-wing" data-wing="A">
-              <rect x="380" y="48" width="110" height="72" rx="12" fill="#E8912D" fill-opacity="0.24" stroke="#E8912D" stroke-width="2.5"/>
-              <text x="435" y="80" fill="#FFFFFF" font-size="22" font-weight="800" text-anchor="middle">Wing A</text>
-              <text x="435" y="102" fill="#CFE4F5" font-size="11" text-anchor="middle">Entrance I · Admission</text>
-            </g>
-            <g id="wing-B" class="svg-wing" data-wing="B">
-              <rect x="504" y="48" width="106" height="72" rx="12" fill="#2F5DA8" fill-opacity="0.28" stroke="#5A8CE0" stroke-width="2.5"/>
-              <text x="557" y="80" fill="#FFFFFF" font-size="22" font-weight="800" text-anchor="middle">Wing B</text>
-              <text x="557" y="102" fill="#CFE4F5" font-size="11" text-anchor="middle">Entrance II · Mgmt/Media</text>
-            </g>
-            <g id="wing-ADM" class="svg-wing" data-wing="ADM">
-              <rect x="412" y="138" width="164" height="68" rx="12" fill="#8ACB7C" fill-opacity="0.16" stroke="#8ACB7C" stroke-width="2"/>
-              <text x="494" y="168" fill="#8ACB7C" font-size="15" font-weight="800" text-anchor="middle">Admission Office</text>
-              <text x="494" y="188" fill="#CFE4F5" font-size="11" text-anchor="middle">Submit Original Papers Here</text>
-            </g>
-          </svg>
         </div>
 
         <div id="landmarksGrid" class="landmarks-grid"></div>

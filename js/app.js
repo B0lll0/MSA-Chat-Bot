@@ -36,6 +36,22 @@
       mapSub: 'Enter any room code (e.g., C111, D116, B205) or tap a campus landmark',
       roomPlaceholder: 'Type room code: C111, D116, B205, K108, SSB...',
       findRoomBtn: 'Locate',
+      zoneScience: 'SCIENCE & TECH SIDE',
+      zoneArts: 'ARTS & HUMANITIES SIDE',
+      wCEnt: 'Entrance III',
+      wCSub: 'Engineering · CS',
+      wDEnt: 'Entrance III',
+      wDSub: 'Labs & Halls',
+      wEEnt: 'Entrance IV',
+      wESub: 'Pharmacy · Biotech · Dentistry',
+      wAEnt: 'Entrance I',
+      wASub: 'Languages · Arts',
+      wBEnt: 'Entrance II',
+      wBSub: 'Mgmt · Media',
+      wAdmTitle: 'Admission Office',
+      wAdmSub: 'Submit Original Papers Here',
+      wSsbSub: 'Student Affairs · Cinema',
+      plazaTitle: 'Central Plaza',
       welcome:
         'Welcome to MSA University! 👋 I am the MSA Chat Bot, your online bilingual campus guide.\n\nAsk me in English or Arabic about anything related to MSA University — tuition fees, 11 faculties, scholarships, admission papers, academic calendar, news, bus routes, or campus rooms (like C111 or D116).',
       openGoogle: 'Google Maps',
@@ -73,6 +89,22 @@
       mapSub: 'اكتب رقم القاعة (مثل C111 أو D116 أو B205) أو اختر مكاناً في الجامعة',
       roomPlaceholder: 'اكتب رقم القاعة: C111، D116، B205، K108، SSB...',
       findRoomBtn: 'ابحث',
+      zoneScience: 'جهة العلوم والتكنولوجيا',
+      zoneArts: 'جهة الآداب والعلوم الإنسانية',
+      wCEnt: 'مدخل III',
+      wCSub: 'الهندسة · علوم الحاسب',
+      wDEnt: 'مدخل III',
+      wDSub: 'معامل وقاعات',
+      wEEnt: 'مدخل IV',
+      wESub: 'الصيدلة · التكنولوجيا الحيوية · الأسنان',
+      wAEnt: 'مدخل I',
+      wASub: 'اللغات · الفنون',
+      wBEnt: 'مدخل II',
+      wBSub: 'الإدارة · الإعلام',
+      wAdmTitle: 'مكتب القبول',
+      wAdmSub: 'تسليم الأوراق الأصلية هنا',
+      wSsbSub: 'شؤون الطلاب · السينما',
+      plazaTitle: 'الساحة المركزية',
       welcome:
         'أهلاً بك في جامعة MSA! 👋 أنا شات بوت جامعة MSA، مساعدك الجامعي أونلاين.\n\nاسألني بالعربي أو الإنجليزي عن أي شيء يخص جامعة MSA — المصروفات الدراسية، ١١ كلية، المنح والخصومات، أوراق التقديم، الأتوبيسات، أخبار الجامعة، أو مكان أي قاعة (مثل C111 أو D116).',
       openGoogle: 'خرائط جوجل',
@@ -784,7 +816,7 @@
   }
 
   function highlightWing(wingId) {
-    document.querySelectorAll('.svg-wing').forEach((el) => el.classList.remove('highlight'));
+    document.querySelectorAll('.wing-tile').forEach((el) => el.classList.remove('highlight'));
     const target = document.getElementById(`wing-${wingId}`);
     if (target) target.classList.add('highlight');
   }
@@ -1014,7 +1046,7 @@
       }
     });
 
-    document.querySelectorAll('.svg-wing').forEach((el) => {
+    document.querySelectorAll('.wing-tile').forEach((el) => {
       el.addEventListener('click', () => {
         const w = el.getAttribute('data-wing');
         highlightWing(w);
