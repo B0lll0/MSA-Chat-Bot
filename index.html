@@ -128,58 +128,119 @@
         <div id="roomResult" class="info-card hidden"></div>
 
         <div class="info-card map-card">
-          <div class="campus-blueprint" id="campusBlueprint" role="region" aria-label="MSA University Main Building Wings Map">
-            <!-- Science & Technology Side -->
-            <div class="zone-col">
-              <div class="zone-title zone-sci" data-i18n="zoneScience">SCIENCE &amp; TECH SIDE</div>
-              <div class="wing-grid-2">
-                <button type="button" id="wing-C" class="wing-tile" data-wing="C" style="--wc:#5BC0DE">
-                  <span class="wing-code">Wing C</span>
-                  <span class="wing-ent" data-i18n="wCEnt">Entrance III</span>
-                  <span class="wing-sub" data-i18n="wCSub">Engineering · CS</span>
-                </button>
-                <button type="button" id="wing-D" class="wing-tile" data-wing="D" style="--wc:#D64541">
-                  <span class="wing-code">Wing D</span>
-                  <span class="wing-ent" data-i18n="wDEnt">Entrance III</span>
-                  <span class="wing-sub" data-i18n="wDSub">Labs &amp; Halls</span>
+          <div class="campus-blueprint" id="campusBlueprint" role="region" aria-label="MSA University Simplified Campus Map">
+            <!-- Row 1: Campus Gates 1 - 4 -->
+            <div class="gates-row">
+              <button type="button" id="wing-GATE1" class="gate-pill wing-tile" data-wing="GATE1" style="--wc:#8ACB7C">🚪 <span data-i18n="gate1">Gate 1</span></button>
+              <button type="button" id="wing-GATE2" class="gate-pill wing-tile" data-wing="GATE2" style="--wc:#8ACB7C">🚪 <span data-i18n="gate2">Gate 2</span></button>
+              <button type="button" id="wing-GATE3" class="gate-pill wing-tile" data-wing="GATE3" style="--wc:#8ACB7C">🚪 <span data-i18n="gate3">Gate 3</span></button>
+              <button type="button" id="wing-GATE4" class="gate-pill wing-tile" data-wing="GATE4" style="--wc:#8ACB7C">🚪 <span data-i18n="gate4">Gate 4</span></button>
+            </div>
+
+            <!-- Row 2: Main Building + Roman Theatre + SSB -->
+            <div class="main-bldg-grid">
+              <!-- Science & Technology Side -->
+              <div class="zone-col">
+                <div class="zone-title zone-sci" data-i18n="zoneScience">SCIENCE &amp; TECH SIDE</div>
+                <div class="wing-grid-2">
+                  <button type="button" id="wing-C" class="wing-tile" data-wing="C" style="--wc:#5BC0DE">
+                    <span class="wing-code">Wing C</span>
+                    <span class="wing-ent" data-i18n="wCEnt">Entrance III</span>
+                    <span class="wing-sub" data-i18n="wCSub">Engineering · CS</span>
+                  </button>
+                  <button type="button" id="wing-D" class="wing-tile" data-wing="D" style="--wc:#D64541">
+                    <span class="wing-code">Wing D</span>
+                    <span class="wing-ent" data-i18n="wDEnt">Entrance III</span>
+                    <span class="wing-sub" data-i18n="wDSub">Labs &amp; Halls</span>
+                  </button>
+                </div>
+                <button type="button" id="wing-E" class="wing-tile wing-wide" data-wing="E" style="--wc:#4CAF50">
+                  <span class="wing-code">Wing E</span>
+                  <span class="wing-ent" data-i18n="wEEnt">Entrance IV</span>
+                  <span class="wing-sub" data-i18n="wESub">Pharmacy · Biotech · Dentistry</span>
                 </button>
               </div>
-              <button type="button" id="wing-E" class="wing-tile wing-wide" data-wing="E" style="--wc:#4CAF50">
-                <span class="wing-code">Wing E</span>
-                <span class="wing-ent" data-i18n="wEEnt">Entrance IV</span>
-                <span class="wing-sub" data-i18n="wESub">Pharmacy · Biotech · Dentistry</span>
+
+              <!-- Center Spine: Roman Theatre + SSB -->
+              <div class="zone-center">
+                <button type="button" id="wing-ROMAN" class="plaza-badge wing-tile" data-wing="ROMAN" style="--wc:#FFB606">
+                  <span data-i18n="romanTitle">Roman<br/>Theatre</span>
+                </button>
+                <button type="button" id="wing-SSB" class="wing-tile wing-ssb" data-wing="SSB" style="--wc:#FFB606">
+                  <span class="wing-code">SSB (Bldg 2)</span>
+                  <span class="wing-sub" data-i18n="wSsbSub">Student Affairs · Cinema</span>
+                </button>
+              </div>
+
+              <!-- Arts & Humanities Side -->
+              <div class="zone-col">
+                <div class="zone-title zone-arts" data-i18n="zoneArts">ARTS &amp; HUMANITIES SIDE</div>
+                <div class="wing-grid-2">
+                  <button type="button" id="wing-A" class="wing-tile" data-wing="A" style="--wc:#E8912D">
+                    <span class="wing-code">Wing A</span>
+                    <span class="wing-ent" data-i18n="wAEnt">Entrance I</span>
+                    <span class="wing-sub" data-i18n="wASub">Languages · Arts</span>
+                  </button>
+                  <button type="button" id="wing-B" class="wing-tile" data-wing="B" style="--wc:#4C84E8">
+                    <span class="wing-code">Wing B</span>
+                    <span class="wing-ent" data-i18n="wBEnt">Entrance II</span>
+                    <span class="wing-sub" data-i18n="wBSub">Mgmt · Media</span>
+                  </button>
+                </div>
+                <button type="button" id="wing-ADM" class="wing-tile wing-wide" data-wing="ADM" style="--wc:#8ACB7C">
+                  <span class="wing-code" data-i18n="wAdmTitle">Admission Office</span>
+                  <span class="wing-sub" data-i18n="wAdmSub">Submit Original Papers Here</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Row 3: Campus Buildings & Workshops (G, H, K, L, M, N, Workshops 6, Library & Gym 7) -->
+            <div class="campus-section-label" data-i18n="secBuildings">CAMPUS BUILDINGS &amp; WORKSHOPS</div>
+            <div class="buildings-grid">
+              <button type="button" id="wing-G" class="wing-tile bldg-tile" data-wing="G" style="--wc:#A678E2">
+                <span class="wing-code" data-i18n="bGTitle">Building G</span>
+                <span class="wing-sub" data-i18n="bGSub">Opera House · Labs · Arts</span>
+              </button>
+              <button type="button" id="wing-H" class="wing-tile bldg-tile" data-wing="H" style="--wc:#38B2AC">
+                <span class="wing-code" data-i18n="bHTitle">Building H</span>
+                <span class="wing-sub" data-i18n="bHSub">Research · Dental Clinics</span>
+              </button>
+              <button type="button" id="wing-K" class="wing-tile bldg-tile" data-wing="K" style="--wc:#F6AD55">
+                <span class="wing-code" data-i18n="bKTitle">Building K</span>
+                <span class="wing-sub" data-i18n="bKSub">CS/Pharm · Bus Room K108</span>
+              </button>
+              <button type="button" id="wing-L" class="wing-tile bldg-tile" data-wing="L" style="--wc:#63B3ED">
+                <span class="wing-code" data-i18n="bLTitle">Building L</span>
+                <span class="wing-sub" data-i18n="bLSub">Lecture Halls &amp; Labs</span>
+              </button>
+              <button type="button" id="wing-M" class="wing-tile bldg-tile" data-wing="M" style="--wc:#FC8181">
+                <span class="wing-code" data-i18n="bMTitle">Building M</span>
+                <span class="wing-sub" data-i18n="bMSub">Physical Therapy · M108</span>
+              </button>
+              <button type="button" id="wing-N" class="wing-tile bldg-tile" data-wing="N" style="--wc:#9AE6B4">
+                <span class="wing-code" data-i18n="bNTitle">Building N</span>
+                <span class="wing-sub" data-i18n="bNSub">Academic &amp; Faculty Bldg</span>
+              </button>
+              <button type="button" id="wing-WS" class="wing-tile bldg-tile" data-wing="WS" style="--wc:#ED8936">
+                <span class="wing-code" data-i18n="bWsTitle">Workshops (Bldg 6)</span>
+                <span class="wing-sub" data-i18n="bWsSub">Engineering &amp; Design Studios</span>
+              </button>
+              <button type="button" id="wing-LIB" class="wing-tile bldg-tile" data-wing="LIB" style="--wc:#4FD1C5">
+                <span class="wing-code" data-i18n="bLibTitle">Library &amp; Gym (7)</span>
+                <span class="wing-sub" data-i18n="bLibSub">Main Library · MSA Gym</span>
               </button>
             </div>
 
-            <!-- Center Spine: Central Plaza + SSB -->
-            <div class="zone-center">
-              <div class="plaza-badge">
-                <span data-i18n="plazaTitle">Central<br/>Plaza</span>
-              </div>
-              <button type="button" id="wing-SSB" class="wing-tile wing-ssb" data-wing="SSB" style="--wc:#FFB606">
-                <span class="wing-code">SSB (Bldg 2)</span>
-                <span class="wing-sub" data-i18n="wSsbSub">Student Affairs · Cinema</span>
+            <!-- Row 4: Food Court & Outdoor Sports Courts -->
+            <div class="campus-section-label" data-i18n="secLife">DINING &amp; OUTDOOR SPORTS COURTS</div>
+            <div class="life-grid">
+              <button type="button" id="wing-FOOD" class="wing-tile life-tile" data-wing="FOOD" style="--wc:#F6AD55">
+                <span class="wing-code">🍽️ <span data-i18n="foodTitle">Food Court &amp; Cafes</span></span>
+                <span class="wing-sub" data-i18n="foodSub">Qadra · Krispy Kreme · Cinnabon · Cilantro · TBS · Costa · Papa John's · Abu Auf</span>
               </button>
-            </div>
-
-            <!-- Arts & Humanities Side -->
-            <div class="zone-col">
-              <div class="zone-title zone-arts" data-i18n="zoneArts">ARTS &amp; HUMANITIES SIDE</div>
-              <div class="wing-grid-2">
-                <button type="button" id="wing-A" class="wing-tile" data-wing="A" style="--wc:#E8912D">
-                  <span class="wing-code">Wing A</span>
-                  <span class="wing-ent" data-i18n="wAEnt">Entrance I</span>
-                  <span class="wing-sub" data-i18n="wASub">Languages · Arts</span>
-                </button>
-                <button type="button" id="wing-B" class="wing-tile" data-wing="B" style="--wc:#4C84E8">
-                  <span class="wing-code">Wing B</span>
-                  <span class="wing-ent" data-i18n="wBEnt">Entrance II</span>
-                  <span class="wing-sub" data-i18n="wBSub">Mgmt · Media</span>
-                </button>
-              </div>
-              <button type="button" id="wing-ADM" class="wing-tile wing-wide" data-wing="ADM" style="--wc:#8ACB7C">
-                <span class="wing-code" data-i18n="wAdmTitle">Admission Office</span>
-                <span class="wing-sub" data-i18n="wAdmSub">Submit Original Papers Here</span>
+              <button type="button" id="wing-SPORTS" class="wing-tile life-tile" data-wing="SPORTS" style="--wc:#68D391">
+                <span class="wing-code">⚽ <span data-i18n="sportsTitle">Sports &amp; Padel Courts</span></span>
+                <span class="wing-sub" data-i18n="sportsSub">Football Field · Basketball · Volleyball · Padel Courts</span>
               </button>
             </div>
           </div>

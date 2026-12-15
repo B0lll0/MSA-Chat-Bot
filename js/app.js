@@ -51,7 +51,33 @@
       wAdmTitle: 'Admission Office',
       wAdmSub: 'Submit Original Papers Here',
       wSsbSub: 'Student Affairs · Cinema',
-      plazaTitle: 'Central Plaza',
+      romanTitle: 'Roman Theatre',
+      gate1: 'Gate 1',
+      gate2: 'Gate 2',
+      gate3: 'Gate 3',
+      gate4: 'Gate 4',
+      secBuildings: 'CAMPUS BUILDINGS & WORKSHOPS',
+      bGTitle: 'Building G',
+      bGSub: 'Opera House · Labs · Arts',
+      bHTitle: 'Building H',
+      bHSub: 'Research · Dental Clinics',
+      bKTitle: 'Building K',
+      bKSub: 'CS/Pharm · Bus Room K108',
+      bLTitle: 'Building L',
+      bLSub: 'Lecture Halls & Labs',
+      bMTitle: 'Building M',
+      bMSub: 'Physical Therapy · M108',
+      bNTitle: 'Building N',
+      bNSub: 'Academic & Faculty Bldg',
+      bWsTitle: 'Workshops (Bldg 6)',
+      bWsSub: 'Engineering & Design Studios',
+      bLibTitle: 'Library & Gym (7)',
+      bLibSub: 'Main Library · MSA Gym',
+      secLife: 'DINING & OUTDOOR SPORTS COURTS',
+      foodTitle: 'Food Court & Cafes',
+      foodSub: "Qadra · Krispy Kreme · Cinnabon · Cilantro · TBS · Costa · Papa John's · Abu Auf",
+      sportsTitle: 'Sports & Padel Courts',
+      sportsSub: 'Football Field · Basketball · Volleyball · Padel Courts',
       welcome:
         'Welcome to MSA University! 👋 I am the MSA Chat Bot, your online bilingual campus guide.\n\nAsk me in English or Arabic about anything related to MSA University — tuition fees, 11 faculties, scholarships, admission papers, academic calendar, news, bus routes, or campus rooms (like C111 or D116).',
       openGoogle: 'Google Maps',
@@ -104,7 +130,33 @@
       wAdmTitle: 'مكتب القبول',
       wAdmSub: 'تسليم الأوراق الأصلية هنا',
       wSsbSub: 'شؤون الطلاب · السينما',
-      plazaTitle: 'الساحة المركزية',
+      romanTitle: 'المسرح الروماني',
+      gate1: 'بوابة 1',
+      gate2: 'بوابة 2',
+      gate3: 'بوابة 3',
+      gate4: 'بوابة 4',
+      secBuildings: 'مباني وورش الحرم الجامعي',
+      bGTitle: 'مبنى G',
+      bGSub: 'دار الأوبرا · معامل · فنون',
+      bHTitle: 'مبنى H',
+      bHSub: 'مركز الأبحاث · عيادات الأسنان',
+      bKTitle: 'مبنى K',
+      bKSub: 'حاسبات/صيدلة · مكتب الأتوبيس K108',
+      bLTitle: 'مبنى L',
+      bLSub: 'قاعات محاضرات ومعامل',
+      bMTitle: 'مبنى M',
+      bMSub: 'العلاج الطبيعي · قاعة M108',
+      bNTitle: 'مبنى N',
+      bNSub: 'مبنى أكاديمي وقاعات',
+      bWsTitle: 'الورش (مبنى 6)',
+      bWsSub: 'ورش الهندسة والتصميم',
+      bLibTitle: 'المكتبة والجيم (مبنى 7)',
+      bLibSub: 'المكتبة الرئيسية · جيم الجامعة',
+      secLife: 'الفود كورت والملاعب الرياضية',
+      foodTitle: 'الفود كورت والكافيهات',
+      foodSub: 'قدرة · كريسبي كريم · سينابون · سيلانترو · TBS · كوستا · بابا جونز · أبو عوف',
+      sportsTitle: 'الملاعب وملاعب البادل',
+      sportsSub: 'ملعب كرة قدم · كرة سلة · كرة طائرة · ملاعب بادل',
       welcome:
         'أهلاً بك في جامعة MSA! 👋 أنا شات بوت جامعة MSA، مساعدك الجامعي أونلاين.\n\nاسألني بالعربي أو الإنجليزي عن أي شيء يخص جامعة MSA — المصروفات الدراسية، ١١ كلية، المنح والخصومات، أوراق التقديم، الأتوبيسات، أخبار الجامعة، أو مكان أي قاعة (مثل C111 أو D116).',
       openGoogle: 'خرائط جوجل',
@@ -227,20 +279,149 @@
     ];
   }
 
+  const CAMPUS_SPOTS = {
+    GATE1: {
+      gpsKey: 'campus',
+      en: 'Gate 1 — Main campus entrance along 26th of July Mehwar / Wahat Road, closest to the Arts & Humanities side and Admission Office.',
+      ar: 'بوابة 1 — المدخل الرئيسي للحرم الجامعي على محور 26 يوليو / طريق الواحات، الأقرب لجهة الآداب ومكتب القبول.',
+    },
+    GATE2: {
+      gpsKey: 'arts',
+      en: 'Gate 2 — Campus gate serving the Arts & Humanities side (Wings A & B), Management Sciences, and visitor access.',
+      ar: 'بوابة 2 — بوابة الحرم الجامعي الأقرب لجهة كليات الآداب والعلوم الإنسانية (جناحا A و B).',
+    },
+    GATE3: {
+      gpsKey: 'science',
+      en: 'Gate 3 — Campus gate nearest to the Science & Technology side (Engineering, CS, Wings C & D) and Student Services Building (SSB).',
+      ar: 'بوابة 3 — بوابة الحرم الجامعي الأقرب لجهة كليات العلوم والتكنولوجيا (الهندسة وعلوم الحاسب، أجنحة C و D) ومبنى SSB.',
+    },
+    GATE4: {
+      gpsKey: 'dentistry',
+      en: 'Gate 4 — Campus gate serving the western Science side (Wing E, Dentistry, Pharmacy, Biotechnology) and outdoor sports grounds.',
+      ar: 'بوابة 4 — بوابة الحرم الجامعي لجهة العلوم الغربية (جناح E، طب الأسنان، الصيدلة، التكنولوجيا الحيوية) والملاعب الرياضية.',
+    },
+    ROMAN: {
+      gpsKey: 'ssb',
+      en: 'Roman Theatre (Open-Air Central Plaza) — The round open-air amphitheatre where the Science & Tech and Arts & Humanities halves of the main building meet, right in front of the SSB.',
+      ar: 'المسرح الروماني (الساحة المركزية المفتوحة) — المدرج المفتوح الدائري في قلب الجامعة حيث تلتقي جهة العلوم بجهة الآداب، أمام مبنى خدمات الطلاب SSB مباشرة.',
+    },
+    G: {
+      gpsKey: 'campus',
+      en: 'Building G — Houses lecture halls, auditoriums, computer labs, Arts & Design exhibition spaces, staff offices, and the 1,150-seat MSA Opera House.',
+      ar: 'مبنى G — يضم قاعات المحاضرات والمدرجات ومعامل الكمبيوتر ومعارض الفنون والتصميم ودار الأوبرا بجامعة MSA بسعة 1150 مقعداً.',
+    },
+    H: {
+      gpsKey: 'dentistry',
+      en: 'Building H (Research Center) — Houses Dental Outpatient Clinics, operation theaters, radiology rooms, sterilization units, and computer labs.',
+      ar: 'مبنى H (مركز الأبحاث) — يضم العيادات الخارجية لطب الأسنان وغرف العمليات والأشعة والتعقيم ومعامل الكمبيوتر.',
+    },
+    K: {
+      gpsKey: 'campus',
+      en: 'Building K — Houses Pharmacy & Computer Science lecture halls and labs, plus Room K108 (Official University Bus Room), K110, and K312.',
+      ar: 'مبنى K — يضم قاعات ومعامل الصيدلة وعلوم الحاسب، بالإضافة إلى مكتب أتوبيسات الجامعة في غرفة K108 وقاعتي K110 و K312.',
+    },
+    L: {
+      gpsKey: 'campus',
+      en: 'Building L — Academic lecture halls and student laboratories inside the MSA University 50-acre campus.',
+      ar: 'مبنى L — يضم قاعات محاضرات ومعامل أكاديمية داخل حرم جامعة MSA.',
+    },
+    M: {
+      gpsKey: 'campus',
+      en: 'Building M — Houses clinical training rooms and workshops primarily used by the Faculty of Physical Therapy (including Room M108).',
+      ar: 'مبنى M — يضم قاعات التدريب الإكلينيكي والورش الخاصة بكلية العلاج الطبيعي (مثل غرفة M108).',
+    },
+    N: {
+      gpsKey: 'campus',
+      en: 'Building N — Academic classrooms, faculty studios, and campus support spaces at MSA University.',
+      ar: 'مبنى N — مبنى أكاديمي يضم قاعات دراسية ومساحات تعليمية داخل حرم جامعة MSA.',
+    },
+    WS: {
+      gpsKey: 'science',
+      en: 'Engineering & Design Workshops (Building 6) — Technical fabrication workshops, studios, and the MSA Center of Earth.',
+      ar: 'الورش الهندسية والتصميم (مبنى 6) — الورش الفنية ومعامل التصنيع الهندسي ومركز الأرض المستدام.',
+    },
+    LIB: {
+      gpsKey: 'campus',
+      en: 'Main Library & MSA Gym (Building 7) — Houses the Main University Library, study zones, and the indoor MSA Gymnasium.',
+      ar: 'المكتبة الرئيسية وجيم الجامعة (مبنى 7) — يضم المكتبة الرئيسية وقاعات الاستذكار وجيم جامعة MSA.',
+    },
+    FOOD: {
+      gpsKey: 'campus',
+      en: "MSA Food Court & Cafeterias — Includes Qadra, Krispy Kreme, Cinnabon, Cilantro, TBS (The Bakery Shop), Batates & Zalabya, Abu Auf, Costa Coffee, and Papa John's.",
+      ar: 'الفود كورت والكافيهات — يضم قدرة، كريسبي كريم، سينابون، سيلانترو، تي بي إس (TBS)، بطاطس وزلابيا، أبو عوف، كوستا كوفي، وبابا جونز.',
+    },
+    SPORTS: {
+      gpsKey: 'campus',
+      en: 'Outdoor Sports Complex — Full-size Football field, Basketball court, Volleyball court, and Padel courts (plus indoor MSA Gym in Building 7).',
+      ar: 'الملاعب الرياضية المفتوحة — ملعب كرة قدم، ملعب كرة سلة، ملعب كرة طائرة، وملاعب بادل (بالإضافة للجيم الداخلي في مبنى 7).',
+    },
+    ADM: {
+      gpsKey: 'arts',
+      en: 'MSA Admission Office — Arts & Humanities side (Wings A & B). Hand in your original admission documents here after applying online.',
+      ar: 'مكتب القبول (Admission Office) — في جهة الآداب والعلوم الإنسانية (جناحا A و B) لتسليم الأوراق الأصلية بعد التقديم أونلاين.',
+    },
+  };
+
   function locateRoom(rawQuery, preferAr) {
     const q = normalizeSpokenRooms(rawQuery);
     const isAr = preferAr ?? isArabicText(rawQuery);
     const data = state.data;
 
+    // Gates 1-4
+    const gm = q.match(/(?:\bgate\s*|بوابه\s*)([1-4])\b/i);
+    if (gm) {
+      const k = `GATE${gm[1]}`;
+      return { wing: k, gpsKey: CAMPUS_SPOTS[k].gpsKey, source: 'MSA_Rooms_and_Locations_Guide.md', answer: isAr ? CAMPUS_SPOTS[k].ar : CAMPUS_SPOTS[k].en };
+    }
+    if (/\broman\s*(theat(re|er))?\b|المسرح الروماني|الساحه المركزيه/.test(q)) {
+      return { wing: 'ROMAN', gpsKey: 'ssb', source: 'MSA_Rooms_and_Locations_Guide.md', answer: isAr ? CAMPUS_SPOTS.ROMAN.ar : CAMPUS_SPOTS.ROMAN.en };
+    }
+    if (/\b(workshop|workshops|building\s*6)\b|ورش|الورش|مبني\s*6\b/.test(q)) {
+      return { wing: 'WS', gpsKey: 'science', source: 'MSA_Campus_Buildings_and_Architecture_EN.md', answer: isAr ? CAMPUS_SPOTS.WS.ar : CAMPUS_SPOTS.WS.en };
+    }
+    if (/\b(library|gym|gymnasium|building\s*7)\b|مكتبه|المكتبه|جيم|مبني\s*7\b/.test(q)) {
+      return { wing: 'LIB', gpsKey: 'campus', source: 'MSA_Rooms_and_Locations_Guide.md', answer: isAr ? CAMPUS_SPOTS.LIB.ar : CAMPUS_SPOTS.LIB.en };
+    }
+    if (/\b(padel|football|basketball|volleyball|sports?\s*(court|field|ground)s?)\b|بادل|كره قدم|سله|طائره|ملاعب/.test(q)) {
+      return { wing: 'SPORTS', gpsKey: 'campus', source: 'MSA_Campus_Buildings_and_Architecture_EN.md', answer: isAr ? CAMPUS_SPOTS.SPORTS.ar : CAMPUS_SPOTS.SPORTS.en };
+    }
+    if (/\b(food\s*court|cafeteria)\b|فود\s*كورت|كافيتريا/.test(q) && /\b(where|map|location|locate)\b|فين|مكان/.test(q)) {
+      return { wing: 'FOOD', gpsKey: 'campus', source: 'MSA_Food_Court_and_Dining.md', answer: isAr ? CAMPUS_SPOTS.FOOD.ar : CAMPUS_SPOTS.FOOD.en };
+    }
+
     if (/\bk\s*[-#.,]?\s*108\b/i.test(q)) {
       return {
-        wing: 'SSB',
+        wing: 'K',
         gpsKey: 'campus',
         source: 'MSA_Rooms_and_Locations_Guide.md',
         answer: isAr
-          ? 'غرفة K108 هي مكتب أتوبيسات الجامعة (Bus Room) للاشتراك في المواصلات، أو يمكنك إرسال إيميل إلى Bus-payment@msa.edu.eg.'
-          : 'Room K108 is the MSA Bus Room for university transportation subscriptions. You can also email Bus-payment@msa.edu.eg.',
+          ? 'غرفة K108 في مبنى K هي مكتب أتوبيسات الجامعة (Bus Room) للاشتراك في المواصلات، أو يمكنك إرسال إيميل إلى Bus-payment@msa.edu.eg.'
+          : 'Room K108 in Building K is the MSA Bus Room for university transportation subscriptions. You can also email Bus-payment@msa.edu.eg.',
       };
+    }
+
+    // Room codes in separate buildings G, H, K, L, M, N (e.g. G101, H202, K110, L105, M108, N201)
+    const extRoom = q.match(/(?<![a-z0-9])([ghklmn])\s*[-#.,،]?\s*([0-9]{3})(?![0-9])/i);
+    if (extRoom) {
+      const b = extRoom[1].toUpperCase();
+      const code = `${b}${extRoom[2]}`;
+      const sp = CAMPUS_SPOTS[b];
+      if (sp) {
+        return {
+          wing: b,
+          gpsKey: sp.gpsKey,
+          source: 'MSA_Rooms_and_Locations_Guide.md',
+          answer: isAr ? `قاعة ${code} تقع في ${sp.ar}` : `Room ${code} is located in ${sp.en}`,
+        };
+      }
+    }
+
+    // Standalone Building G/H/K/L/M/N query
+    const extBldg = q.match(/(?:\b(?:building|bldg|hall|opera)\s+|(?:مبني|مبنى)\s*)([ghklmn])\b/i);
+    if (extBldg) {
+      const b = extBldg[1].toUpperCase();
+      const sp = CAMPUS_SPOTS[b];
+      if (sp) return { wing: b, gpsKey: sp.gpsKey, source: 'MSA_Rooms_and_Locations_Guide.md', answer: isAr ? sp.ar : sp.en };
     }
 
     if (/\bssb\b|student\s+(services|affairs)|\bbuilding\s+2\b|شئون الطلاب|شؤون الطلاب|خدمات الطلاب|مبني\s*2\b/i.test(q)) {
@@ -1050,16 +1231,14 @@
       el.addEventListener('click', () => {
         const w = el.getAttribute('data-wing');
         highlightWing(w);
-        const query = w === 'ADM' ? 'admission office' : w === 'SSB' ? 'SSB' : `wing ${w}`;
-        $('roomInput').value = w;
-        const hit = w === 'ADM'
-          ? {
-              gpsKey: 'arts',
-              answer: state.lang === 'ar'
-                ? 'مكتب القبول (Admission Office) في جهة الآداب والعلوم الإنسانية (جناحا A و B) لتسليم الأوراق الأصلية.'
-                : 'MSA Admission Office is on the Arts & Humanities side (Wings A & B) for submitting original admission papers.',
-            }
-          : locateRoom(query, state.lang === 'ar');
+        const isAr = state.lang === 'ar';
+        let hit = null;
+        if (CAMPUS_SPOTS[w]) {
+          hit = { gpsKey: CAMPUS_SPOTS[w].gpsKey, answer: isAr ? CAMPUS_SPOTS[w].ar : CAMPUS_SPOTS[w].en };
+        } else {
+          const query = w === 'SSB' ? 'SSB' : `wing ${w}`;
+          hit = locateRoom(query, isAr);
+        }
         if (hit) {
           const box = $('roomResult');
           box.classList.remove('hidden');
@@ -1067,6 +1246,7 @@
           box.innerHTML = `<strong>${hit.answer}</strong><div class="msg-actions">${links
             .map((l) => `<a class="map-link-btn" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`)
             .join('')}</div>`;
+          box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
       });
     });

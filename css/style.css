@@ -699,8 +699,8 @@ html[dir="rtl"] .msg.bot {
 .map-card { padding: 14px; }
 
 .campus-blueprint {
-  display: grid;
-  grid-template-columns: 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 14px;
   background: linear-gradient(145deg, #041E33, #072B47);
   border-radius: 14px;
@@ -709,13 +709,77 @@ html[dir="rtl"] .msg.bot {
 }
 
 @media (min-width: 760px) {
-  .campus-blueprint {
+  .campus-blueprint { padding: 18px; gap: 16px; }
+}
+
+.gates-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 560px) {
+  .gates-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.gate-pill {
+  flex-direction: row !important;
+  gap: 6px !important;
+  padding: 8px 10px !important;
+  border-radius: 999px !important;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.main-bldg-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .main-bldg-grid {
     grid-template-columns: 1fr 164px 1fr;
     align-items: stretch;
     gap: 16px;
-    padding: 18px;
   }
 }
+
+.campus-section-label {
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #9CC0DC;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(156, 192, 220, 0.22);
+}
+
+.buildings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 760px) {
+  .buildings-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.bldg-tile { padding: 10px 8px; }
+.bldg-tile .wing-code { font-size: 0.9rem; }
+.bldg-tile .wing-sub { font-size: 0.71rem; }
+
+.life-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 680px) {
+  .life-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.life-tile { padding: 12px 14px; }
 
 .zone-col {
   display: flex;
