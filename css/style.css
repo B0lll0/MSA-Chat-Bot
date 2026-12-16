@@ -465,6 +465,26 @@ html[dir="rtl"] .msg.bot {
 
 .map-link-btn:hover { border-color: var(--green-bright); }
 
+.choice-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.14s, border-color 0.14s, transform 0.1s;
+}
+.choice-pill-btn:hover {
+  border-color: var(--green-bright);
+  background: rgba(84, 150, 72, 0.15);
+  transform: translateY(-1px);
+}
+
 /* Composer */
 .chat-composer {
   display: flex;

@@ -9,6 +9,7 @@
     deferredPrompt: null,
     recognition: null,
     isRecording: false,
+    pendingList: null, // { type: 'food' | 'faculty', isAr: boolean }
     aiModel: localStorage.getItem('msa_ai_model') || 'gemini-2.5-flash',
     aiApiKey: localStorage.getItem('msa_ai_key') || '',
   };
@@ -327,6 +328,170 @@
     }
     out = out.replace(/\s+/g, ' ').trim();
     return { text: out, isFranco: true };
+  }
+
+  const FOOD_COURT_MENUS = [
+    {
+      name_en: 'Abu Auf',
+      name_ar: 'أبو عوف',
+      aliases: ['abu auf', 'abo auf', 'abo 3of', 'abu 3of', 'ابو عوف', 'أبو عوف'],
+      loc_en: 'MSA Food Court',
+      loc_ar: 'فود كورت الجامعة',
+      menu_en: ['Turkish, French & Specialty Coffee (Hot / Iced)', 'Fresh Fruit Juices & Smoothies', 'Healthy Snacks, Protein Bars & Granola', 'Roasted Nuts, Dates & Oriental Sweets'],
+      menu_ar: ['قهوة تركي وفرنساوي وقهوة مختصة (سخن وبارد)', 'عصائر طبيعية وسموزي', 'سناكس صحية وبروتين بار وجرانولا', 'مكسرات محمصة وتمور وحلويات شرقية'],
+    },
+    {
+      name_en: 'Batates & Zalabya',
+      name_ar: 'بطاطس وزلابيا',
+      aliases: ['batates', 'zalabya', 'بطاطس', 'زلابيا'],
+      loc_en: 'MSA Food Court',
+      loc_ar: 'فود كورت الجامعة',
+      menu_en: ['Classic & Spiced French Fries Cones', 'Loaded Cheese, Ranch & Jalapeño Fries', 'Crispy Zalabya (Nutella, Lotus, White Chocolate, Sugar or Honey)', 'Hot Dog & Crispy Chicken Loaded Fries'],
+      menu_ar: ['بطاطس مقلية كلاسيك ومتبلة', 'بطاطس بالجبنة والرانش والهالبينو', 'زلابيا مقرمشة (نوتيلا، لوتس، شوكولاتة بيضاء، سكر أو عسل)', 'بطاطس بالهوت دوج أو قطع الدجاج المقرمش'],
+    },
+    {
+      name_en: "Beano's Café",
+      name_ar: 'بينوز كافيه',
+      aliases: ['beanos', "beano's", 'بينوز'],
+      loc_en: 'Building G (Arts & Design)',
+      loc_ar: 'مبنى G (الفنون والتصميم)',
+      menu_en: ['Espresso, Cappuccino, Latte & Spanish Latte', 'Iced Frappes, Smoothies & Fresh Mojitos', 'Croissants, Sandwiches & Wraps', 'Cheesecake, Brownies & Cookies'],
+      menu_ar: ['إسبريسو، كابتشينو، لاتيه، وسبانيش لاتيه', 'فرابيه بارد، سموزي، وموهيتو', 'كرواسون، ساندوتشات، وراب', 'تشيز كيك، براونيز، وكوكيز'],
+    },
+    {
+      name_en: 'ChickoChick',
+      name_ar: 'تشيكو تشيك',
+      aliases: ['chickochick', 'chiko', 'تشيكو'],
+      loc_en: 'MSA Food Court',
+      loc_ar: 'فود كورت الجامعة',
+      menu_en: ['Crispy Fried Chicken Sandwiches (Classic & Spicy)', 'Chicken Strips & Tenders Combo Meals', 'Fries, Coleslaw & Signature Dipping Sauces', 'Soft Drinks & Meal Combos'],
+      menu_ar: ['ساندوتشات دجاج مقرمش (عادي وسبايسي)', 'وجبات تشيكن ستربس وتندرز', 'بطاطس، كول سلو، وصوصات متنوعة', 'مشروبات غازية ووجبات كومبو'],
+    },
+    {
+      name_en: 'Cilantro',
+      name_ar: 'سيلانترو',
+      aliases: ['cilantro', 'سيلانترو'],
+      loc_en: 'MSA Food Court',
+      loc_ar: 'فود كورت الجامعة',
+      menu_en: ['Specialty Espresso, Americano & Iced Lattes', 'Fresh Paninis & Ciabatta Sandwiches (Turkey, Tuna, Grilled Chicken)', 'Fresh Salads (Caesar, Greek) & Wraps', 'Muffins, Cookies, Brownies & Fruit Smoothies'],
+      menu_ar: ['قهوة مختصة، أمريكانو، وآيس لاتيه', 'ساندوتشات بانيني وشاباتا (تركي، تونة، دجاج مشوي)', 'سلطات طازجة (سيزار، يوناني) وراب', 'مافن، كوكيز، براونيز، وسموزي'],
+    },
+    {
+      name_en: 'Cinnabon',
+      name_ar: 'سينابون',
+      aliases: ['cinnabon', 'سينابون'],
+      loc_en: 'MSA Food Court',
+      loc_ar: 'فود كورت الجامعة',
+      menu_en: ['Classic Cinnabon Roll & Minibon', 'Caramel Pecanbon & Chocobon', 'Cinnabon Bites & Center of the Roll', 'Mochalatta Chill, Iced Coffee & Hot Drinks'],
+      menu_ar: ['سينابون كلاسيك وميني بون', 'كراميل بيكان بون وتشوكو بون', 'سينابون بايتس وسنتر أوف ذا رول', 'موكالاتا تشيل، قهوة باردة، ومشروبات ساخنة'],
+    },
+    {
+      name_en: 'Costa Coffee',
+      name_ar: 'كوستا كوفي',
+      aliases: ['costa', 'كوستا'],
+      loc_en: 'MSA Food Court',
+      loc_ar: 'فود كورت الجامعة',
+      menu_en: ['Signature Flat White, Cappuccino & Cortado', 'Iced Lattes, Cold Brew & Frostino Frappes', 'Toasted Sandwiches & Croissants', 'Cakes, Muffins & Biscuits'],
+      menu_ar: ['فلات وايت، كابتشينو، وكورتادو', 'آيس لاتيه، كولد برو، وفروستينو', 'ساندوتشات محمصة وكرواسون', 'كيك، مافن، وبسكويت'],
+    },
+    {
+      name_en: 'Krispy Kreme',
+      name_ar: 'كريسبي كريم',
+      aliases: ['krispy kreme', 'krispy', 'كريسبي'],
+      loc_en: 'MSA Food Court',
+      loc_ar: 'فود كورت الجامعة',
+      menu_en: ['Original Glazed Doughnuts (Single, Half-Dozen & Dozen Boxes)', 'Assorted Filled Doughnuts (Chocolate, Custard, Lotus, Strawberry)', 'Doughnut Bites & Seasonal Specials', 'Hot Coffee, Iced Lattes & Chillers'],
+      menu_ar: ['دونتس أوريجينال جليزد (قطعة، نصف دستة، ودستة)', 'دونتس محشية متنوعة (شوكولاتة، كاسترد، لوتس، فراولة)', 'دونتس بايتس وإصدارات موسمية', 'قهوة ساخنة، آيس لاتيه، وتشيلرز'],
+    },
+    {
+      name_en: "Papa John's",
+      name_ar: 'بابا جونز',
+      aliases: ['papa johns', "papa john's", 'papa', 'بابا جونز'],
+      loc_en: 'MSA Food Court',
+      loc_ar: 'فود كورت الجامعة',
+      menu_en: ["Margherita, Pepperoni & Super Papa's Pizzas (Slices / Whole)", 'Chicken BBQ, Chicken Ranch & Six Cheese Pizzas', 'Garlic Knots, Cheese Sticks & Chicken Poppers', 'Signature Garlic Dipping Sauce & Soft Drinks'],
+      menu_ar: ['بيتزا مارجريتا، بيبروني، وسوبر بابا (سلايس أو كاملة)', 'بيتزا تشيكن باربكيو، تشيكن رانش، و6 أنواع جبن', 'جارليك نوتس، تشيز ستيكس، وتشيكن بوبرز', 'صوص الثوم الشهير ومشروبات غازية'],
+    },
+    {
+      name_en: 'Qadra (قدرة)',
+      name_ar: 'قدرة',
+      aliases: ['qadra', 'kadra', '2adra', 'قدرة', 'قدره'],
+      loc_en: 'MSA Food Court (near Xerox Print Zone)',
+      loc_ar: 'فود كورت الجامعة (بجوار زيروكس)',
+      menu_en: ['Egyptian Breakfast: Foul, Taameya (Falafel), Eggs & Shakshuka', 'Grilled Sandwiches: Shawarma, Shish Tawook, Kofta & Hawawshi', 'Oriental Meals, Rice Plates & Pasta', 'Fresh Salads, Pickles & Soft Drinks'],
+      menu_ar: ['فطار مصري: فول، طعمية، بيض، وشكشوكة', 'ساندوتشات مشوية: شاورما، شيش طاووق، كفتة، وحواوشي', 'وجبات شرقية، أطباق أرز، ومكرونة', 'سلطات طازجة ومشروبات'],
+    },
+    {
+      name_en: 'TBS (The Bakery Shop)',
+      name_ar: 'تي بي إس (TBS)',
+      aliases: ['tbs', 'bakery shop', 'تي بي اس', 'تي بي إس'],
+      loc_en: 'MSA Food Court',
+      loc_ar: 'فود كورت الجامعة',
+      menu_en: ['Fresh Butter, Chocolate, Cheese & Zaatar Croissants', 'Pretzel & Brioche Sandwiches (Turkey, Roast Beef, Cheese)', 'Cinnamon Swirls, Danishes, Brownies & Cookies', 'Freshly Brewed Coffee, Lattes & Smoothies'],
+      menu_ar: ['كرواسون طازج (زبدة، شوكولاتة، جبنة، وزعتر)', 'ساندوتشات بريتزل وبريوش (تركي، روست بيف، جبنة)', 'دانش، سينامون رول، براونيز، وكوكيز', 'قهوة طازجة، لاتيه، وسموزي'],
+    },
+  ];
+
+  function formatRestaurantMenu(item, isAr) {
+    const title = isAr ? item.name_ar : item.name_en;
+    const loc = isAr ? item.loc_ar : item.loc_en;
+    const items = (isAr ? item.menu_ar : item.menu_en).map((m) => `• ${m}`).join('\n');
+    const answer = isAr
+      ? `🍽️ قائمة ${title} (${loc}):\n${items}`
+      : `🍽️ ${title} Menu Highlights (${loc}):\n${items}`;
+    return {
+      answer,
+      source: 'MSA_Food_Court_and_Dining.md',
+      links: [
+        { label: isAr ? `🔎 منيو ${item.name_ar} أونلاين` : `🔎 Live ${item.name_en} Menu`, url: `https://www.google.com/search?q=${encodeURIComponent(item.name_en + ' Egypt menu')}` },
+      ],
+    };
+  }
+
+  function formatFoodCourtList(isAr) {
+    state.pendingList = { type: 'food', isAr };
+    const lines = FOOD_COURT_MENUS.map((r, i) => `${i + 1}. ${isAr ? r.name_ar : r.name_en}`).join('\n');
+    const answer = isAr
+      ? `🍽️ مطاعم وكافيهات جامعة MSA (اختر رقماً أو اضغط على المطعم لعرض قائمته):\n${lines}`
+      : `🍽️ MSA Campus Restaurants & Cafes (tap any option or type its number 1–${FOOD_COURT_MENUS.length} to view its menu):\n${lines}`;
+    const choices = FOOD_COURT_MENUS.map((r, i) => ({
+      label: `${i + 1}. ${isAr ? r.name_ar : r.name_en}`,
+      query: `${i + 1}`,
+    }));
+    return { answer, source: 'MSA_Food_Court_and_Dining.md', choices };
+  }
+
+  function formatBulletListAnswer(entryId, isAr, rawText) {
+    if (entryId === 'food_court') return formatFoodCourtList(isAr);
+    if (entryId === 'admission_docs') {
+      return {
+        answer: isAr
+          ? '📋 الأوراق المطلوبة للتقديم في جامعة MSA:\n• 5 صور شخصية حديثة\n• أصل شهادة الميلاد المميكنة (نسختان)\n• صورة بطاقة الطالب وولي الأمر (وجواز السفر إن وجد)\n• للذكور المصريين: نموذج 2 جند + نموذج 6 أو 7 جند\n• أصل شهادة الثانوية العامة أو ما يعادلها\n• اختبار تحديد مستوى الإنجليزية (ELPT)\n\nقدّم أونلاين أولاً، ثم سلّم الأوراق الأصلية في مكتب القبول (جهة الآداب والعلوم الإنسانية).'
+          : '📋 Required Admission Documents at MSA:\n• 5 recent passport photos\n• 2 original computerised birth certificates\n• Copies of student & parent national ID (plus passport copy if available)\n• Egyptian male students: Military Form 2 Gond + Form 6 or 7 Gond\n• Original high school certificate\n• English Language Placement Test (ELPT)\n\nApply online first, then hand in the originals at the Admission Office (Arts & Humanities side).',
+      };
+    }
+    if (entryId === 'scholarships') {
+      return {
+        answer: isAr
+          ? '🎁 المنح والخصومات المتاحة في جامعة MSA:\n• حتى 100% — لأوائل الثانوية العامة على مستوى الجمهورية\n• 10% – 20% — خصم التفوق الأكاديمي\n• ~5% — للتقديم المبكر أو السداد السنوي الكامل\n• 15% — لأبناء خريجي نفس الكلية\n• 20% — لأعضاء الأندية الرياضية المتعاقدة\n• 10% – 75% — منح رياضية لأبطال المنتخبات الوطنية'
+          : '🎁 Scholarships & Tuition Discounts at MSA:\n• Up to 100% — National top Thanaweya Amma students\n• 10% – 20% — Academic excellence\n• ~5% — Early application or full-year upfront payment\n• 15% — Parent graduated from the same faculty\n• 20% — Partner sports club members\n• 10% – 75% — Sports scholarships for national team athletes',
+      };
+    }
+    if (entryId === 'greenwich') {
+      return {
+        answer: isAr
+          ? '🎓 الكليات الشريكة مع جامعة جرينتش (6 كليات):\n1. الهندسة\n2. الصيدلة\n3. علوم الحاسب\n4. التكنولوجيا الحيوية\n5. العلوم الإدارية\n6. التغذية وتكنولوجيا الغذاء'
+          : '🎓 Faculties partnered with the University of Greenwich (6 faculties):\n1. Biotechnology\n2. Computer Science\n3. Engineering\n4. Management Sciences\n5. Nutrition & Food Technology\n6. Pharmacy',
+      };
+    }
+    if (entryId === 'bedfordshire') {
+      return {
+        answer: isAr
+          ? '🎓 الكليات الشريكة مع جامعة بيدفوردشير (4 كليات):\n1. الإعلام\n2. العلاج الطبيعي\n3. الفنون والتصميم\n4. اللغات\n\n(أما كلية طب الأسنان فتعمل بالاعتماد المصري).'
+          : '🎓 Faculties partnered with the University of Bedfordshire (4 faculties):\n1. Arts & Design\n2. Languages\n3. Mass Communication\n4. Physical Therapy\n\n(Dentistry runs under Egyptian Supreme Council accreditation.)',
+      };
+    }
+    return { answer: rawText };
   }
 
   function normAr(text) {
@@ -736,6 +901,42 @@
     const isAr = fr.isFranco ? false : isArabicText(qOrig);
     const qNorm = normAr(q);
 
+    // 0a. Numeric pick from the active numbered list (e.g. "1".."11" after food court or faculties list)
+    const numMatch = qOrig.match(/^\s*([0-9٠-٩]{1,2})\s*$/);
+    if (numMatch && state.pendingList) {
+      const idx = parseInt(normAr(numMatch[1]), 10) - 1;
+      const listAr = state.pendingList.isAr;
+      if (state.pendingList.type === 'food' && idx >= 0 && idx < FOOD_COURT_MENUS.length) {
+        return formatRestaurantMenu(FOOD_COURT_MENUS[idx], listAr);
+      }
+      if (state.pendingList.type === 'faculty') {
+        const facEntries = Object.entries(state.data.faculties).sort((a, b) => a[1].label_en.localeCompare(b[1].label_en));
+        if (idx >= 0 && idx < facEntries.length) {
+          const [fKey, f] = facEntries[idx];
+          const majors = (f.majors || []).map((m, mi) => `${mi + 1}. ${listAr ? m.name_ar : m.name_en}`).join('\n');
+          const tuition = state.data.tuition[fKey];
+          const feeLine = tuition
+            ? listAr
+              ? `\n\n💳 المصروفات السنوية (المصريون): من ${tuition.egyptian_egp.A.total} (فئة A) حتى ${tuition.egyptian_egp.D.total} (فئة D).`
+              : `\n\n💳 Annual Tuition (Egyptian EGP): ${tuition.egyptian_egp.A.total} (Cat A) up to ${tuition.egyptian_egp.D.total} (Cat D).`
+            : '';
+          return {
+            answer: listAr
+              ? `🎓 كلية ${f.label_ar} (${f.duration_ar})\n${f.partner_ar}\n\nالتخصصات:\n${majors}${feeLine}`
+              : `🎓 Faculty of ${f.label_en} (${f.duration_en})\n${f.partner_en}\n\nMajors:\n${majors}${feeLine}`,
+            source: 'MSA_Overview_and_Faculties_EN.md',
+          };
+        }
+      }
+    }
+
+    // 0b. Direct restaurant menu lookup by name (e.g., "papa johns menu", "qadra", "cinnabon", "tbs")
+    for (const rest of FOOD_COURT_MENUS) {
+      if (rest.aliases.some((al) => normAr(qOrig).includes(normAr(al)))) {
+        return formatRestaurantMenu(rest, isAr);
+      }
+    }
+
     if (OTHER_UNI_RE.test(qNorm)) {
       return {
         answer: isAr
@@ -780,27 +981,39 @@
     }
 
     if (bestFast) {
+      if (bestFast.id === 'food_court') {
+        return formatFoodCourtList(isAr);
+      }
       let text = '';
       if (bestFast.builder === 'bus') {
         const hit = state.data.bus_routes.find((b) => new RegExp(b.pattern, 'i').test(qNorm));
-        text = hit
-          ? isAr
-            ? `اشتراك أتوبيس ${hit.ar}: ${hit.price} جنيه لكل ترم. ${state.data.bus_how_ar}`
-            : `The university bus from ${hit.en} costs ${hit.price} EGP per semester. ${state.data.bus_how_en}`
-          : isAr
-            ? `أسعار أتوبيسات الجامعة لكل ترم من 12,000 جنيه (6 أكتوبر وزايد) حتى 25,000 جنيه (مدينتي). ${state.data.bus_how_ar}`
-            : `University bus prices per semester range from 12,000 EGP (6th of October & Zayed) up to 25,000 EGP (Madinaty). ${state.data.bus_how_en}`;
+        if (hit) {
+          text = isAr
+            ? `🚌 اشتراك أتوبيس ${hit.ar}: ${hit.price} جنيه لكل ترم.\n• ${state.data.bus_how_ar}`
+            : `🚌 University bus from ${hit.en}: ${hit.price} EGP per semester.\n• ${state.data.bus_how_en}`;
+        } else {
+          const busLines = [...state.data.bus_routes]
+            .reverse()
+            .map((b) => `• ${isAr ? b.ar : b.en}: ${b.price} ${isAr ? 'جنيه / ترم' : 'EGP / sem'}`)
+            .join('\n');
+          text = isAr
+            ? `🚌 أسعار أتوبيسات جامعة MSA لكل ترم (تصاعدياً):\n${busLines}\n\n${state.data.bus_how_ar}`
+            : `🚌 MSA University Bus Fees per Semester (Ascending):\n${busLines}\n\n${state.data.bus_how_en}`;
+        }
       } else if (bestFast.builder === 'min_scores') {
         const hit = state.data.min_scores.find((s) => new RegExp(s.pattern, 'i').test(qNorm));
-        text = hit
-          ? isAr
-            ? `الحد الأدنى للقبول في ${hit.ar}: ${hit.eg}% للثانوية المصرية والأزهرية، و${hit.foreign}% للشهادات العربية والأجنبية.`
-            : `Minimum admission score for ${hit.en}: ${hit.eg}% for Egyptian Thanaweya Amma/Azhar, and ${hit.foreign}% for Arab/foreign certificates.`
-          : isAr
-            ? 'الحد الأدنى للقبول (ثانوية مصرية): طب الأسنان 77%، العلاج الطبيعي 75%، الصيدلة 71%، الهندسة 68%، علوم الحاسب 60%، وباقي الكليات 55%.'
-            : 'Minimum scores (Egyptian Thanaweya Amma): Dentistry 77%, Physical Therapy 75%, Pharmacy 71%, Engineering 68%, Computer Science 60%, others 55%.';
+        if (hit) {
+          text = isAr
+            ? `الحد الأدنى للقبول في ${hit.ar}:\n• الثانوية العامة المصرية والأزهرية: ${hit.eg}%\n• الشهادات العربية والأجنبية: ${hit.foreign}%`
+            : `Minimum admission score for ${hit.en}:\n• Egyptian Thanaweya Amma & Azhar: ${hit.eg}%\n• Arab & Foreign certificates: ${hit.foreign}%`;
+        } else {
+          text = isAr
+            ? '📊 الحد الأدنى للقبول (ثانوية مصرية / أجنبية):\n• طب الأسنان: 77% / 82%\n• العلاج الطبيعي: 75% / 78%\n• الصيدلة: 71% / 73%\n• الهندسة: 68% / 70%\n• علوم الحاسب: 60% / 65%\n• باقي الكليات: 55% / 58%'
+            : '📊 Minimum Admission Scores (Egyptian / Foreign):\n• Dentistry: 77% / 82%\n• Physical Therapy: 75% / 78%\n• Pharmacy: 71% / 73%\n• Engineering: 68% / 70%\n• Computer Science: 60% / 65%\n• All other faculties: 55% / 58%';
+        }
       } else {
-        text = isAr ? bestFast.ar : bestFast.en;
+        const formatted = formatBulletListAnswer(bestFast.id, isAr, isAr ? bestFast.ar : bestFast.en);
+        text = formatted.answer;
       }
       return {
         answer: text,
@@ -813,24 +1026,28 @@
       const fKey = matchFacultyKey(qNorm);
       if (fKey && state.data.faculties[fKey]) {
         const f = state.data.faculties[fKey];
-        const majors = (f.majors || []).map((m) => `• ${isAr ? m.name_ar : m.name_en}`).join('\n');
+        const majors = (f.majors || []).map((m, mi) => `${mi + 1}. ${isAr ? m.name_ar : m.name_en}`).join('\n');
         return {
           answer: isAr
-            ? `كلية ${f.label_ar} (${f.duration_ar})\n${f.partner_ar}\nالتخصصات:\n${majors}`
-            : `Faculty of ${f.label_en} (${f.duration_en})\n${f.partner_en}\nMajors:\n${majors}`,
+            ? `🎓 كلية ${f.label_ar} (${f.duration_ar})\n${f.partner_ar}\n\nالتخصصات:\n${majors}`
+            : `🎓 Faculty of ${f.label_en} (${f.duration_en})\n${f.partner_en}\n\nMajors:\n${majors}`,
           source: 'MSA Official Guide',
           links: buildMsaLiveLinks(f.label_en),
         };
       }
-      const list = Object.values(state.data.faculties)
-        .map((f, i) => `${i + 1}. ${isAr ? f.label_ar : f.label_en}`)
-        .join('\n');
+      state.pendingList = { type: 'faculty', isAr };
+      const sortedFacs = Object.values(state.data.faculties).sort((a, b) => a.label_en.localeCompare(b.label_en));
+      const list = sortedFacs.map((f, i) => `${i + 1}. ${isAr ? f.label_ar : f.label_en}`).join('\n');
+      const choices = sortedFacs.map((f, i) => ({
+        label: `${i + 1}. ${isAr ? f.label_ar : f.label_en}`,
+        query: `${i + 1}`,
+      }));
       return {
         answer: isAr
-          ? `تضم جامعة MSA إحدى عشرة كلية رسمية:\n${list}`
-          : `MSA University has 11 official faculties:\n${list}`,
+          ? `🎓 تضم جامعة MSA إحدى عشرة كلية رسمية (اضغط على أي كلية أو اكتب رقمها 1–11 لعرض التخصصات والمصاريف):\n${list}`
+          : `🎓 MSA University has 11 official faculties (tap any faculty or type 1–11 for majors & fees):\n${list}`,
         source: 'MSA Official Guide',
-        links: [{ label: '🌐 msa.edu.eg Faculties', url: 'https://msa.edu.eg' }],
+        choices,
       };
     }
 
@@ -878,6 +1095,20 @@
     const div = document.createElement('div');
     div.className = `msg ${role}${meta.thinking ? ' thinking' : ''}`;
     div.textContent = text;
+
+    if (meta.choices && meta.choices.length) {
+      const choicesWrap = document.createElement('div');
+      choicesWrap.className = 'msg-actions';
+      meta.choices.forEach((ch) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-pill-btn';
+        btn.textContent = ch.label;
+        btn.addEventListener('click', () => handleUserQuestion(ch.query));
+        choicesWrap.appendChild(btn);
+      });
+      div.appendChild(choicesWrap);
+    }
 
     if (meta.links && meta.links.length) {
       const actions = document.createElement('div');
@@ -938,7 +1169,7 @@
     // 3. Built-in verified MSA answer + live msa.edu.eg links
     const builtIn = answerFromBuiltIn(trimmed);
     if (builtIn) {
-      appendMessage('bot', builtIn.answer, { source: builtIn.source, links: builtIn.links });
+      appendMessage('bot', builtIn.answer, { source: builtIn.source, links: builtIn.links, choices: builtIn.choices });
       return;
     }
 
