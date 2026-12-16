@@ -10,7 +10,7 @@
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   function trackEvent(name, props) {
     try {
-      if (typeof window.va === 'function') window.va('event', Object.assign({ name }, props || {}));
+      if (typeof window.va === 'function') window.va('event', { name, data: props || {} });
     } catch {}
   }
 
