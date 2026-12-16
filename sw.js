@@ -1,4 +1,4 @@
-const CACHE_NAME = 'msa-chat-bot-online-v13';
+const CACHE_NAME = 'msa-chat-bot-online-v14';
 const ASSETS = [
   './',
   './index.html',

@@ -27,7 +27,7 @@
       tabFacultiesShort: 'Faculties',
       tabMapShort: 'Map',
       sendBtn: 'Ask',
-      inputPlaceholder: 'Ask anything about MSA University...',
+      inputPlaceholder: 'Ask in English, Arabic, or Franco (e.g. fen C111, masaref handasa)...',
       tuitionTitle: 'Official 2026/27 Tuition Fees',
       tuitionSub: 'Categories A–D · Egyptian (EGP) & International (USD) + UK Validation',
       facTitle: '11 Faculties & 27 Majors',
@@ -84,7 +84,7 @@
       sportsTitle: 'Sports & Padel Courts',
       sportsSub: 'Football Field · Basketball · Volleyball · Padel Courts',
       welcome:
-        'Welcome to MSA University! 👋 I am the MSA Chat Bot, your online bilingual campus guide.\n\nAsk me in English or Arabic about anything related to MSA University — tuition fees, 11 faculties, scholarships, admission papers, academic calendar, news, bus routes, or campus rooms (like C111 or D116).',
+        'Welcome to MSA University! 👋 I am the MSA Chat Bot, your online bilingual campus guide.\n\nAsk me in English, Arabic, or Franco-Arabic (e.g. "fen C111?" or "masaref handasa kam?") about tuition fees, 11 faculties, scholarships, admission papers, bus routes, or campus rooms.',
       openGoogle: 'Google Maps',
       openApple: 'Apple Maps',
       searchMsaWeb: 'Search msa.edu.eg',
@@ -241,6 +241,93 @@
 
   const $ = (id) => document.getElementById(id);
 
+  const FRANCO_MAP = [
+    // Multi-word Franco phrases first
+    [/\b(el\s*)?7ad\s+el\s+adna\b/gi, 'minimum admission score'],
+    [/\b(a2al|akal|a3al)\s+(magmo3|magmoo3|nesba)\b/gi, 'minimum admission score'],
+    [/\b3elag\s+tabe3[yi]\b|\belag\s+tabee?3[yi]\b/gi, 'physical therapy'],
+    [/\b(tab|teb|tebb?)\s+(el\s*)?asnan\b/gi, 'dentistry'],
+    [/\b(3olom|oloom)\s+(el\s*)?7aseb\b|\b7asebat\b|\b7asbat\b/gi, 'computer science'],
+    [/\b(maktab|makteb)\s+(el\s*)?(2obol|qobol|kobol|ta2deem|ta2dim)\b/gi, 'admission office where'],
+    [/\b(sho2on|sh2on|sho3on|shoon)\s+(el\s*)?(tolab|to2lab|talaba)\b/gi, 'student affairs ssb'],
+    [/\b(awra2|awrak|wara2|warak|wra2)\s+(el\s*)?(ta2deem|ta2dim|2obol|qobol)\b/gi, 'documents required to apply admission'],
+    [/\b(ezay|ezzay|izay|zay)\s+(a2adem|a2dem|aqadem|akadem|a5osh)\b/gi, 'how do i apply admission documents'],
+    [/\b(ezay|ezzay|izay)\s+(adfa3|adfa|asaded)\b/gi, 'how do i pay tuition fees'],
+    [/\b(ezay|ezzay|izay)\s+(atwasel|akalem)\b/gi, 'hotline contact phone'],
+    [/\b(sakan|skan)\s+(tolab[iy]?|gam3[iy]?)\b/gi, 'student housing dorms'],
+    [/\b(shahada|shehada)\s+(el\s*)?(beritan[ie]ya|britanya|mozdawaga)\b/gi, 'british dual degree accredited'],
+    [/\b(ta7weel|ta7wil|a7awel|7awel)\b/gi, 'transfer'],
+    [/\b(nesbet|nesbt)\s+(el\s*)?(gheyab|8eyab|ghyab|7odor|7odoor)\b/gi, 'attendance absence rule'],
+    [/\b(et2a5art|ta25eer|ta25ir|meta5ar|met2a5ar)\b/gi, 'late arrive'],
+    [/\b(b\s*kam|bkam|kam|be\s*kam)\b/gi, 'how much price cost'],
+    [/\b(masaref|masarif|masareef|masroofat|masrofat|flos|folos|felos)\b/gi, 'tuition fees'],
+    [/\b(handasa|handsa|mohandes)\b/gi, 'engineering'],
+    [/\b(asnan|esnan)\b/gi, 'dentistry'],
+    [/\b(saydala|saydla|sydala)\b/gi, 'pharmacy'],
+    [/\b(e3lam|i3lam|a3lam)\b/gi, 'mass communication'],
+    [/\b(loghat|lo8at|alsson|alson)\b/gi, 'languages'],
+    [/\b(edara|idara|tegara)\b/gi, 'management'],
+    [/\b(fonon|fonoon|tasmeem|tasmim)\b/gi, 'arts and design'],
+    [/\b(3emara|emara|me3mar[iy]?)\b/gi, 'architecture'],
+    [/\b(taghzeya|ta8zeya|tagzeya)\b/gi, 'nutrition'],
+    [/\b(biotech|bayotech|teknologya\s+7ayaweya)\b/gi, 'biotechnology'],
+    [/\b(koliyat|kolyat)\b/gi, 'faculties'],
+    [/\b(kolyet|koleyet|kolya|koleya)\b/gi, 'faculty'],
+    [/\b(gam3a|game3a|gama3a)\b/gi, 'msa university'],
+    [/\b(fen|fein|fain|wain|wen)\b/gi, 'where location'],
+    [/\b(qa3a|ka3a|2a3a|qaa|ghorfa|8orfa|oda)\b/gi, 'room'],
+    [/\b(mabna|mabny)\b/gi, 'building'],
+    [/\b(bawaba|bawabah|bawab[ea]t)\b/gi, 'gate'],
+    [/\b(otobis|otobees|otobes|bas|ba9|mowasalat|mwasalat)\b/gi, 'bus'],
+    [/\b(eshtrak|eshterak|eshtrk|a7gez)\b/gi, 'subscribe price'],
+    [/\b(men7a|mena7|mana7|5asm|khasm|5osomat|khosomat)\b/gi, 'scholarships discounts'],
+    [/\b(tanseek|tansik|tanse2|magmo3|magmoo3)\b/gi, 'minimum admission score'],
+    [/\b(mata3em|mat3am|kafehat|kafeeh|akel|akl|ghada|8ada)\b/gi, 'food court restaurants'],
+    [/\b(gheyab|8eyab|ghyab|7odor|7odoor)\b/gi, 'attendance'],
+    [/\b(emte7an|emte7anat|emta7an|midterm|final)\b/gi, 'exam'],
+    [/\b(mo3adal|mo3adel|ta2deer|enzar)\b/gi, 'gpa probation'],
+    [/\b(awra2|awrak|wara2|warak|mostanadat)\b/gi, 'documents papers'],
+    [/\b(ta2deem|ta2dim|2obol|qobol|a2adem|a2dem)\b/gi, 'apply admission'],
+    [/\b(rkm|ra2am|rakam|telephon|tilifon|tawasol)\b/gi, 'hotline phone contact'],
+    [/\b(maktaba|maktba)\b/gi, 'library'],
+    [/\b(warsha|werash|warsh)\b/gi, 'workshop'],
+    [/\b(masra7\s+romany?|romany?)\b/gi, 'roman theatre'],
+    [/\b(masged|masgid|game3)\b/gi, 'mosque'],
+    [/\b(kora|korat\s+qadam|mala3eb|mal3ab)\b/gi, 'football sports courts'],
+    [/\b(ne2aba|neqaba|nekaba)\b/gi, 'syndicate'],
+    [/\b(tagamo3|el\s*tagamo3|5th\s+settlement)\b/gi, 'new cairo'],
+    [/\b(ma3adi|el\s*ma3adi)\b/gi, 'maadi'],
+    [/\b(madinet\s+nasr)\b/gi, 'nasr city'],
+    [/\b(masr\s+el\s+gedida)\b/gi, 'heliopolis'],
+    [/\b(el\s*sheikh\s+zayed|zayed)\b/gi, 'zayed'],
+    [/\b(6\s*october|setta\s*october)\b/gi, 'october'],
+    [/\b(7adayek|7ada2ek)\b/gi, 'hadayek'],
+    [/\b(haram|el\s*haram|faysal)\b/gi, 'haram'],
+    [/\b(el\s*re7ab|re7ab)\b/gi, 'rehab'],
+    [/\b(el\s*shobra|shobra)\b/gi, 'shubra'],
+    [/\b(sa3at\s+mo3tamada|sa3at)\b/gi, 'credit hours'],
+    [/\b(sefy|seify|saify)\b/gi, 'summer'],
+    [/\b(an4eta|ansheta|nawady)\b/gi, 'student activities clubs'],
+    [/\b(eh|eih|eyh|aeh|3ayez|3awez|momken|law\s+sama7t|fy|fee|fi|fel|fl|el|al|3ala|3an|men|mn|lel|ll)\b/gi, ' '],
+  ];
+
+  const FRANCO_DETECT_RE =
+    /\b(fen|fein|fain|masaref|masarif|masareef|bkam|handasa|handsa|asnan|saydala|3elag|7asebat|e3lam|loghat|lo8at|edara|fonon|3emara|koliyat|kolyat|kolyet|gam3a|qa3a|ka3a|2a3a|mabna|bawaba|otobis|otobees|eshtrak|men7a|mena7|5asm|5osomat|tanseek|tansik|magmo3|mata3em|kafehat|gheyab|8eyab|emte7an|mo3adal|awra2|awrak|wara2|ta2deem|ta2dim|a2adem|ezay|ezzay|rkm|ra2am|sho2on|sh2on|sakan|ta7weel|shahada|warsha|werash|maktaba|masged|tagamo3|ma3adi|re7ab|7adayek|ne2aba|sa3at|ansheta|3ayez|3awez|et2a5art)\b/i;
+
+  function translateFrancoToEnglish(text) {
+    if (!text || isArabicText(text)) return { text, isFranco: false };
+    const isFranco = FRANCO_DETECT_RE.test(text);
+    if (!isFranco) return { text, isFranco: false };
+    let out = text;
+    // Normalize Franco spoken rooms like "c 111", "see 111", "d 116"
+    out = out.replace(/\b(see|si)\s*([0-9]{3})\b/gi, 'C$2');
+    for (const [rx, rep] of FRANCO_MAP) {
+      out = out.replace(rx, ` ${rep} `);
+    }
+    out = out.replace(/\s+/g, ' ').trim();
+    return { text: out, isFranco: true };
+  }
+
   function normAr(text) {
     return (text || '')
       .toLowerCase()
@@ -388,8 +475,10 @@
   };
 
   function locateRoom(rawQuery, preferAr) {
-    const q = normalizeSpokenRooms(rawQuery);
-    const isAr = preferAr ?? isArabicText(rawQuery);
+    const fr = translateFrancoToEnglish(rawQuery);
+    const effectiveRaw = fr.isFranco ? fr.text : rawQuery;
+    const q = normalizeSpokenRooms(effectiveRaw);
+    const isAr = fr.isFranco ? false : (preferAr ?? isArabicText(rawQuery));
     const data = state.data;
 
     // Gates 1-4
@@ -639,9 +728,11 @@
   }
 
   function answerFromBuiltIn(raw) {
-    const q = (raw || '').trim();
-    if (!q) return null;
-    const isAr = isArabicText(q);
+    const qOrig = (raw || '').trim();
+    if (!qOrig) return null;
+    const fr = translateFrancoToEnglish(qOrig);
+    const q = fr.isFranco ? fr.text : qOrig;
+    const isAr = fr.isFranco ? false : isArabicText(qOrig);
     const qNorm = normAr(q);
 
     if (OTHER_UNI_RE.test(qNorm)) {
@@ -675,7 +766,7 @@
       }
     }
 
-    const asksTuition = /\b(tuition|fees?|cost|price|how much)\b|مصاريف|مصروفات|رسوم|بكام|كام/.test(qNorm) && !/\bbus\b|اتوبيس|باص|مواصلات|pay|ادفع|سداد|زياده/.test(qNorm);
+    const asksTuition = /\b(tuition|fees?|cost|price|how much)\b|مصاريف|مصروفات|رسوم|بكام|كام/.test(qNorm) && !/\bbus\b|minimum|score|tanseeq|اتوبيس|باص|مواصلات|pay|ادفع|سداد|زياده|تنسيق|الحد الادني/.test(qNorm);
     if (asksTuition) {
       const fKey = matchFacultyKey(qNorm);
       if (fKey && state.data.tuition[fKey]) {
@@ -817,7 +908,8 @@
   async function handleUserQuestion(q) {
     const trimmed = q.trim();
     if (!trimmed) return;
-    const isAr = isArabicText(trimmed);
+    const fr = translateFrancoToEnglish(trimmed);
+    const isAr = fr.isFranco ? false : isArabicText(trimmed);
     appendMessage('user', trimmed);
 
     // 1. Direct campus room lookup is always instant (with GPS links)
@@ -834,7 +926,7 @@
         isAr ? `جارٍ البحث المباشر على الإنترنت عن جامعة MSA عبر ${state.aiModel}...` : `Searching live internet for MSA University via ${state.aiModel}...`,
         { thinking: true }
       );
-      const liveRes = await queryLiveInternetAi(trimmed, isAr);
+      const liveRes = await queryLiveInternetAi(fr.isFranco ? fr.text : trimmed, isAr);
       thinkingEl.remove();
       if (liveRes) {
         appendMessage('bot', liveRes.answer, { source: liveRes.source, links: liveRes.links });
