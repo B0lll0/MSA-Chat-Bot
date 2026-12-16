@@ -1195,6 +1195,121 @@
     return div;
   }
 
+  function starterChoices(isAr) {
+    return isAr
+      ? [
+          { label: '💳 المصاريف الدراسية', query: 'مصاريف الهندسة كام؟' },
+          { label: '🎓 الكليات الـ 11', query: 'ايه هي الكليات ال 11؟' },
+          { label: '🍽️ الفود كورت', query: 'ايه المطاعم الموجودة في الفود كورت؟' },
+          { label: '🚌 الباصات', query: 'مصاريف وخطوط الباصات' },
+          { label: '🗺️ مكان قاعة C111', query: 'فين قاعة C111؟' },
+        ]
+      : [
+          { label: '💳 Tuition Fees', query: 'Engineering tuition fees' },
+          { label: '🎓 11 Faculties', query: 'What are the 11 faculties?' },
+          { label: '🍽️ Food Court', query: 'What restaurants are in the food court?' },
+          { label: '🚌 Bus Routes', query: 'Bus fees and routes' },
+          { label: '🗺️ Find a Room', query: 'Where is room C111?' },
+        ];
+  }
+
+  function handleSmallTalk(raw, isAr) {
+    const clean = normAr(raw)
+      .replace(/[!?.,،؛؟~'"()\-_]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!clean) return null;
+
+    if (/^(good morning|morning|sabah el ?kheir|sabah el ?nour|صباح الخير|صباح النور|صباح الفل)$/.test(clean)) {
+      return {
+        answer: isAr
+          ? 'صباح النور والفل! ☀️ أهلاً بك في جامعة MSA.\n\nأقدر أساعدك في إيه النهاردة؟ اسألني عن المصاريف، الكليات، الفود كورت، الباصات، أو مكان أي قاعة — أو اختار موضوع جاهز تحت:'
+          : 'Good morning! ☀️ Welcome to MSA University!\n\nHow can I help you kick off your day? Ask me anything about tuition fees, faculties, food court, bus routes, or campus rooms — or tap a topic below:',
+        source: 'MSA Chat Bot',
+        choices: starterChoices(isAr),
+      };
+    }
+
+    if (/^(good afternoon|good evening|evening|masa2? el ?kheir|masa2? el ?nour|مساء الخير|مساء النور|مساء الفل)$/.test(clean)) {
+      return {
+        answer: isAr
+          ? 'مساء النور! 🌙 أهلاً بك في جامعة MSA.\n\nتحت أمرك — تحب تسألني عن إيه النهاردة؟ المصاريف، الكليات، أوراق التقديم، أو مكان أي مبنى وقاعة؟'
+          : 'Good evening! 🌙 Welcome to MSA University!\n\nGlad you stopped by — what can I help you with? Ask about tuition, faculties, admission papers, food, or any room on campus:',
+        source: 'MSA Chat Bot',
+        choices: starterChoices(isAr),
+      };
+    }
+
+    if (/^(hi+|hey+|hello+|helo+|hii+|yo+|sup|greetings|hi there|hey there|hello there|ahlan|ahln|marhaba|marhaban|salam|salamo ?3?ale?i?k?o?m|alsalam ?3?ale?i?k?o?m|assalamu ?alaikum|اهلا|اهلا بيك|اهلا بك|مرحبا|مرحباً|السلام عليكم|وعليكم السلام|هاي|هالو|هلو|الو|يا هلا|ازيكم)$/.test(clean)) {
+      return {
+        answer: isAr
+          ? 'أهلاً بك في جامعة MSA! 👋 منوّرنا والله.\n\nأنا هنا عشان أساعدك في أي حاجة تخص الجامعة: المصاريف، الكليات الـ 11، أوراق التقديم، الفود كورت، الباصات، أو مكان أي قاعة ومبنى. تحب نبدأ بإيه؟'
+          : 'Hey there! 👋 Welcome to MSA University — really glad you\'re here!\n\nHow can I help you today? You can ask me in English, Arabic, or Franco-Arabic about tuition fees, the 11 faculties, admission papers, the food court, bus routes, or any room on campus. Pick a quick topic below or just ask:',
+        source: 'MSA Chat Bot',
+        choices: starterChoices(isAr),
+      };
+    }
+
+    if (/^(how are you|how r u|how are u|hows it going|how is it going|whats up|what is up|how do you do|ezayak|ezayek|ezayko|ezzayak|3amel eh|3amla eh|عامل ايه|عاملة ايه|ازيك|ازيك عامل ايه|اخبارك|اخبارك ايه|ايه الاخبار|كله تمام)$/.test(clean)) {
+      return {
+        answer: isAr
+          ? 'الحمد لله تمام وزي الفل، شكراً لسؤالك! 😊\n\nجاهز أساعدك في أي حاجة داخل جامعة MSA — بتدور على مصاريف، كلية معينة، مطاعم الفود كورت، ولا مكان قاعة؟'
+          : 'I\'m doing great, thanks for asking! 😊\n\nReady to help you navigate MSA University. What are you looking for today — fees, a faculty, food court menus, buses, or a room?',
+        source: 'MSA Chat Bot',
+        choices: starterChoices(isAr),
+      };
+    }
+
+    if (/^(who are you|what are you|what is your name|whats your name|who made you|who built you|who created you|min enta|enta meen|enta min|esmak eh|انت مين|انت ايه|اسمك ايه|مين عملك|مين صممك|عرفني بنفسك)$/.test(clean)) {
+      return {
+        answer: isAr
+          ? 'أنا MSA Chat Bot — دليلك الذكي الأونلاين لجامعة MSA! 🎓\n\nصمّمني طلاب قسم هندسة الميكاترونكس في جامعة MSA عشان أساعد الطلاب الجدد وأولياء الأمور والطلاب الحاليين يلاقوا إجابات سريعة ودقيقة بالعربي والإنجليزي والفرانكو.\n\nاسألني أي سؤال عن الجامعة وأنا معاك!'
+          : 'I\'m the MSA Chat Bot — your friendly online campus guide for MSA University! 🎓\n\nI was built by Mechatronics Engineering students at MSA University to help new students, parents, and current students get fast, accurate answers in English, Arabic, and Franco-Arabic.\n\nAsk me anything about campus!',
+        source: 'MSA Chat Bot',
+        choices: starterChoices(isAr),
+      };
+    }
+
+    if (/^(help|help me|what can you do|what do you do|how can you help|options|bt3mel eh|mosa3da|مساعدة|ساعدني|تقدر تعمل ايه|بتعمل ايه|اعمل ايه)$/.test(clean)) {
+      return {
+        answer: isAr
+          ? 'أقدر أساعدك في حاجات كتير في جامعة MSA! 💡\n• 💳 المصاريف الدراسية (فئات A–D بالمصري والدولار) والمنح.\n• 🎓 الـ 11 كلية و27 تخصص ونظام الشهادة المزدوجة البريطانية.\n• 📄 أوراق التقديم والحد الأدنى للقبول (التنسيق).\n• 🍽️ مطاعم الفود كورت ومنيوهاتهم.\n• 🚌 خطوط ومصاريف الباصات.\n• 🗺️ تحديد مكان أي قاعة (زي C111، D116) وخريطة الجامعة.\n\nجرّب أي زرار تحت أو اكتب سؤالك مباشرة!'
+          : 'I\'d love to help! Here\'s what you can ask me about MSA University: 💡\n• 💳 2026/27 Tuition Fees (Categories A–D in EGP & USD) & Scholarships\n• 🎓 All 11 Faculties, 27 Majors & UK Dual Degrees\n• 📄 Admission Papers & Minimum Tanseeq Scores\n• 🍽️ Food Court Restaurants & Menus\n• 🚌 Bus Routes, Fees & Room K108\n• 🗺️ Campus Rooms (like C111, D116) & GPS Map\n\nTap any button below or type your question!',
+        source: 'MSA Chat Bot',
+        choices: starterChoices(isAr),
+      };
+    }
+
+    if (/^(thanks|thank you|thank u|thx|ty|tysm|appreciate it|much appreciated|shokran|shukran|teslam|teslamly|merci|متشكر|متشكر جدا|شكرا|شكراً|شكرا جزيلا|تسلم|تسلم ايدك|الله يخليك|يعطيك العافية|جزاك الله خيرا)$/.test(clean)) {
+      return {
+        answer: isAr
+          ? 'العفو على إيه! 😊 تحت أمرك في أي وقت. لو احتجت أي معلومة تانية عن جامعة MSA اسألني علطول!'
+          : 'You\'re very welcome! 😊 Happy to help anytime. If anything else comes up about MSA University, just ask!',
+        source: 'MSA Chat Bot',
+      };
+    }
+
+    if (/^(nice|great|awesome|cool|amazing|perfect|good job|well done|bravo|love it|love you|ok|okay|alright|got it|sounds good|gamed|7elw|helw|tamam|mashy|mashi|حلو|حلو اوي|جامد|تمام|برافو|ممتاز|عاش|ماشي|فهمت|حاضر|شكلك ذكي)$/.test(clean)) {
+      return {
+        answer: isAr
+          ? 'مبسوط إنها عجبتك! 🙌 لو محتاج تسأل عن أي حاجة تانية في الجامعة أنا موجود دايماً.'
+          : 'Glad to hear that! 🙌 Let me know whenever you need anything else around MSA campus.',
+        source: 'MSA Chat Bot',
+      };
+    }
+
+    if (/^(bye|goodbye|bye bye|see you|see ya|cya|take care|good night|goodnight|ma3a el ?salama|باي|مع السلامة|سلام|اشوفك على خير|تصبح على خير)$/.test(clean)) {
+      return {
+        answer: isAr
+          ? 'مع السلامة وبالتوفيق دايماً في جامعة MSA! 👋 ارجعلي في أي وقت لو احتجت أي حاجة.'
+          : 'Take care and best of luck at MSA University! 👋 Come back anytime you have a question.',
+        source: 'MSA Chat Bot',
+      };
+    }
+
+    return null;
+  }
+
   async function handleUserQuestion(q) {
     const trimmed = String(q || '').trim().slice(0, MAX_QUERY_LEN);
     if (!trimmed) return;
@@ -1206,8 +1321,19 @@
     const qLang = fr.isFranco ? 'franco' : (isAr ? 'ar' : 'en');
     appendMessage('user', trimmed);
 
+    // 0. Warm human-friendly small talk (greetings, how are you, thanks, who are you, help, bye)
+    const chatHit = handleSmallTalk(trimmed, isAr);
+    if (chatHit) {
+      trackEvent('question_asked', { lang: qLang, source: 'smalltalk' });
+      appendMessage('bot', chatHit.answer, { source: chatHit.source, choices: chatHit.choices });
+      return;
+    }
+
+    // Strip leading greeting if user combined greeting + real question (e.g. "hello where is C111?")
+    const cleanedQ = trimmed.replace(/^(?:hi+|hey+|hello+|salam|ahlan|ezayak|اهلا|مرحبا|السلام عليكم|ازيك)[,!.\s]+/i, '').trim() || trimmed;
+
     // 1. Direct campus room lookup is always instant (with GPS links)
-    const roomHit = locateRoom(trimmed, isAr);
+    const roomHit = locateRoom(cleanedQ, isAr);
     if (roomHit) {
       trackEvent('question_asked', { lang: qLang, source: 'room' });
       appendMessage('bot', roomHit.answer, { source: roomHit.source, links: buildMapLinks(roomHit.gpsKey) });
@@ -1221,7 +1347,7 @@
         isAr ? `جارٍ البحث المباشر على الإنترنت عن جامعة MSA عبر ${state.aiModel}...` : `Searching live internet for MSA University via ${state.aiModel}...`,
         { thinking: true }
       );
-      const liveRes = await queryLiveInternetAi(fr.isFranco ? fr.text : trimmed, isAr);
+      const liveRes = await queryLiveInternetAi(fr.isFranco ? fr.text : cleanedQ, isAr);
       thinkingEl.remove();
       if (liveRes) {
         trackEvent('question_asked', { lang: qLang, source: 'live_ai' });
@@ -1231,7 +1357,7 @@
     }
 
     // 3. Built-in verified MSA answer + live msa.edu.eg links
-    const builtIn = answerFromBuiltIn(trimmed);
+    const builtIn = answerFromBuiltIn(cleanedQ);
     if (builtIn) {
       trackEvent('question_asked', { lang: qLang, source: 'builtin' });
       appendMessage('bot', builtIn.answer, { source: builtIn.source, links: builtIn.links, choices: builtIn.choices });
@@ -1244,25 +1370,25 @@
       isAr ? 'جارٍ البحث المباشر في مصادر جامعة MSA على الإنترنت...' : 'Checking live MSA University online sources...',
       { thinking: true }
     );
-    const wikiRes = /founder|founded|history|president|nawal|el degwi|about msa|تاريخ|تاسيس|نوال الدجوي|رئيس/.test(normAr(trimmed))
+    const wikiRes = /founder|founded|history|president|nawal|el degwi|about msa|تاريخ|تاسيس|نوال الدجوي|رئيس/.test(normAr(cleanedQ))
       ? await queryLiveWikiMsa(isAr)
       : null;
     thinkingEl.remove();
 
     if (wikiRes) {
       trackEvent('question_asked', { lang: qLang, source: 'wiki' });
-      appendMessage('bot', wikiRes.answer, { source: wikiRes.source, links: [...wikiRes.links, ...buildMsaLiveLinks(trimmed)] });
+      appendMessage('bot', wikiRes.answer, { source: wikiRes.source, links: [...wikiRes.links, ...buildMsaLiveLinks(cleanedQ)] });
       return;
     }
 
     trackEvent('question_asked', { lang: qLang, source: 'web_links' });
 
     const fallbackMsg = isAr
-      ? 'يمكنك البحث مباشرة في الصفحات الرسمية لجامعة MSA على الإنترنت من خلال الروابط بالأسفل، أو التواصل مع الخط الساخن 16672.'
-      : 'Tap below to search official MSA University pages directly online, or contact the MSA Hotline at 16672.';
+      ? 'ممم، المعلومة دي مش متخزنة عندي بالتفصيل لسه — بس تقدر تفتحها مباشرة من موقع جامعة MSA الرسمي تحت، أو تكلم الخط الساخن على 16672. وتقدر كمان تسألني عن المصاريف، الكليات، الفود كورت، الباصات، أو القاعات!'
+      : 'Hmm, I don\'t have that exact detail stored yet — let\'s check MSA\'s official site! Tap a button below to search msa.edu.eg directly, or call the MSA Hotline at 16672. You can also ask me about tuition fees, faculties, food court, buses, or rooms!';
     appendMessage('bot', fallbackMsg, {
       source: 'Live Web · msa.edu.eg',
-      links: buildMsaLiveLinks(trimmed),
+      links: buildMsaLiveLinks(cleanedQ),
     });
   }
 
