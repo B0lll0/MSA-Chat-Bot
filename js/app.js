@@ -555,6 +555,102 @@
       .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
   }
 
+  // Fast Damerau-Levenshtein edit distance (handles swapped, missing, extra & wrong letters)
+  function editDist(a, b) {
+    const la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > 2) return 99;
+    if (a === b) return 0;
+    const d = Array.from({ length: la + 1 }, () => new Array(lb + 1).fill(0));
+    for (let i = 0; i <= la; i++) d[i][0] = i;
+    for (let j = 0; j <= lb; j++) d[0][j] = j;
+    for (let i = 1; i <= la; i++) {
+      for (let j = 1; j <= lb; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        let v = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+          v = Math.min(v, d[i - 2][j - 2] + 1);
+        }
+        d[i][j] = v;
+      }
+    }
+    return d[la][lb];
+  }
+
+  const SHORT_TYPO_MAP = {
+    helo: 'hello', heelo: 'hello', hllo: 'hello', helllo: 'hello', hlo: 'hello', hallo: 'hello',
+    hy: 'hey', heyy: 'hey', hii: 'hi', hru: 'how are you', hw: 'how',
+    thx: 'thanks', thnx: 'thanks', thnks: 'thanks', tnx: 'thanks', ty: 'thank you',
+    fod: 'food', cort: 'court', buss: 'bus', fez: 'fees', fee: 'fees',
+    tution: 'tuition', tuetion: 'tuition', tuiton: 'tuition',
+    faclty: 'faculty', faculites: 'faculties', facultes: 'faculties',
+    scolar: 'scholarship', scolarship: 'scholarship', sholarship: 'scholarship',
+    admision: 'admission', admisson: 'admission', paprs: 'papers',
+    libary: 'library', librry: 'library', paddel: 'padel', footbal: 'football',
+    ezayk: 'ezayak', shokrn: 'shokran', shukrn: 'shokran',
+    mrning: 'morning', evning: 'evening', gud: 'good', gd: 'good',
+    plz: 'please', pls: 'please', thx: 'thanks',
+  };
+
+  const SMART_VOCAB = [
+    // Conversational
+    'hello', 'morning', 'evening', 'afternoon', 'thanks', 'thank', 'welcome', 'please',
+    'goodbye', 'help', 'great', 'awesome', 'amazing', 'perfect', 'bravo', 'sorry',
+    'ahlan', 'marhaba', 'salam', 'ezayak', 'shokran', 'teslam', 'hungry', 'lost', 'student', 'parent',
+    // Campus & MSA core terms
+    'engineering', 'computer', 'science', 'dentistry', 'pharmacy', 'biotechnology',
+    'management', 'languages', 'design', 'media', 'therapy', 'physical', 'architecture', 'mechatronics',
+    'faculty', 'faculties', 'major', 'majors', 'program', 'programs', 'tuition', 'fees', 'cost', 'price',
+    'scholarship', 'scholarships', 'discount', 'admission', 'papers', 'documents', 'apply', 'register',
+    'tanseeq', 'score', 'minimum', 'greenwich', 'bedfordshire', 'british', 'degree', 'validation',
+    'restaurant', 'restaurants', 'food', 'court', 'coffee', 'cafe', 'menu', 'menus', 'eat', 'drink',
+    'qadra', 'cinnabon', 'cilantro', 'costa', 'krispy', 'kreme', 'papa', 'johns', 'batates', 'zalabya', 'chickochick', 'beanos',
+    'buses', 'routes', 'schedule', 'location', 'campus', 'library', 'mosque', 'hospital', 'workshop',
+    'football', 'basketball', 'volleyball', 'padel', 'roman', 'theatre', 'theater', 'gym', 'opera',
+    'attendance', 'absent', 'absence', 'lecture', 'section', 'midterm', 'final', 'exam', 'exams',
+    'grade', 'grades', 'cheating', 'late', 'excuse', 'medical', 'calendar', 'semester',
+    'housing', 'dorm', 'hotline', 'contact', 'email', 'parking', 'gates', 'office', 'affairs', 'where', 'building', 'wing', 'room',
+  ];
+  const SMART_VOCAB_SET = new Set(SMART_VOCAB);
+
+  function collapseStretched(w) {
+    // Collapse 3+ identical consecutive chars (e.g. "heeeelllooo" -> "heello", "ازيككك" -> "ازيك")
+    return w.replace(/(.)\1{2,}/g, '$1$1').replace(/([\u0621-\u065F])\1{1,}/g, '$1');
+  }
+
+  function correctTypos(raw) {
+    if (!raw) return '';
+    return raw.replace(/[A-Za-z0-9]+|[\u0621-\u065F]+/g, (tok) => {
+      // Preserve room codes like C111, D116, K108 and numbers
+      if (/^[A-Za-z]\d{2,4}$/.test(tok) || /^\d+$/.test(tok)) return tok;
+      if (/^[\u0621-\u065F]+$/.test(tok)) return collapseStretched(tok);
+      const low = collapseStretched(tok.toLowerCase());
+      if (SHORT_TYPO_MAP[low]) return SHORT_TYPO_MAP[low];
+      // Also try collapsing double letters for stretched greetings like "heello" -> "helo" -> "hello"
+      const dedup1 = low.replace(/(.)\1+/g, '$1');
+      if (SHORT_TYPO_MAP[dedup1]) return SHORT_TYPO_MAP[dedup1];
+      if (SMART_VOCAB_SET.has(low) || low.length < 4) return tok;
+      // Skip Franco-Arabic words containing digits (3ayz, maro7t4, 7elw)
+      if (/\d/.test(low)) return tok;
+
+      const maxD = low.length >= 6 ? 2 : 1;
+      let best = null;
+      let bestD = maxD + 1;
+      for (let i = 0; i < SMART_VOCAB.length; i++) {
+        const cand = SMART_VOCAB[i];
+        if (Math.abs(cand.length - low.length) > maxD) continue;
+        // Require same starting letter for 4-5 char words to avoid false swaps (e.g. "fine" != "find")
+        if (low.length <= 5 && cand[0] !== low[0]) continue;
+        const d = editDist(low, cand);
+        if (d < bestD) {
+          bestD = d;
+          best = cand;
+          if (d === 1 && low.length <= 5) break;
+        }
+      }
+      return best || tok;
+    });
+  }
+
   function isArabicText(text) {
     const ar = (text.match(/[\u0600-\u06FF]/g) || []).length;
     const en = (text.match(/[A-Za-z]/g) || []).length;
@@ -1118,12 +1214,23 @@
     const qTokens = [...new Set(tokenize(expanded))];
     if (!qTokens.length) return null;
 
+    const hasFuzzyTok = (hayArr, haySet, tok) => {
+      if (haySet.has(tok)) return true;
+      if (tok.length < 5 || /[\u0600-\u06FF]/.test(tok)) return false;
+      for (let i = 0; i < hayArr.length; i++) {
+        const w = hayArr[i];
+        if (w.length >= 5 && Math.abs(w.length - tok.length) <= 1 && w[0] === tok[0] && editDist(tok, w) <= 1) return true;
+      }
+      return false;
+    };
+
     let bestItem = null;
     let bestScore = 0;
     for (const qa of state.data.qa_pairs) {
-      const hayWords = new Set(tokenize(normAr(qa.q + ' ' + qa.a)));
+      const hayArr = tokenize(normAr(qa.q + ' ' + qa.a));
+      const hayWords = new Set(hayArr);
       let hits = 0;
-      for (const tok of qTokens) if (hayWords.has(tok)) hits++;
+      for (const tok of qTokens) if (hasFuzzyTok(hayArr, hayWords, tok)) hits++;
       const score = hits / qTokens.length + ((isAr && qa.lang === 'ar') || (!isAr && qa.lang === 'en') ? 0.15 : 0) + (hits >= 2 ? 0.15 : 0);
       if (hits >= 2 && score > bestScore) {
         bestScore = score;
@@ -1133,9 +1240,10 @@
     if (bestScore >= 0.72 && bestItem) return bestItem;
 
     for (const ch of state.data.chunks) {
-      const hayWords = new Set(tokenize(normAr(ch.h + ' ' + ch.t)));
+      const hayArr = tokenize(normAr(ch.h + ' ' + ch.t));
+      const hayWords = new Set(hayArr);
       let hits = 0;
-      for (const tok of qTokens) if (hayWords.has(tok)) hits++;
+      for (const tok of qTokens) if (hasFuzzyTok(hayArr, hayWords, tok)) hits++;
       const score = hits / qTokens.length + (hits >= 2 ? 0.1 : 0);
       if (hits >= 2 && score > bestScore) {
         bestScore = score;
@@ -1260,7 +1368,7 @@
       };
     }
 
-    if (/^(who are you|what are you|what is your name|whats your name|who made you|who built you|who created you|min enta|enta meen|enta min|esmak eh|انت مين|انت ايه|اسمك ايه|مين عملك|مين صممك|عرفني بنفسك)$/.test(clean)) {
+    if (/^(who are you|who r u|who are u|whos this|who is this|what are you|what r u|what is your name|whats your name|ur name|who made you|who built you|who created you|min enta|enta meen|enta min|esmak eh|انت مين|انت ايه|اسمك ايه|مين عملك|مين صممك|عرفني بنفسك)$/.test(clean)) {
       return {
         answer: isAr
           ? 'أنا MSA Chat Bot — دليلك الذكي الأونلاين لجامعة MSA! 🎓\n\nصمّمني طلاب قسم هندسة الميكاترونكس في جامعة MSA عشان أساعد الطلاب الجدد وأولياء الأمور والطلاب الحاليين يلاقوا إجابات سريعة ودقيقة بالعربي والإنجليزي والفرانكو.\n\nاسألني أي سؤال عن الجامعة وأنا معاك!'
@@ -1298,6 +1406,46 @@
       };
     }
 
+    // 7b. Natural situational intents (new student / parent / lost on campus)
+    if (/^(i am|im|i m|ana)?\s*(a )?(new student|freshman|parent|mother|father|dad|mom|طالب جديد|طالبه جديده|ولي امر|اب|ام|عايز اقدم|ازاي اقدم|how do i start|where do i start)$/.test(clean)) {
+      return {
+        answer: isAr
+          ? 'أهلاً بك في عيلة جامعة MSA! 🎓 مبسوطين جداً بوجودك معانا.\n\nأهم الحاجات اللي هتحتاجها كبداية هي أوراق التقديم، الحد الأدنى للقبول، والمصاريف الدراسية — اختار أي حاجة تحت أو اسألني مباشرة:'
+          : 'Welcome to the MSA University family! 🎓 We\'re so excited to help you get started.\n\nThe best places to start are admission papers, minimum scores, tuition fees, and exploring the 11 faculties — tap any option below or ask me anything:',
+        source: 'MSA Chat Bot',
+        choices: isAr
+          ? [
+              { label: '📄 أوراق التقديم', query: 'ما هي أوراق التقديم المطلوبة؟' },
+              { label: '📊 الحد الأدنى للقبول', query: 'تنسيق الكليات والحد الأدنى للقبول' },
+              { label: '💳 المصاريف الدراسية', query: 'مصاريف الهندسة كام؟' },
+              { label: '🎓 الكليات الـ 11', query: 'ايه هي الكليات ال 11؟' },
+              { label: '🎁 المنح والخصومات', query: 'ايه المنح والخصومات المتاحة؟' },
+            ]
+          : [
+              { label: '📄 Admission Papers', query: 'What papers do I need to apply?' },
+              { label: '📊 Minimum Scores', query: 'What are the minimum tanseeq scores?' },
+              { label: '💳 Tuition Fees', query: 'Engineering tuition fees' },
+              { label: '🎓 11 Faculties', query: 'What are the 11 faculties?' },
+              { label: '🎁 Scholarships', query: 'Scholarships and discounts' },
+            ],
+      };
+    }
+
+    if (/^(i am|im|i m|ana)?\s*(lost|توهت|تايه|مش لاقي القاعه|مش عارف اوصل)$/.test(clean)) {
+      return {
+        answer: isAr
+          ? 'ولا يهمك خالص! 🗺️ اكتبلي بس رقم القاعة (زي C111 أو D116 أو B205) أو اسم المبنى، وهقولك تمشي إزاي من بوابة 2 مع رابط GPS مباشر!'
+          : 'No worries at all — I\'ve got you! 🗺️ Just type the room code (like C111, D116, B205, or K108) or building name, and I\'ll guide you straight from Gate 2 with live GPS directions!',
+        source: 'MSA Chat Bot',
+        choices: [
+          { label: '📍 Wing C (C111)', query: 'Where is room C111?' },
+          { label: '📍 Wing D (D116)', query: 'Where is room D116?' },
+          { label: '📍 Bus Room K108', query: 'Where is room K108?' },
+          { label: '📍 SSB Building', query: 'Where is SSB?' },
+        ],
+      };
+    }
+
     if (/^(bye|goodbye|bye bye|see you|see ya|cya|take care|good night|goodnight|ma3a el ?salama|باي|مع السلامة|سلام|اشوفك على خير|تصبح على خير)$/.test(clean)) {
       return {
         answer: isAr
@@ -1316,21 +1464,22 @@
     const now = Date.now();
     if (now - lastQueryAt < QUERY_COOLDOWN_MS) return;
     lastQueryAt = now;
-    const fr = translateFrancoToEnglish(trimmed);
+    const smartQ = correctTypos(trimmed);
+    const fr = translateFrancoToEnglish(smartQ);
     const isAr = fr.isFranco ? false : isArabicText(trimmed);
     const qLang = fr.isFranco ? 'franco' : (isAr ? 'ar' : 'en');
     appendMessage('user', trimmed);
 
-    // 0. Warm human-friendly small talk (greetings, how are you, thanks, who are you, help, bye)
-    const chatHit = handleSmallTalk(trimmed, isAr);
+    // 0. Warm human-friendly small talk (works even with typos like "heelo", "thnaks", "how r u", "ازيكك")
+    const chatHit = handleSmallTalk(smartQ, isAr);
     if (chatHit) {
       trackEvent('question_asked', { lang: qLang, source: 'smalltalk' });
       appendMessage('bot', chatHit.answer, { source: chatHit.source, choices: chatHit.choices });
       return;
     }
 
-    // Strip leading greeting if user combined greeting + real question (e.g. "hello where is C111?")
-    const cleanedQ = trimmed.replace(/^(?:hi+|hey+|hello+|salam|ahlan|ezayak|اهلا|مرحبا|السلام عليكم|ازيك)[,!.\s]+/i, '').trim() || trimmed;
+    // Strip leading greeting if user combined greeting + real question (e.g. "heelo where is C111?")
+    const cleanedQ = smartQ.replace(/^(?:hi+|hey+|hello+|salam|ahlan|ezayak|اهلا|مرحبا|السلام عليكم|ازيك)[,!.\s]+/i, '').trim() || smartQ;
 
     // 1. Direct campus room lookup is always instant (with GPS links)
     const roomHit = locateRoom(cleanedQ, isAr);
@@ -1384,11 +1533,12 @@
     trackEvent('question_asked', { lang: qLang, source: 'web_links' });
 
     const fallbackMsg = isAr
-      ? 'ممم، المعلومة دي مش متخزنة عندي بالتفصيل لسه — بس تقدر تفتحها مباشرة من موقع جامعة MSA الرسمي تحت، أو تكلم الخط الساخن على 16672. وتقدر كمان تسألني عن المصاريف، الكليات، الفود كورت، الباصات، أو القاعات!'
-      : 'Hmm, I don\'t have that exact detail stored yet — let\'s check MSA\'s official site! Tap a button below to search msa.edu.eg directly, or call the MSA Hotline at 16672. You can also ask me about tuition fees, faculties, food court, buses, or rooms!';
+      ? 'ممم، المعلومة دي مش متخزنة عندي بالتفصيل لسه — بس تقدر تفتحها مباشرة من موقع جامعة MSA الرسمي تحت، أو تكلم الخط الساخن على 16672. أو اختار من المواضيع السريعة دي:'
+      : 'Hmm, I don\'t have that exact detail stored yet — let\'s check MSA\'s official site! Tap a button below to search msa.edu.eg directly, call the MSA Hotline at 16672, or try one of these quick topics:';
     appendMessage('bot', fallbackMsg, {
       source: 'Live Web · msa.edu.eg',
       links: buildMsaLiveLinks(cleanedQ),
+      choices: starterChoices(isAr),
     });
   }
 
