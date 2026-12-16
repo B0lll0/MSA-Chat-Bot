@@ -1689,6 +1689,28 @@
     applyLanguage();
     resetWelcome();
 
+    // Keep mobile & iOS standalone PWA edge-to-edge full height (eliminates iOS bottom gap + tracks keyboard)
+    const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+    function syncMobileHeight() {
+      if (window.innerWidth >= 720) {
+        document.documentElement.style.removeProperty('--app-h');
+        return;
+      }
+      const vv = window.visualViewport;
+      const kbOpen = vv && (window.innerHeight - vv.height > 100);
+      if (kbOpen) {
+        document.documentElement.style.setProperty('--app-h', `${Math.round(vv.height)}px`);
+      } else if (isStandalone) {
+        document.documentElement.style.setProperty('--app-h', '100vh');
+      } else {
+        document.documentElement.style.setProperty('--app-h', `${Math.round(vv ? vv.height : window.innerHeight)}px`);
+      }
+    }
+    syncMobileHeight();
+    window.addEventListener('resize', syncMobileHeight);
+    window.addEventListener('orientationchange', () => setTimeout(syncMobileHeight, 120));
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', syncMobileHeight);
+
     // Record anonymous QR entry source (ios / android / direct)
     const entryPlat = new URLSearchParams(window.location.search).get('platform') || 'direct';
     trackEvent('session_start', { platform: entryPlat });

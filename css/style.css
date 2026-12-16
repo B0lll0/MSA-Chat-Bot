@@ -39,7 +39,7 @@
 html, body {
   margin: 0;
   padding: 0;
-  height: 100%;
+  min-height: 100%;
   background: var(--bg);
   color: var(--text);
   font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
@@ -56,6 +56,26 @@ html[dir="rtl"] body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+}
+
+/* Mobile & iOS Standalone PWA: True edge-to-edge full height (zero dead bottom bar) */
+@media (max-width: 719px) {
+  html, body {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  .app-shell {
+    height: var(--app-h, 100dvh);
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 719px) and (display-mode: standalone) {
+  .app-shell {
+    height: var(--app-h, 100vh);
+  }
 }
 
 /* Header */
@@ -268,30 +288,36 @@ html[dir="rtl"] body {
 
 /* Main Content */
 .main-area {
-  flex: 1;
+  flex: 1 1 auto;
   width: 100%;
   max-width: 1080px;
   margin: 0 auto;
-  padding: 10px 14px calc(76px + env(safe-area-inset-bottom));
+  padding: 10px 14px 10px;
   display: flex;
   flex-direction: column;
   min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 @media (min-width: 720px) {
-  .main-area { padding: 14px 14px 24px; }
+  .main-area {
+    padding: 14px 14px 24px;
+    overflow-y: visible;
+  }
 }
 
 .tab-panel { display: none; flex-direction: column; flex: 1; min-height: 0; }
 .tab-panel.active { display: flex; }
 
 .chat-panel {
-  height: calc(100dvh - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  min-height: 360px;
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
 }
 
 @media (min-width: 720px) {
-  .chat-panel { height: calc(100dvh - 148px); }
+  .chat-panel { height: calc(100dvh - 148px); min-height: 360px; }
 }
 
 /* Audience & Voice bar */
@@ -1112,15 +1138,13 @@ html[dir="rtl"] .msg.bot {
 
 /* Mobile Bottom Nav */
 .mobile-tabs {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  position: relative;
+  flex-shrink: 0;
   z-index: 35;
   display: flex;
   background: var(--surface);
   border-top: 1px solid var(--border);
-  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  padding: 6px 8px max(10px, env(safe-area-inset-bottom));
   box-shadow: 0 -4px 18px rgba(4, 43, 73, 0.08);
 }
 
