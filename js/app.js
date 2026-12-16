@@ -306,9 +306,9 @@
       ar: 'بوابة 3 — بوابة الحرم الجامعي الأقرب لجهة كليات العلوم والتكنولوجيا (الهندسة وعلوم الحاسب، أجنحة C و D) ومبنى SSB.',
     },
     GATE4: {
-      gpsKey: 'dentistry',
-      en: 'Gate 4 — Campus gate serving the western Science side (Wing E, Dentistry, Pharmacy, Biotechnology) and outdoor sports grounds.',
-      ar: 'بوابة 4 — بوابة الحرم الجامعي لجهة العلوم الغربية (جناح E، طب الأسنان، الصيدلة، التكنولوجيا الحيوية) والملاعب الرياضية.',
+      gpsKey: 'ssb',
+      en: 'Gate 4 (Back Entrance — Abd El-Salam Amin St.) — Opposite Gate 2 on the north/back side of campus (shifted slightly right), close to the Food Court, SSB, Arab Bank, and back parking.',
+      ar: 'بوابة 4 (المدخل الخلفي — شارع عبد السلام أمين) — مقابلة لبوابة 2 في الجهة الخلفية مع إزاحة بسيطة لليمين، بالقرب من الفود كورت و SSB والبنك العربي وساحة الانتظار الخلفية.',
     },
     ROMAN: {
       gpsKey: 'ssb',
