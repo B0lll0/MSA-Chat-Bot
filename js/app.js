@@ -259,7 +259,12 @@
     [/\b(shahada|shehada)\s+(el\s*)?(beritan[ie]ya|britanya|mozdawaga)\b/gi, 'british dual degree accredited'],
     [/\b(ta7weel|ta7wil|a7awel|7awel)\b/gi, 'transfer'],
     [/\b(nesbet|nesbt)\s+(el\s*)?(gheyab|8eyab|ghyab|7odor|7odoor)\b/gi, 'attendance absence rule'],
-    [/\b(et2a5art|ta25eer|ta25ir|meta5ar|met2a5ar)\b/gi, 'late arrive'],
+    [/\b(maro7t4|maro7tsh|maro7tesh|mro7t4|mro7tsh|ma7dart4|ma7dartsh|ma7drt4|ma7drtsh|ma7adarsh|ma7adartsh|a8eeb|a8eb|agheeb|agheb|8ebt|ghebt|fawat|afawet|7erman|ma7room|ma7rom)\b/gi, 'absent miss attendance'],
+    [/\b(msh|m4|mesh)\s+(haro7|ha7dar|ha7dr|raye7|raya7)\b/gi, 'absent miss attendance'],
+    [/\b(mo7adra|mo7adrat|m7adra|sekshan|ma3mal)\b/gi, 'lecture class'],
+    [/\b(et2a5art|eta5art|at2a5ar|ata5ar|ta25eer|ta25ir|meta5ar|met2a5ar)\b/gi, 'late arrive'],
+    [/\b(8esh|ghesh|ghash|a8esh|aghesh)\b/gi, 'cheating plagiarism'],
+    [/\b(so2oot|so2ot|as2at|sa2at|raseb|rsoob|resob)\b/gi, 'gpa probation'],
     [/\b(b\s*kam|bkam|kam|be\s*kam)\b/gi, 'how much price cost'],
     [/\b(masaref|masarif|masareef|masroofat|masrofat|flos|folos|felos)\b/gi, 'tuition fees'],
     [/\b(handasa|handsa|mohandes)\b/gi, 'engineering'],
@@ -310,11 +315,11 @@
     [/\b(sa3at\s+mo3tamada|sa3at)\b/gi, 'credit hours'],
     [/\b(sefy|seify|saify)\b/gi, 'summer'],
     [/\b(an4eta|ansheta|nawady)\b/gi, 'student activities clubs'],
-    [/\b(eh|eih|eyh|aeh|3ayz|3ayez|3ayza|3awz|3awez|3aiz|me7tag|mo7tag|momken|law\s+sama7t|aro7|aroo7|fy|fee|fi|fel|fl|el|al|3ala|3an|men|mn|lel|ll|bta3|bta3t)\b/gi, ' '],
+    [/\b(eh|eih|eyh|aeh|ana|enta|enty|e7na|lw|law|3ady|3adi|3ad[iy]|bta3ty|bta3y|bta3tk|bta3|bta3t|m4|msh|mesh|keda|kda|ya|tab|tayeb|3ayz|3ayez|3ayza|3awz|3awez|3aiz|me7tag|mo7tag|momken|law\s+sama7t|aro7|aroo7|fy|fee|fi|fel|fl|el|al|3ala|3an|men|mn|lel|ll)\b/gi, ' '],
   ];
 
   const FRANCO_DETECT_RE =
-    /\b(fen|fein|fain|feen|fyn|masaref|masarif|masareef|bkam|handasa|handsa|asnan|saydala|3elag|7asebat|e3lam|loghat|lo8at|edara|fonon|3emara|koliyat|kolyat|kolyet|gam3a|qa3a|ka3a|2a3a|mabna|bawaba|otobis|otobees|eshtrak|men7a|mena7|5asm|5osomat|tanseek|tansik|magmo3|mata3em|kafehat|akol|akul|akel|akl|nakol|ga3an|ga3aan|ga3ana|2ahwa|ahwa|ashrab|fetar|ghada|8ada|3asha|gheyab|8eyab|emte7an|mo3adal|awra2|awrak|wara2|ta2deem|ta2dim|a2adem|ezay|ezzay|rkm|ra2am|sho2on|sh2on|sakan|ta7weel|shahada|warsha|werash|maktaba|masged|asali|asaly|al3ab|kora|tagamo3|ma3adi|re7ab|7adayek|ne2aba|sa3at|ansheta|3ayz|3ayez|3ayza|3awz|3awez|3aiz|me7tag|aro7|aroo7|et2a5art)\b/i;
+    /\b(fen|fein|fain|feen|fyn|masaref|masarif|masareef|bkam|handasa|handsa|asnan|saydala|3elag|7asebat|e3lam|loghat|lo8at|edara|fonon|3emara|koliyat|kolyat|kolyet|gam3a|qa3a|ka3a|2a3a|mabna|bawaba|otobis|otobees|eshtrak|men7a|mena7|5asm|5osomat|tanseek|tansik|magmo3|mata3em|kafehat|akol|akul|akel|akl|nakol|ga3an|ga3aan|ga3ana|2ahwa|ahwa|ashrab|fetar|ghada|8ada|3asha|gheyab|8eyab|maro7t4|maro7tsh|maro7tesh|mro7t4|mro7tsh|ma7dart4|ma7dartsh|ma7drt4|ma7drtsh|a8eeb|agheeb|8ebt|ghebt|7erman|ma7room|mo7adra|mo7adrat|emte7an|mo3adal|awra2|awrak|wara2|ta2deem|ta2dim|a2adem|ezay|ezzay|rkm|ra2am|sho2on|sh2on|sakan|ta7weel|shahada|warsha|werash|maktaba|masged|asali|asaly|al3ab|kora|tagamo3|ma3adi|re7ab|7adayek|ne2aba|sa3at|ansheta|3ayz|3ayez|3ayza|3awz|3awez|3aiz|me7tag|aro7|aroo7|et2a5art|eta5art|8esh|ghesh|bta3ty|bta3y|3ady|3adi|m4)\b/i;
 
   function translateFrancoToEnglish(text) {
     if (!text || isArabicText(text)) return { text, isFranco: false };
@@ -1051,33 +1056,40 @@
       };
     }
 
-    // Lexical fallback across MSA records
+    // Lexical fallback across MSA records (whole-word matching so short tokens never match inside unrelated words)
     let expanded = qNorm;
     for (const [arTok, enTok] of Object.entries(AR_TO_EN_BRIDGE)) {
       if (qNorm.includes(arTok)) expanded += ' ' + enTok;
     }
-    const stop = new Set(['the', 'is', 'are', 'in', 'at', 'of', 'to', 'a', 'an', 'for', 'and', 'or', 'on', 'do', 'does', 'what', 'where', 'how', 'can', 'i', 'msa', 'university', 'ما', 'هي', 'هو', 'في', 'عن', 'من', 'على', 'الي', 'ايه', 'هل', 'جامعه', 'الجامعه']);
-    const qTokens = [...new Set((expanded.match(/[\u0621-\u065F]+|[a-z0-9]{2,}/g) || []).filter((t) => !stop.has(t)))];
+    const stop = new Set([
+      'the', 'is', 'are', 'in', 'at', 'of', 'to', 'a', 'an', 'for', 'and', 'or', 'on', 'do', 'does',
+      'what', 'where', 'how', 'can', 'i', 'my', 'me', 'you', 'it', 'if', 'ok', 'okay', 'msa', 'university',
+      'ana', 'lw', 'law', 'el', 'al', 'fy', 'fi', '3ady', '3adi', 'bta3ty', 'bta3y', 'msh', 'm4', 'mesh',
+      'ما', 'هي', 'هو', 'في', 'عن', 'من', 'على', 'الي', 'ايه', 'هل', 'جامعه', 'الجامعه', 'لو', 'عادي'
+    ]);
+    const allow2 = new Set(['cs', 'pt', 'uk', 'ib', 'ol', 'al', 'eg']);
+    const tokenize = (s) => (s.match(/[\u0621-\u065F]+|[a-z0-9]{2,}/g) || []).filter((t) => (t.length >= 3 || allow2.has(t)) && !stop.has(t));
+    const qTokens = [...new Set(tokenize(expanded))];
     if (!qTokens.length) return null;
 
     let bestItem = null;
     let bestScore = 0;
     for (const qa of state.data.qa_pairs) {
-      const hay = normAr(qa.q + ' ' + qa.a);
+      const hayWords = new Set(tokenize(normAr(qa.q + ' ' + qa.a)));
       let hits = 0;
-      for (const tok of qTokens) if (hay.includes(tok)) hits++;
+      for (const tok of qTokens) if (hayWords.has(tok)) hits++;
       const score = hits / qTokens.length + ((isAr && qa.lang === 'ar') || (!isAr && qa.lang === 'en') ? 0.15 : 0) + (hits >= 2 ? 0.15 : 0);
       if (hits >= 2 && score > bestScore) {
         bestScore = score;
         bestItem = { answer: qa.a, source: qa.src, links: buildMsaLiveLinks(q) };
       }
     }
-    if (bestScore >= 0.65 && bestItem) return bestItem;
+    if (bestScore >= 0.72 && bestItem) return bestItem;
 
     for (const ch of state.data.chunks) {
-      const hay = normAr(ch.h + ' ' + ch.t);
+      const hayWords = new Set(tokenize(normAr(ch.h + ' ' + ch.t)));
       let hits = 0;
-      for (const tok of qTokens) if (hay.includes(tok)) hits++;
+      for (const tok of qTokens) if (hayWords.has(tok)) hits++;
       const score = hits / qTokens.length + (hits >= 2 ? 0.1 : 0);
       if (hits >= 2 && score > bestScore) {
         bestScore = score;
@@ -1085,7 +1097,7 @@
         bestItem = { answer: snippet, source: ch.src, links: buildMsaLiveLinks(q) };
       }
     }
-    if (bestScore >= 0.65 && bestItem) return bestItem;
+    if (bestScore >= 0.72 && bestItem) return bestItem;
 
     return null;
   }
