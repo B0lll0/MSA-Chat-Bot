@@ -609,6 +609,7 @@
     'attendance', 'absent', 'absence', 'lecture', 'section', 'midterm', 'final', 'exam', 'exams',
     'grade', 'grades', 'cheating', 'late', 'excuse', 'medical', 'calendar', 'semester',
     'housing', 'dorm', 'hotline', 'contact', 'email', 'parking', 'gates', 'office', 'affairs', 'where', 'building', 'wing', 'room',
+    'history', 'founder', 'founded', 'established', 'nawal', 'degwi', 'overview', 'story', 'about',
   ];
   const SMART_VOCAB_SET = new Set(SMART_VOCAB);
 
@@ -1098,6 +1099,28 @@
       return { answer: roomHit.answer, source: roomHit.source, links: buildMapLinks(roomHit.gpsKey) };
     }
 
+    // 1b. MSA University History, Founding, Dr. Nawal El Degwi & Overview
+    if (/\b(history|founder|founded|established|establish|origin|story|overview|nawal|degwi|el degwi|about msa|about the uni|about uni|about the university|about university|who started|when was msa)\b|تاريخ|تاسيس|مؤسس|اسس|نوال الدجوي|نبذه عن|عن الجامعه|معلومات عن الجامعه/.test(qNorm)) {
+      return {
+        answer: isAr
+          ? '🏛️ تاريخ ونبذة عن جامعة MSA (جامعة أكتوبر للعلوم الحديثة والآداب):\n' +
+            '• التأسيس (1996): تأسست بالقرار الجمهوري رقم 244 لسنة 1996 على يد أ.د. نوال الدجوي (رئيس مجلس الأمناء ومؤسسة مدارس دار التربية منذ 1958)، كأول جامعة خاصة تطبق التعليم البريطاني في مصر.\n' +
+            '• الشهادة المزدوجة البريطانية: تُعد MSA رائدة الشراكة مع جامعتي Greenwich وBedfordshire البريطانيتين، ليحصل الخريج على شهادتين معتمدتين (مصرية من المجلس الأعلى للجامعات + بريطانية).\n' +
+            '• الموقع والتوسع: تقع في قلب مدينة 6 أكتوبر (تقاطع محور 26 يوليو مع طريق الواحات)، ونمت لتضم اليوم 11 كلية و27 تخصصاً.\n' +
+            '• أبرز معالم الحرم: مسرح الأوبرا (مبنى G)، مستشفى نوال الدجوي (مبنى H)، المكتبة الرئيسية والجيم (مبنى L)، المسرح الروماني، الفود كورت، وملاعب كرة القدم والبادل.'
+          : '🏛️ MSA University History & Overview (October University for Modern Sciences and Arts):\n' +
+            '• Founded (1996): Established by Presidential Decree No. 244 of 1996 by Prof. Dr. Nawal El Degwi (Founder & Chair of the Board of Trustees, pioneer of Dar El Tarbiah Schools since 1958).\n' +
+            '• Pioneer of British Education in Egypt: First Egyptian university to validate programs with UK partners — University of Greenwich & University of Bedfordshire — awarding graduates a Dual Degree (accredited Egyptian + British UK Honours degree).\n' +
+            '• Growth & Campus: Located at the intersection of 26th of July Mehwar & Al Wahat Road in 6th of October City, expanding to 11 Faculties and 27 Majors.\n' +
+            '• Iconic Landmarks: MSA Opera House (Bldg G), Nawal El Degwi Hospital (Bldg H), Main Library & Gym (Bldg L), Roman Theatre, SSB Cinema, Food Court, and Sports & Padel Complex.',
+        source: isAr ? 'تاريخ جامعة MSA · msa.edu.eg' : 'MSA Official History · msa.edu.eg',
+        links: [
+          { label: isAr ? '🌐 عن جامعة MSA' : '🌐 About MSA (msa.edu.eg)', url: 'https://msa.edu.eg/msauniversity/about-msa' },
+          { label: '📖 Wikipedia (MSA)', url: isAr ? 'https://ar.wikipedia.org/wiki/%D8%AC%D8%A7%D9%85%D8%B9%D8%A9_%D8%A3%D9%83%D8%AA%D9%88%D8%A8%D8%B1_%D9%84%D9%84%D8%B9%D9%84%D9%88%D9%85_%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9_%D9%88%D8%A7%D9%84%D8%A2%D8%AF%D8%A7%D8%A8' : 'https://en.wikipedia.org/wiki/October_University_for_Modern_Sciences_and_Arts' },
+        ],
+      };
+    }
+
     let bestFast = null;
     let bestFastScore = 0;
     for (let idx = 0; idx < state.data.fast_answers.length; idx++) {
@@ -1204,10 +1227,15 @@
       if (qNorm.includes(arTok)) expanded += ' ' + enTok;
     }
     const stop = new Set([
-      'the', 'is', 'are', 'in', 'at', 'of', 'to', 'a', 'an', 'for', 'and', 'or', 'on', 'do', 'does',
-      'what', 'where', 'how', 'can', 'i', 'my', 'me', 'you', 'it', 'if', 'ok', 'okay', 'msa', 'university',
-      'ana', 'lw', 'law', 'el', 'al', 'fy', 'fi', '3ady', '3adi', 'bta3ty', 'bta3y', 'msh', 'm4', 'mesh',
-      'ما', 'هي', 'هو', 'في', 'عن', 'من', 'على', 'الي', 'ايه', 'هل', 'جامعه', 'الجامعه', 'لو', 'عادي'
+      'the', 'is', 'are', 'was', 'were', 'in', 'at', 'of', 'to', 'a', 'an', 'for', 'and', 'or', 'on', 'do', 'does', 'did',
+      'what', 'where', 'when', 'who', 'why', 'how', 'can', 'could', 'would', 'should', 'will', 'i', 'my', 'me', 'you', 'your',
+      'it', 'if', 'ok', 'okay', 'msa', 'uni', 'university', 'college', 'school',
+      'want', 'know', 'every', 'everything', 'thing', 'things', 'about', 'tell', 'give', 'show', 'all', 'please', 'need',
+      'like', 'info', 'information', 'details', 'more', 'much', 'many', 'some', 'any', 'this', 'that', 'these', 'those',
+      'there', 'here', 'with', 'from', 'into', 'have', 'has', 'had', 'been', 'get', 'got', 'just', 'really', 'very',
+      'ana', 'lw', 'law', 'el', 'al', 'fy', 'fi', '3ady', '3adi', 'bta3ty', 'bta3y', 'msh', 'm4', 'mesh', '3ayz', '3awez',
+      'ما', 'هي', 'هو', 'في', 'عن', 'من', 'على', 'الي', 'ايه', 'هل', 'جامعه', 'الجامعه', 'لو', 'عادي',
+      'عايز', 'عاوزه', 'اعرف', 'كل', 'حاجه', 'معلومات', 'قولي', 'ممكن', 'تقولي'
     ]);
     const allow2 = new Set(['cs', 'pt', 'uk', 'ib', 'ol', 'al', 'eg']);
     const tokenize = (s) => (s.match(/[\u0621-\u065F]+|[a-z0-9]{2,}/g) || []).filter((t) => (t.length >= 3 || allow2.has(t)) && !stop.has(t));
@@ -1247,7 +1275,8 @@
       const score = hits / qTokens.length + (hits >= 2 ? 0.1 : 0);
       if (hits >= 2 && score > bestScore) {
         bestScore = score;
-        const snippet = ch.t.length > 400 ? ch.t.slice(0, 400).trim() + '…' : ch.t;
+        const cleanChunk = ch.t.replace(/\*\*/g, '').replace(/^#{1,6}\s*/gm, '').replace(/^\s*[-*]\s+/gm, '• ').trim();
+        const snippet = cleanChunk.length > 400 ? cleanChunk.slice(0, 400).trim() + '…' : cleanChunk;
         bestItem = { answer: snippet, source: ch.src, links: buildMsaLiveLinks(q) };
       }
     }
