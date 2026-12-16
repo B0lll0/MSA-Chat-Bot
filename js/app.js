@@ -274,7 +274,7 @@
     [/\b(koliyat|kolyat)\b/gi, 'faculties'],
     [/\b(kolyet|koleyet|kolya|koleya)\b/gi, 'faculty'],
     [/\b(gam3a|game3a|gama3a)\b/gi, 'msa university'],
-    [/\b(fen|fein|fain|wain|wen)\b/gi, 'where location'],
+    [/\b(fen|fein|fain|feen|fyn|wain|wen)\b/gi, 'where location'],
     [/\b(qa3a|ka3a|2a3a|qaa|ghorfa|8orfa|oda)\b/gi, 'room'],
     [/\b(mabna|mabny)\b/gi, 'building'],
     [/\b(bawaba|bawabah|bawab[ea]t)\b/gi, 'gate'],
@@ -282,7 +282,7 @@
     [/\b(eshtrak|eshterak|eshtrk|a7gez)\b/gi, 'subscribe price'],
     [/\b(men7a|mena7|mana7|5asm|khasm|5osomat|khosomat)\b/gi, 'scholarships discounts'],
     [/\b(tanseek|tansik|tanse2|magmo3|magmoo3)\b/gi, 'minimum admission score'],
-    [/\b(mata3em|mat3am|kafehat|kafeeh|akel|akl|ghada|8ada)\b/gi, 'food court restaurants'],
+    [/\b(mata3em|mat3am|kafehat|kafeeh|kafeteria|akel|akl|akol|akul|nakol|ga3an|ga3aan|ga3ana|2ahwa|ahwa|qahwa|ashrab|fetar|fatar|ghada|8ada|3asha)\b/gi, 'food court restaurants eat'],
     [/\b(gheyab|8eyab|ghyab|7odor|7odoor)\b/gi, 'attendance'],
     [/\b(emte7an|emte7anat|emta7an|midterm|final)\b/gi, 'exam'],
     [/\b(mo3adal|mo3adel|ta2deer|enzar)\b/gi, 'gpa probation'],
@@ -292,8 +292,9 @@
     [/\b(maktaba|maktba)\b/gi, 'library'],
     [/\b(warsha|werash|warsh)\b/gi, 'workshop'],
     [/\b(masra7\s+romany?|romany?)\b/gi, 'roman theatre'],
-    [/\b(masged|masgid|game3)\b/gi, 'mosque'],
-    [/\b(kora|korat\s+qadam|mala3eb|mal3ab)\b/gi, 'football sports courts'],
+    [/\b(masged|masgid|game3|asali|asaly|salah|sala)\b/gi, 'mosque'],
+    [/\b(kora|korat\s+qadam|mala3eb|mal3ab|al3ab)\b/gi, 'football sports courts'],
+    [/\b(gem|el\s*gem|geem)\b/gi, 'gym library'],
     [/\b(ne2aba|neqaba|nekaba)\b/gi, 'syndicate'],
     [/\b(tagamo3|el\s*tagamo3|5th\s+settlement)\b/gi, 'new cairo'],
     [/\b(ma3adi|el\s*ma3adi)\b/gi, 'maadi'],
@@ -308,11 +309,11 @@
     [/\b(sa3at\s+mo3tamada|sa3at)\b/gi, 'credit hours'],
     [/\b(sefy|seify|saify)\b/gi, 'summer'],
     [/\b(an4eta|ansheta|nawady)\b/gi, 'student activities clubs'],
-    [/\b(eh|eih|eyh|aeh|3ayez|3awez|momken|law\s+sama7t|fy|fee|fi|fel|fl|el|al|3ala|3an|men|mn|lel|ll)\b/gi, ' '],
+    [/\b(eh|eih|eyh|aeh|3ayz|3ayez|3ayza|3awz|3awez|3aiz|me7tag|mo7tag|momken|law\s+sama7t|aro7|aroo7|fy|fee|fi|fel|fl|el|al|3ala|3an|men|mn|lel|ll|bta3|bta3t)\b/gi, ' '],
   ];
 
   const FRANCO_DETECT_RE =
-    /\b(fen|fein|fain|masaref|masarif|masareef|bkam|handasa|handsa|asnan|saydala|3elag|7asebat|e3lam|loghat|lo8at|edara|fonon|3emara|koliyat|kolyat|kolyet|gam3a|qa3a|ka3a|2a3a|mabna|bawaba|otobis|otobees|eshtrak|men7a|mena7|5asm|5osomat|tanseek|tansik|magmo3|mata3em|kafehat|gheyab|8eyab|emte7an|mo3adal|awra2|awrak|wara2|ta2deem|ta2dim|a2adem|ezay|ezzay|rkm|ra2am|sho2on|sh2on|sakan|ta7weel|shahada|warsha|werash|maktaba|masged|tagamo3|ma3adi|re7ab|7adayek|ne2aba|sa3at|ansheta|3ayez|3awez|et2a5art)\b/i;
+    /\b(fen|fein|fain|feen|fyn|masaref|masarif|masareef|bkam|handasa|handsa|asnan|saydala|3elag|7asebat|e3lam|loghat|lo8at|edara|fonon|3emara|koliyat|kolyat|kolyet|gam3a|qa3a|ka3a|2a3a|mabna|bawaba|otobis|otobees|eshtrak|men7a|mena7|5asm|5osomat|tanseek|tansik|magmo3|mata3em|kafehat|akol|akul|akel|akl|nakol|ga3an|ga3aan|ga3ana|2ahwa|ahwa|ashrab|fetar|ghada|8ada|3asha|gheyab|8eyab|emte7an|mo3adal|awra2|awrak|wara2|ta2deem|ta2dim|a2adem|ezay|ezzay|rkm|ra2am|sho2on|sh2on|sakan|ta7weel|shahada|warsha|werash|maktaba|masged|asali|asaly|al3ab|kora|tagamo3|ma3adi|re7ab|7adayek|ne2aba|sa3at|ansheta|3ayz|3ayez|3ayza|3awz|3awez|3aiz|me7tag|aro7|aroo7|et2a5art)\b/i;
 
   function translateFrancoToEnglish(text) {
     if (!text || isArabicText(text)) return { text, isFranco: false };
