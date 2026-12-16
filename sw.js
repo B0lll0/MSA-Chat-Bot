@@ -1,4 +1,4 @@
-const CACHE_NAME = 'msa-chat-bot-online-v17';
+const CACHE_NAME = 'msa-chat-bot-online-v18';
 const ASSETS = [
   './',
   './index.html',
@@ -28,8 +28,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  // Never cache external live internet API calls (Gemini / Wikipedia / OpenAI)
+  // Never cache external live internet API calls or Vercel analytics/speed endpoints
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/_vercel/')) return;
   event.respondWith(
     fetch(event.request)
       .then((res) => {

@@ -78,7 +78,7 @@
 
         <form id="chatForm" class="chat-composer" autocomplete="off">
           <button id="btnMic" class="mic-btn" type="button" title="Speak Question" aria-label="Voice Input">🎤</button>
-          <input id="chatInput" type="text" placeholder="Ask anything about MSA University..." />
+          <input id="chatInput" type="text" maxlength="400" placeholder="Ask anything about MSA University..." />
           <button class="send-btn" type="submit" data-i18n="sendBtn">Ask</button>
         </form>
       </section>
@@ -122,7 +122,7 @@
           </div>
         </div>
         <form id="roomForm" class="room-search-bar" autocomplete="off">
-          <input id="roomInput" type="text" placeholder="Type room code: C111, D116, B205, K108, SSB..." />
+          <input id="roomInput" type="text" maxlength="24" placeholder="Type room code: C111, D116, B205, K108, SSB..." />
           <button class="send-btn" type="submit" data-i18n="findRoomBtn">Locate</button>
         </form>
         <div id="roomResult" class="info-card hidden"></div>
@@ -489,5 +489,7 @@
   </div>
 
   <script src="./js/app.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
 </body>
 </html>

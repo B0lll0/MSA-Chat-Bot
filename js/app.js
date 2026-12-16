@@ -2,6 +2,52 @@
 (() => {
   'use strict';
 
+  const MAX_QUERY_LEN = 400;
+  const QUERY_COOLDOWN_MS = 350;
+  let lastQueryAt = 0;
+
+  // Privacy-safe Vercel Web Analytics queue (no cookies, no personal data)
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  function trackEvent(name, props) {
+    try {
+      if (typeof window.va === 'function') window.va('event', Object.assign({ name }, props || {}));
+    } catch {}
+  }
+
+  // Strict URL allowlist (blocks javascript: / data: / untrusted schemes)
+  function sanitizeUrl(raw) {
+    try {
+      const u = new URL(String(raw || ''), window.location.origin);
+      if (u.protocol === 'https:' || u.protocol === 'http:') return u.href;
+    } catch {}
+    return '#';
+  }
+
+  // Safe DOM renderer for Room Finder & Blueprint taps (zero innerHTML)
+  function renderRoomResult(answer, links) {
+    const box = $('roomResult');
+    if (!box) return;
+    box.classList.remove('hidden');
+    box.textContent = '';
+    const strong = document.createElement('strong');
+    strong.textContent = answer;
+    box.appendChild(strong);
+    if (links && links.length) {
+      const actions = document.createElement('div');
+      actions.className = 'msg-actions';
+      links.forEach((l) => {
+        const a = document.createElement('a');
+        a.className = 'map-link-btn';
+        a.href = sanitizeUrl(l.url);
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = l.label;
+        actions.appendChild(a);
+      });
+      box.appendChild(actions);
+    }
+  }
+
   const state = {
     data: null,
     lang: 'en',
@@ -1128,7 +1174,7 @@
       meta.links.forEach((l) => {
         const a = document.createElement('a');
         a.className = 'map-link-btn';
-        a.href = l.url;
+        a.href = sanitizeUrl(l.url);
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         a.textContent = l.label;
@@ -1150,15 +1196,20 @@
   }
 
   async function handleUserQuestion(q) {
-    const trimmed = q.trim();
+    const trimmed = String(q || '').trim().slice(0, MAX_QUERY_LEN);
     if (!trimmed) return;
+    const now = Date.now();
+    if (now - lastQueryAt < QUERY_COOLDOWN_MS) return;
+    lastQueryAt = now;
     const fr = translateFrancoToEnglish(trimmed);
     const isAr = fr.isFranco ? false : isArabicText(trimmed);
+    const qLang = fr.isFranco ? 'franco' : (isAr ? 'ar' : 'en');
     appendMessage('user', trimmed);
 
     // 1. Direct campus room lookup is always instant (with GPS links)
     const roomHit = locateRoom(trimmed, isAr);
     if (roomHit) {
+      trackEvent('question_asked', { lang: qLang, source: 'room' });
       appendMessage('bot', roomHit.answer, { source: roomHit.source, links: buildMapLinks(roomHit.gpsKey) });
       return;
     }
@@ -1173,6 +1224,7 @@
       const liveRes = await queryLiveInternetAi(fr.isFranco ? fr.text : trimmed, isAr);
       thinkingEl.remove();
       if (liveRes) {
+        trackEvent('question_asked', { lang: qLang, source: 'live_ai' });
         appendMessage('bot', liveRes.answer, { source: liveRes.source, links: liveRes.links });
         return;
       }
@@ -1181,6 +1233,7 @@
     // 3. Built-in verified MSA answer + live msa.edu.eg links
     const builtIn = answerFromBuiltIn(trimmed);
     if (builtIn) {
+      trackEvent('question_asked', { lang: qLang, source: 'builtin' });
       appendMessage('bot', builtIn.answer, { source: builtIn.source, links: builtIn.links, choices: builtIn.choices });
       return;
     }
@@ -1197,9 +1250,12 @@
     thinkingEl.remove();
 
     if (wikiRes) {
+      trackEvent('question_asked', { lang: qLang, source: 'wiki' });
       appendMessage('bot', wikiRes.answer, { source: wikiRes.source, links: [...wikiRes.links, ...buildMsaLiveLinks(trimmed)] });
       return;
     }
+
+    trackEvent('question_asked', { lang: qLang, source: 'web_links' });
 
     const fallbackMsg = isAr
       ? 'يمكنك البحث مباشرة في الصفحات الرسمية لجامعة MSA على الإنترنت من خلال الروابط بالأسفل، أو التواصل مع الخط الساخن 16672.'
@@ -1550,6 +1606,7 @@
         const target = btn.getAttribute('data-tab');
         document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-tab') === target));
         document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${target}`));
+        trackEvent('tab_open', { tab: target || 'chat' });
       });
     });
 
@@ -1578,19 +1635,18 @@
 
     $('roomForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const val = $('roomInput').value.trim();
+      const val = $('roomInput').value.trim().slice(0, 24);
       if (!val) return;
       const hit = locateRoom(val, state.lang === 'ar');
-      const box = $('roomResult');
-      box.classList.remove('hidden');
       if (hit) {
         highlightWing(hit.wing);
-        const links = buildMapLinks(hit.gpsKey);
-        box.innerHTML = `<strong>${hit.answer}</strong><div class="msg-actions">${links
-          .map((l) => `<a class="map-link-btn" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`)
-          .join('')}</div>`;
+        renderRoomResult(hit.answer, buildMapLinks(hit.gpsKey));
       } else {
-        box.innerHTML = `<span>${state.lang === 'ar' ? 'لم أجد هذا الرمز. جرّب مثل: C111، D116، B205، K108، SSB.' : 'Room code not recognized. Try e.g. C111, D116, B205, K108, or SSB.'}</span>`;
+        const box = $('roomResult');
+        box.classList.remove('hidden');
+        box.textContent = state.lang === 'ar'
+          ? 'لم أجد هذا الرمز. جرّب مثل: C111، D116، B205، K108، SSB.'
+          : 'Room code not recognized. Try e.g. C111, D116, B205, K108, or SSB.';
       }
     });
 
@@ -1621,13 +1677,8 @@
           hit = locateRoom(query, isAr);
         }
         if (hit) {
-          const box = $('roomResult');
-          box.classList.remove('hidden');
-          const links = buildMapLinks(hit.gpsKey);
-          box.innerHTML = `<strong>${hit.answer}</strong><div class="msg-actions">${links
-            .map((l) => `<a class="map-link-btn" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`)
-            .join('')}</div>`;
-          box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          renderRoomResult(hit.answer, buildMapLinks(hit.gpsKey));
+          $('roomResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
       });
     });
@@ -1637,10 +1688,21 @@
     setupAiSettingsModal();
     applyLanguage();
     resetWelcome();
+
+    // Record anonymous QR entry source (ios / android / direct)
+    const entryPlat = new URLSearchParams(window.location.search).get('platform') || 'direct';
+    trackEvent('session_start', { platform: entryPlat });
   }
 
   init().catch((err) => {
     console.error(err);
-    $('chatMessages').innerHTML = '<div class="msg bot">Failed to load MSA app. Please reload.</div>';
+    const box = $('chatMessages');
+    if (box) {
+      box.textContent = '';
+      const msg = document.createElement('div');
+      msg.className = 'msg bot';
+      msg.textContent = 'Failed to load MSA app. Please reload.';
+      box.appendChild(msg);
+    }
   });
 })();
