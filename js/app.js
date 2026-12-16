@@ -341,19 +341,24 @@
       ar: 'مبنى K (التوسع الشرقي) — يضم قاعات ومعامل الصيدلة وعلوم الحاسب، بالإضافة إلى مكتب أتوبيسات الجامعة في غرفة K108 وقاعتي K110 و K312.',
     },
     L: {
-      gpsKey: 'campus',
-      en: 'Building L (Eastern Campus) — Houses the Main University Library (quiet study floors 2–4), MSA Gym (basement), and the Sports & Social Activities Department.',
-      ar: 'مبنى L (التوسع الشرقي) — يضم المكتبة الرئيسية (الطوابق 2 إلى 4)، جيم جامعة MSA (الدور الأرضي/البدروم)، وإدارة الأنشطة الرياضية والاجتماعية.',
+      gpsKey: 'science',
+      en: 'Building L (West Cluster, right next to the Football Court & Buildings M / N) — Houses the Main University Library (quiet study floors 2–4), MSA Gym (basement), and the Sports & Social Activities Department.',
+      ar: 'مبنى L (المجموعة الغربية بجوار ملعب كرة القدم ومبنيي M و N) — يضم المكتبة الرئيسية (الطوابق 2 إلى 4)، جيم جامعة MSA، وإدارة الأنشطة الرياضية والاجتماعية.',
     },
     M: {
       gpsKey: 'science',
-      en: 'Faculty of Physical Therapy (Building M, Far-West Edge) — Located across the western perimeter road beside the Sports Courts and Building G (includes clinical rooms such as M108).',
-      ar: 'كلية العلاج الطبيعي (مبنى M، الطرف الغربي) — تقع على الجانب الغربي من الطريق الداخلي بجوار الملاعب ومبنى G (وتضم قاعات مثل M108).',
+      en: 'Building M · Faculty of Physical Therapy (West Cluster, beside the Football & Basketball Courts and Buildings L & N) — Clinical training rooms and workshops including Room M108.',
+      ar: 'مبنى M · كلية العلاج الطبيعي (المجموعة الغربية بجوار ملعب كرة القدم والسلة ومبنيي L و N) — قاعات التدريب الإكلينيكي والورش مثل M108.',
     },
     N: {
+      gpsKey: 'science',
+      en: 'Building N (West Cluster, right next to Buildings L & M beside the Football / Sports Courts) — Academic classrooms and faculty spaces.',
+      ar: 'مبنى N (المجموعة الغربية بجوار مبنيي L و M وقرب ملاعب كرة القدم والرياضة) — قاعات دراسية ومساحات أكاديمية.',
+    },
+    EAST: {
       gpsKey: 'campus',
-      en: 'Building N — Academic classrooms, faculty studios, and campus support spaces at MSA University.',
-      ar: 'مبنى N — مبنى أكاديمي يضم قاعات دراسية ومساحات تعليمية داخل حرم جامعة MSA.',
+      en: 'Eastern Campus Extension (Right of East Parking & Building K along Al Wahat Rd) — Main Theater, conference halls, and newer academic courtyard buildings.',
+      ar: 'التوسع الشرقي للحرم الجامعي (يمين ساحة السيارات الشرقية ومبنى K على طريق الواحات) — المسرح الرئيسي وقاعات المؤتمرات والمباني الأكاديمية الحديثة.',
     },
     WS: {
       gpsKey: 'science',
